@@ -1,0 +1,140 @@
+# CLAUDE.md — Project Context for Coding Agents
+
+Read this whole file before making any change. It is the working specification for this repository.
+It condenses the course brief (ACCY 593 portfolio assignment, 250 pts, due **Thu 12/17/2026 11:59 PM Central**)
+and the owner's facts. Where something is not written here, **ask the owner; do not invent it.**
+
+---
+
+## 1. Project rules
+
+- **Owner:** Tzu-Jui (Ray) Huang. Individual project.
+- **Stack:** plain HTML / CSS / vanilla JS. No build step, no framework, no npm dependencies.
+- **Host:** GitHub Pages, branch `main`, folder `/ (root)`.
+- **Live URL:** `https://ray000629-png.github.io/Tzu-Jui-Huang-Portfolio/`
+  The site lives under the subpath `/Tzu-Jui-Huang-Portfolio/`, so **every URL must be relative** (`css/site.css`, `../css/site.css`), never root-absolute (`/css/site.css`).
+- **Deadline rule:** after 2026-12-17 23:59 Central, and until grades are released, do **not** commit to, push to, or merge into `main`. Use a `post-deadline` branch.
+- **Commits:** one logical change per commit, descriptive message (`Add mobile nav menu`, `Build CAHSR project page`). Never one giant commit.
+- **Log:** append an entry to `AGENT_LOG.md` every session (date, tool, model, what was asked, what changed).
+- **End of every session:** run `python3 scripts/check_site.py`, check 390 px and 1440 px with Playwright, list every changed file.
+
+## 2. Site structure
+
+```
+index.html                 Home: hero, short intro, Selected work grid, contact
+about.html                 About: portrait, intro, education, skills, languages, awards, outside work, contact
+work/<slug>.html           One project page per work item (template in section 7)
+photography.html           Gallery (added in a later round)
+life-in-the-us.html        Gallery (added in a later round)
+music.html                 Piano recordings (added in a later round)
+css/site.css               All styles; design tokens at the top
+js/site.js                 Mobile nav (+ lightbox later)
+assets/img/<slug>/         Optimized images per page (EXIF stripped)
+assets/docs/<slug>/        PDFs linked as extras
+assets/favicon.svg         "RH" monogram
+scripts/check_site.py      Link / image / placeholder checker
+AGENT_LOG.md               Session log (required by the syllabus)
+```
+
+**Navigation:** link only to pages that exist. Order: Home · Work · About · Photography · Life in the US · Music.
+Header and footer markup must be identical on every page (only relative-path prefixes differ under `work/`).
+
+## 3. Contact (the only contact info allowed on the site)
+
+- Personal email: `ray000629@gmail.com`
+- School email: `tzujuih2@illinois.edu`
+- GitHub: `https://github.com/ray000629-png`
+- LinkedIn: **URL not yet provided — ask the owner. Do not guess it.**
+- **Never** add a phone number, home address, or a resume file.
+
+## 4. Quality rules (rubric: polish 80 pts, accuracy 20 pts)
+
+- No placeholder or agent-leftover text. The checker flags this pattern (case-insensitive):
+  `lorem ipsum | \bTODO\b | \bTBD\b | \bFIXME\b | placeholder | coming soon | \[your | example\.com | as an ai | here's your | here is your | i've updated | i have updated | <PASTE | <NAMES`
+- No broken internal links, images, or `#anchors`. Every `<img>` has meaningful `alt`. One `<h1>` per page. Unique `<title>` and meta description per page.
+- No raw code dumps, no raw `.ipynb` / `.twbx` links as the work itself. A project page must stand on its own; original files are linked only as extras.
+- **Never invent numbers, names, dates, quotes, or images.** Every figure must match section 6 or the owner's source files. If a source disagrees with this file, stop and ask.
+- Credit teammates, other people's code, and data sources on every project page.
+- Uploaded private files (resumes, `.docx`, raw notebooks, raw datasets) are **not** committed unless the owner says so.
+- All images: resized (≤ 1600 px for figures, ≤ 2000 px for photos, ~600 px thumbnails), EXIF/GPS stripped.
+
+## 5. Owner profile (facts only)
+
+- **Name on site:** Tzu-Jui (Ray) Huang
+- **Now:** M.S. Business Analytics (MSBA), University of Illinois Urbana-Champaign, Gies College of Business — expected Dec 2027.
+- **Before:** B.S. Business Administration, concentration Business Analytics, San José State University — May 2025, GPA 3.94/4.0, Summa Cum Laude, honors list. Part of a 2+2 dual-degree program with Feng Chia University (Taiwan).
+- **Seeking:** Summer 2027 Data Analyst / Business Intelligence Engineer / Business Analyst internships.
+- **Positioning:** turns messy, multi-source data into dashboards and recommendations that decision-makers actually use. Proof point: the CAHSR workforce dashboard was formally adopted by the client.
+- **Headline (hero):** "Business analytics student who turns messy, multi-source data into dashboards and decisions people use."
+- **Languages:** Mandarin, Taiwanese, English, Japanese (JLPT N1).
+- **Journey:** Taiwan → San José, CA → Champaign, IL.
+- **Outside work:** photography; documenting life in the US; piano (plays daily, working toward Liszt's *Liebestraum*).
+- **Tools named in the projects:** Python, SQL, BigQuery, DuckDB, Tableau, Excel, Wolfram Language, JavaScript, Chart.js, Leaflet, Claude Code.
+- **Still needed from the owner:** LinkedIn URL, full skills list, certifications & awards list, portrait photo.
+
+Tone: first person, confident and plain, no buzzword stacking.
+
+## 6. Work items (facts only)
+
+Category A = analytics / design / business (need ≥ 3). Category B = other creative work.
+
+1. **College-Town Home Sales site** (A) — `work/campustown-home-sales.html`
+   - Live: `https://ray000629-png.github.io/campustown-home-sales-site/` · code: `https://github.com/ray000629-png/campustown-home-sales-site`
+   - Course Final Project (Website Project Part 2). Built and directed end to end with Claude Code, including verifying answers with an independent Python checker.
+   - Tools: JavaScript · Chart.js · Leaflet · Python.
+   - Credits: dataset from the University of Illinois–Deloitte Foundation Center for Business Emerging Technologies; map tiles © CARTO / OpenStreetMap contributors; built with Claude Code.
+2. **CAHSR Workforce Dashboard** (A) — `work/cahsr-workforce-dashboard.html`
+   - Client: California High-Speed Rail Authority. SJSU Honors Practicum client project.
+   - Role: Project Lead and Research Consultant. Team: Marketing and Business Analytics students.
+   - Result: the framework was formally adopted into the Authority's internal system and extended to a Canada regional study.
+   - Tools: Tableau · Data Modeling · Research.
+3. **Western Digital — Generative AI adoption & storage forecast** (A) — `work/western-digital-genai-forecast.html`
+   - SJSU Honors Practicum client project, Feb–May 2024. Role: Data Analyst and Research Consultant.
+   - Adoption forecast benchmarked against 13 years of U.S. smartphone adoption, projected from recent YoY trends → mainstream (> 50%) by early 2027.
+   - Storage model: 34M AI images/day at SDXL 1.0 resolutions → 9.5–38.1 PB of new data per year (low / high-resolution scenarios).
+   - 4 recommendations across 5 industries.
+   - Only visuals allowed: team group photo, presentation title slide.
+   - Tools: Forecasting · Excel · Market Research.
+4. **ICBSC — International Collegiate Business Strategy Competition** (A) — `work/icbsc-business-strategy.html`
+   - Team Blue Ocean ST. Role: Chief Data Analytics Officer.
+   - Results: Runner-Up, Overall Performance; Runner-Up, Best Written Documents. 55.4% share-price growth and 22.06% ROI by Year 5 (verify against the report before publishing).
+   - Tools: Strategy · Excel KPI Tracking · Finance.
+5. **SF Patrol Allocation** (A) — `work/sf-patrol-allocation.html`
+   - Team: David Flores, Aiqi Wang, Grace Requeno, Tzu-Jui Huang.
+   - Ray's parts: data integration, shared grain decision, validation checks, NOAA weather source.
+   - Star schema, fact table at district-day grain. 38 automated checks tying 100% of counts back to source; caught an AM/PM timestamp bug.
+   - Data: SFPD incident reports (DataSF), SF 311 (DataSF), NOAA GSOD, U.S. Census Bureau ACS.
+   - Tools: SQL · BigQuery · DuckDB · Data Warehousing.
+6. **Chicago Airbnb Pricing** (A) — `work/chicago-airbnb-pricing.html`
+   - Group 10 "Mr. Wii" (member names needed). Ray's parts: data-box framing and EDA.
+   - Data: Inside Airbnb (Chicago). Built in Wolfram Language; includes a pricing assistant.
+   - Tools: Wolfram Language · EDA · Regression.
+7. **Photography** (B) — `photography.html`
+8. **Life in the US** (B) — `life-in-the-us.html`
+9. **Piano** (B) — `music.html`
+
+## 7. Design direction
+
+**Concept: "editorial analytics."** A calm, print-like layout (think a well-set report or a photo book) that lets
+charts, screenshots and photographs carry the page. It suits someone whose work is analytics but whose
+hobbies are photography and piano: precise, quiet, warm.
+
+- **Type:** Source Serif 4 (headings, display, pull quotes) + Inter (body, UI, labels). Google Fonts, `display=swap`.
+- **Color:** warm paper background `#F7F5F0`, ink text `#1B1F24`, muted text `#5A6270`, hairlines `#E2DED4`,
+  accent deep ink-blue `#1E4D6B` (links, buttons), secondary warm clay `#B5562E` (small highlights, eyebrows only).
+  All text pairs meet WCAG AA.
+- **Layout:** max content width ~1100 px; generous whitespace; 8-px spacing scale; thin hairline rules instead of heavy boxes; subtle chart-paper grid behind the hero.
+- **Components:** small uppercase "eyebrow" labels; cards with a fixed 16:10 image ratio and tag chips; pill tags; primary (filled) and secondary (outline) buttons.
+- **Motion:** minimal (hover lift on cards, smooth focus). Respect `prefers-reduced-motion`.
+- **Mobile-first:** hamburger menu below 768 px (`aria-expanded`, keyboard operable, closes on Esc and link click). No horizontal scroll at 360 px.
+
+**Project page template** (every `work/*.html`):
+1. Breadcrumb back to Work · eyebrow (category) · `<h1>` title · one-line summary
+2. Meta row: Role · Timeline · Team · Tools
+3. Hero image (when one exists)
+4. Context — the problem and who it was for
+5. What I did — my specific contribution
+6. The work — screenshots, charts, tables, embeds, each with a caption
+7. Results — outcomes, numbers from section 6 only
+8. Credits & links — teammates, data sources, original files as extras
+9. Prev / next project navigation
