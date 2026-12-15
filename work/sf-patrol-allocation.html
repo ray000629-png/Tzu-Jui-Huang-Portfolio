@@ -226,11 +226,12 @@
             <thead><tr><th scope="col"></th><th scope="col" class="num">Rebuild from raw 311 data</th><th scope="col" class="num">Read the warehouse table</th></tr></thead>
             <tbody>
               <tr><th scope="row">Bytes processed</th><td class="num">68.7 MB</td><td class="num">0.56 MB (<strong>−99.2%</strong>)</td></tr>
-              <tr><th scope="row">Bytes billed</th><td class="num">~66 MB (computed)</td><td class="num">10 MB (<strong>~−85%</strong>, measured)</td></tr>
+              <tr><th scope="row">Bytes billed</th><td class="num">69.2 MB (66 MiB, computed)</td><td class="num">10.5 MB (10 MiB, measured; <strong>~−85%</strong>)</td></tr>
               <tr><th scope="row">Storage</th><td class="num">679 MB</td><td class="num">0.73 MB</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="muted">All sizes are in decimal megabytes (1 MB = 1,000,000 bytes). Billed bytes are rounded up to whole mebibytes (1 MiB = 1,048,576 bytes), which is why billed can be higher than processed.</p>
         <p>The tables are under 1 MB, so we chose not to partition or cluster them. At this size, that would add overhead without reducing the bytes scanned.</p>
       </section>
 
