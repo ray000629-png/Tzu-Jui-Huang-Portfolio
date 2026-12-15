@@ -122,3 +122,15 @@ A record of every coding-agent session used to build this site, as required by t
 - **Changed:** the home `<h1>` now reads "Tzu-Jui *(Ray)* Huang" instead of "Hi, I'm Ray.". The eyebrow above it changed to "Business analytics · Champaign, Illinois" so the name isn't repeated. CLAUDE.md §5 updated to match.
 - **Checks:** `scripts/check_site.py` passes on 12 pages. Playwright at 360/390/768/1024/1440 px: no overflow; the name breaks only between words.
 - **Files:** `index.html`, `CLAUDE.md`, `AGENT_LOG.md`.
+
+## 2026-12-15 — Project pages: two-column sections
+
+- **Tool / model:** Claude Code (cloud session), Claude Opus.
+- **Asked:** the project pages left too much empty space on the right of every section. Fill it with insights or images, and keep the pages clean and easy to read.
+- **Changed:**
+  - From 1024 px, every project section is now two columns, divided by a thin line. The heading sits in a sticky left column and the text, figures and tables in the right column, which is about 760 px wide instead of a narrow block on the left.
+  - Under most headings there is one short takeaway: a key number with a label (e.g. "Early 2027", "9.5–38.1 PB", "20 / 20") or a one-line insight in italics. Every figure in a takeaway is already stated on the same page; nothing new was added. Credits sections have none.
+  - Narrow figures and callouts now fill the content column.
+  - On phones and tablets below 1024 px nothing changes: the takeaways are hidden there so text isn't repeated.
+- **Checks:** `scripts/check_site.py` passes on 12 pages. Playwright on all six project pages at 390, 1024 and 1440 px: no horizontal overflow, no JavaScript errors; takeaways hidden at 390 px; the rail stays in view while scrolling long sections.
+- **Files:** `css/site.css`, `work/*.html` (6 pages), `CLAUDE.md`, `AGENT_LOG.md`.
