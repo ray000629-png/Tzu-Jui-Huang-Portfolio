@@ -113,3 +113,12 @@ A record of every coding-agent session used to build this site, as required by t
   - Added `home-cooking.html`: 15 photos in justified rows with no gap, so the granite counter runs across each row. On phones the rows go two across. Images re-saved without metadata, with WebP sizes; the lightbox works here too. Added to the Beyond work sub-nav, the home grid and About.
   - Music page names *Autumn Leaves*.
 - **Checks:** `scripts/check_site.py` passes on 12 pages. Playwright at 360–2600 px: no horizontal overflow; cooking rows have 0 px seams, equal heights and no upscaling; timeline tested by click at 390 and 1440 px.
+
+## 2026-12-15 — Live check after merge, full name on home
+
+- **Tool / model:** Claude Code (cloud session), Claude Opus.
+- **Asked:** check the live site after merging PR #4; use the full name "Tzu-Jui (Ray) Huang" on the home page.
+- **Live check:** all 12 pages on GitHub Pages return 200 at 390 and 1440 px. No horizontal overflow, no broken images, no failing site requests, no JavaScript errors. The path timeline, the SF explorer and the piano video all load.
+- **Changed:** the home `<h1>` now reads "Tzu-Jui *(Ray)* Huang" instead of "Hi, I'm Ray.". The eyebrow above it changed to "Business analytics · Champaign, Illinois" so the name isn't repeated. CLAUDE.md §5 updated to match.
+- **Checks:** `scripts/check_site.py` passes on 12 pages. Playwright at 360/390/768/1024/1440 px: no overflow; the name breaks only between words.
+- **Files:** `index.html`, `CLAUDE.md`, `AGENT_LOG.md`.
