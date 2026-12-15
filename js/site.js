@@ -134,3 +134,70 @@
     startX = null;
   });
 })();
+
+/* SF district explorer: switch the type of day and pick a district.
+   The full results table stays on the page for readers without JavaScript. */
+(function () {
+  "use strict";
+
+  var root = document.querySelector("[data-explorer]");
+  if (!root) return;
+  var data = JSON.parse(root.querySelector(".explorer-data").textContent);
+  var list = root.querySelector(".bars");
+  var summary = root.querySelector(".explorer-summary");
+  var labels = { all: "all days", rainy: "rainy days", hot: "hot days (80°F or more)", high311: "high-311 days" };
+  var type = "all";
+  var selected = "Tenderloin";
+
+  function rate(d) { return type === "all" ? d.all_days_rate : d[type + "_rate"]; }
+  function fmt(n) { return n.toFixed(3); }
+  function signed(p) { return (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p).toFixed(1) + "%"; }
+
+  function describe(d) {
+    var sorted = data.slice().sort(function (a, b) { return rate(b) - rate(a); });
+    var rank = sorted.indexOf(d) + 1;
+    if (type === "all") {
+      return d.district + " averaged " + fmt(d.all_days_rate) + " reported incidents per 1,000 residents a day, " +
+        (rank === 1 ? "the highest" : "number " + rank) + " of the ten districts.";
+    }
+    var pct = d[type + "_pct"];
+    var dir = pct > 0 ? "higher than" : pct < 0 ? "lower than" : "the same as";
+    return "On " + labels[type] + ", " + d.district + " averaged " + fmt(d[type + "_rate"]) +
+      " per 1,000 residents a day, " + Math.abs(pct).toFixed(1) + "% " + dir + " on its other days (" +
+      fmt(d[type + "_other_rate"]) + ").";
+  }
+
+  function render() {
+    var sorted = data.slice().sort(function (a, b) { return rate(b) - rate(a); });
+    var max = Math.max.apply(null, data.map(function (d) { return d.all_days_rate; }).concat(sorted.map(rate)));
+    list.innerHTML = "";
+    sorted.forEach(function (d) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bar-row";
+      btn.setAttribute("aria-pressed", String(d.district === selected));
+      var pct = type === "all" ? null : d[type + "_pct"];
+      btn.innerHTML =
+        '<span class="bar-name">' + d.district + "</span>" +
+        '<span class="bar-track"><span class="bar-fill" style="width:' + (rate(d) / max * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="bar-value">' + fmt(rate(d)) + "</span>" +
+        (pct === null ? "" : '<span class="bar-pct ' + (pct > 0 ? "up" : "down") + '">' + signed(pct) + "</span>");
+      btn.setAttribute("aria-label", d.district + ": " + fmt(rate(d)) + " per 1,000 residents a day" +
+        (pct === null ? "" : ", " + signed(pct) + " versus its other days"));
+      btn.addEventListener("click", function () { selected = d.district; render(); });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+    root.classList.toggle("has-pct", type !== "all");
+    var current = data.filter(function (d) { return d.district === selected; })[0];
+    summary.textContent = describe(current);
+  }
+
+  root.querySelectorAll('input[name="daytype"]').forEach(function (input) {
+    input.addEventListener("change", function () { type = input.value; render(); });
+  });
+
+  root.hidden = false;
+  render();
+})();
