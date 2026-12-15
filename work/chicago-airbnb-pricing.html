@@ -27,6 +27,8 @@
         <ul>
           <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../photography.html">Photography</a></li>
+          <li><a href="../life-in-the-us.html">Life in the US</a></li>
           <li><a href="../about.html">About</a></li>
         </ul>
       </nav>
@@ -37,20 +39,41 @@
     <header class="project-header">
       <div class="container">
         <p class="breadcrumb"><a href="../index.html#work">← All work</a></p>
-        <span class="eyebrow">Team course project · Inside Airbnb, Chicago</span>
+        <span class="eyebrow">Team course project · BDI 513 Data Storytelling</span>
         <h1>How to price a room in Chicago</h1>
         <p class="lead">What is each feature of a Chicago Airbnb worth per night? We modeled the listed prices of 7,418 listings and turned the model into a Host Guide that any host can try.</p>
         <dl class="meta-row">
           <div><dt>Role</dt><dd>Data-box framing and exploratory data analysis</dd></div>
-          <div><dt>Timeline</dt><dd>Fall 2026, presented Dec 7, 2026</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026 · BDI 513 Data Storytelling · presented Dec 7, 2026</dd></div>
           <div><dt>Team</dt><dd>Team project: Group 10 "Mr. Wii", five students</dd></div>
           <div><dt>Tools</dt><dd>Wolfram Language, Excel, regression</dd></div>
         </dl>
       </div>
     </header>
     <div class="container project-body">
+      <section class="try-it" aria-labelledby="try">
+        <span class="eyebrow">Try it first</span>
+        <h2 id="try">Price a Chicago listing yourself</h2>
+        <p>The Host Guide is the tool our model became. Describe a home and it estimates a nightly price from 7,418 real Chicago listings, then shows what similar homes charge.</p>
+        <ol class="try-steps">
+            <li>Choose a community area and a room type.</li>
+            <li>Set the number of guests, bedrooms and baths, and how many reviews the listing has.</li>
+            <li>Read the estimate and the range that half of similar homes fall in. For a 2-guest, 1-bedroom entire home in the Near North Side it gives about $357, with half of similar homes between $274 and $465.</li>
+            <li>Scroll on for the price map, the words guests use in reviews, and the closest booked homes.</li>
+        </ol>
+        <div class="embed embed-app embed-desktop">
+          <iframe src="https://www.wolframcloud.com/obj/sc219/ChicagoAirbnbHostGuide" title="Chicago Airbnb Host Guide, interactive Wolfram app" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="try-fallback">
         <figure class="figure ">
-          <img src="../assets/img/chicago-airbnb-pricing/host-question.jpg" alt="Slide titled A new Near North Side 1-bedroom: about $357, with the model estimate and the percentage effect of each feature on price." width="1600" height="900">
+          <img src="../assets/img/chicago-airbnb-pricing/host-guide.jpg" alt="The Chicago Host Guide price estimate screen: inputs for area, room type, guests, bedrooms, baths and reviews, and an estimate of $357 per night with a range of $274 to $465." width="1140" height="1065">
+          <figcaption>The Host Guide's price estimate: $357 a night for a 2-guest, 1-bedroom entire home in the Near North Side, with half of similar homes between $274 and $465.</figcaption>
+        </figure>
+        </div>
+        <p class="btn-row"><a class="btn" href="https://www.wolframcloud.com/obj/sc219/ChicagoAirbnbHostGuide" target="_blank" rel="noopener">Open the Host Guide</a></p>
+      </section>
+        <figure class="figure ">
+          <img src="../assets/img/chicago-airbnb-pricing/host-question.jpg" alt="Slide titled A new Near North Side 1-bedroom: about $357, with the model estimate and the percentage effect of each feature on price." width="1600" height="900" loading="lazy">
           <figcaption>The question a host actually asks, answered by the model: a new 1-bedroom in the Near North Side should list for about $357 a night.</figcaption>
         </figure>
 
@@ -145,15 +168,7 @@
 
       <section class="project-section" aria-labelledby="guide">
         <h2 id="guide">The Host Guide</h2>
-        <p>We built the model into a web app in Wolfram. A host picks an area, room type and size, and gets a price estimate, the range of similar homes, a price map, review words and the closest booked homes.</p>
-        <figure class="figure ">
-          <img src="../assets/img/chicago-airbnb-pricing/host-guide.jpg" alt="The Chicago Host Guide price estimate screen: inputs for area, room type, guests, bedrooms, baths and reviews, and an estimate of $357 per night with a range of $274 to $465." width="1140" height="1065" loading="lazy">
-          <figcaption>The Host Guide's price estimate: $357 a night for a 2-guest, 1-bedroom entire home in the Near North Side, with half of similar homes between $274 and $465.</figcaption>
-        </figure>
-        <div class="embed embed-app embed-desktop">
-          <iframe src="https://www.wolframcloud.com/obj/sc219/ChicagoAirbnbHostGuide" title="Chicago Airbnb Host Guide, interactive Wolfram app" loading="lazy"></iframe>
-        </div>
-        <p class="btn-row" style="margin-top: 1.5rem;"><a class="btn" href="https://www.wolframcloud.com/obj/sc219/ChicagoAirbnbHostGuide" target="_blank" rel="noopener">Try the Host Guide</a></p>
+        <p>We built the model into a web app in Wolfram, the one you can try at the top of this page. A host picks an area, room type and size, and gets a price estimate, the range of similar homes, a price map, review words and the closest booked homes.</p>
         <div class="callout">
           <p><strong>Limits.</strong> One snapshot (Sep 19, 2026), so no trend over time. Listed price, not the price guests paid. Revenue and nights booked are Inside Airbnb estimates. The percentages describe links in the data, not causes.</p>
         </div>

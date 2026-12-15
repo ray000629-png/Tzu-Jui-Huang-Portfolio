@@ -480,6 +480,11 @@ a:hover {
   color: var(--color-muted);
 }
 
+.hero-aside {
+  margin: calc(-1 * var(--space-4)) 0 var(--space-6);
+  color: var(--color-muted);
+}
+
 .hero-meta {
   margin: var(--space-6) 0 0;
   padding: var(--space-5) 0 0;
@@ -1720,3 +1725,39 @@ td code {
 }
 
 body.lb-open { overflow: hidden; }
+
+/* ---------- 16. "Try it first" block on interactive projects ---------- */
+.try-it {
+  margin: var(--space-7) 0 var(--space-8);
+  padding: clamp(var(--space-5), 3vw, var(--space-7));
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.try-it h2 { margin-bottom: var(--space-4); }
+.try-it > p { max-width: var(--max-prose); }
+
+.try-steps {
+  max-width: var(--max-prose);
+  margin: 0 0 var(--space-6);
+  padding-left: 1.25rem;
+}
+
+.try-steps li + li { margin-top: var(--space-2); }
+
+.try-it .embed { margin-bottom: var(--space-5); }
+.try-it .btn-row { margin: 0; }
+.try-fallback figure { margin-top: 0; }
+
+/* On phones the live embed is hidden; a screenshot and the button carry it */
+@media (min-width: 768px) {
+  .try-fallback { display: none; }
+}
+
+.embed-site { height: 760px; }
+
+@media (min-width: 768px) {
+  .figure-pair.wide-right { grid-template-columns: 1fr 2fr; }
+  .figure-pair.hero-pair { align-items: end; margin-top: var(--space-7); }
+}
