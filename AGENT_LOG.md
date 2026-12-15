@@ -98,3 +98,5 @@ A record of every coding-agent session used to build this site, as required by t
   - Personal sentences for Life in the US.
   - The review's post-deadline items (3.2–3.4).
 - **Checks:** `scripts/check_site.py` passes on 11 pages. Playwright at 360–1920 px: no horizontal overflow and no script errors; the explorer was tested by click at 360 and 1440 px.
+
+- **Follow-up (same day):** owner confirmed overlapping job-type counts and San Diego State University; both are now stated on the CAHSR page. The Q7–Q10 checker scope stays unclaimed (owner unsure). Life in the US stays without extra text (owner's choice). The new dashboard screenshot was not used: its map is zoomed into Canada and the Pacific Northwest, and its footer names teammates.

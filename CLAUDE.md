@@ -88,7 +88,8 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Client: California High-Speed Rail Authority. SJSU Honors Practicum client project.
    - Role: Project Lead and Research Consultant. Team: Marketing and Business Analytics students.
    - Result: the framework was formally adopted into the Authority's internal system and extended to a Canada regional study. Use exactly "framework … formally adopted into the Authority's internal system" everywhere.
-   - Open questions for the owner: the six job-type counts sum to 70 vs 57 skills (overlap?); "San Diego University" is the dashboard's label (SDSU or USD?).
+   - Owner confirmed 12/15: some skills count toward several job types (so 16+14+13+11+8+8 = 70 > 57); "San Diego University" in the dashboard is San Diego State University.
+   - Dashboard screenshots must crop the "Designed by …" credit line (teammate names).
    - Tools: Tableau · Data Modeling · Research.
 3. **Western Digital — Generative AI adoption & storage forecast** (A) — `work/western-digital-genai-forecast.html`
    - SJSU Honors Practicum client project, Feb–May 2024. Role: Data Analyst and Research Consultant.
