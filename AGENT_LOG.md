@@ -101,3 +101,15 @@ A record of every coding-agent session used to build this site, as required by t
 
 - **Follow-up (same day):** owner confirmed overlapping job-type counts and San Diego State University; both are now stated on the CAHSR page. The Q7–Q10 checker scope stays unclaimed (owner unsure). Life in the US stays without extra text (owner's choice). The new dashboard screenshot was not used: its map is zoomed into Canada and the Pacific Northwest, and its footer names teammates.
 - **Follow-up 2:** replaced the CAHSR dashboard screenshot and thumbnail with the owner's clean public-view capture (full U.S. map, no toolbar); the "Designed by" line with names was cropped off and metadata removed.
+
+---
+
+## Session 1, continued — 2026-12-15 · "My path" timeline, Home cooking, piano piece
+
+- **Tool:** Claude Code on the web (exact model listed in the Canvas submission)
+- **Asked:** an interactive timeline on Home like a reference screenshot; name the piano piece (*Autumn Leaves*, jazz piano); add a cooking page from my photos and brief.
+- **Changed:**
+  - Home intro now has a "My path" card: Feng Chia → San José State → Illinois (Now) → Next (target roles). Steps open and close as an accessible accordion (`aria-expanded`, keyboard, one open at a time); all steps show without JavaScript. Two degree lines removed from the hero to avoid repeating them.
+  - Added `home-cooking.html`: 15 photos in justified rows with no gap, so the granite counter runs across each row. On phones the rows go two across. Images re-saved without metadata, with WebP sizes; the lightbox works here too. Added to the Beyond work sub-nav, the home grid and About.
+  - Music page names *Autumn Leaves*.
+- **Checks:** `scripts/check_site.py` passes on 12 pages. Playwright at 360–2600 px: no horizontal overflow; cooking rows have 0 px seams, equal heights and no upscaling; timeline tested by click at 390 and 1440 px.

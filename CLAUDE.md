@@ -27,6 +27,7 @@ work/<slug>.html           One project page per work item (template in section 7
 photography.html           Photo portfolio: horizon strip, daylight → last light → after dark
 life-in-the-us.html        Photo story (title only, no other copy, per the owner's photo brief)
 music.html                 Piano recording (video + poster)
+home-cooking.html          Home cooking photos ("one long table" rows, per the owner's cooking brief)
 css/site.css               All styles; design tokens at the top
 js/site.js                 Mobile nav (+ lightbox later)
 assets/img/<slug>/         Optimized images per page (EXIF stripped)
@@ -36,7 +37,7 @@ scripts/check_site.py      Link / image / placeholder checker
 AGENT_LOG.md               Session log (required by the syllabus)
 ```
 
-**Navigation:** link only to pages that exist. Main menu: Home · Work (`index.html#work`) · Beyond work (`index.html#beyond`) · About. Photography, Life in the US and Music carry a "Beyond work" sub-nav (`subnav()` in the generator) and mark Beyond work as current.
+**Navigation:** link only to pages that exist. Main menu: Home · Work (`index.html#work`) · Beyond work (`index.html#beyond`) · About. Photography, Life in the US, Home cooking and Music carry a "Beyond work" sub-nav (`subnav()` in the generator) and mark Beyond work as current.
 Header and footer markup must be identical on every page (only relative-path prefixes differ under `work/`).
 
 ## 3. Contact (the only contact info allowed on the site)
@@ -69,7 +70,8 @@ Header and footer markup must be identical on every page (only relative-path pre
 - **Hero:** "Hi, I'm Ray." + "I'm an analyst at heart. I like questions where the data comes from several places and doesn't quite agree, and I keep checking until I know what it actually says."
 - **Languages:** Mandarin, Taiwanese, English, Japanese (JLPT N1).
 - **Journey:** Taiwan → San José, CA → Champaign, IL.
-- **Outside work:** photography; documenting life in the US; piano (plays daily, working toward Liszt's *Liebestraum*).
+- **Outside work:** photography; documenting life in the US; cooking and sharing meals at home; piano (plays daily, working toward Liszt's *Liebestraum*).
+- **Home intro:** a clickable "My path" timeline (Feng Chia → SJSU → UIUC now → Next roles), one step open at a time, all open without JS.
 - **Tools named in the projects:** Python, SQL, BigQuery, DuckDB, Tableau, Excel, Wolfram Language, JavaScript, Chart.js, Leaflet, Claude Code.
 - **Source of profile facts:** the owner's resume (not committed; contains a phone number that must never appear on the site).
 
@@ -119,7 +121,9 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Tools: Wolfram Language · EDA · Regression.
 7. **Photography** (B) — `photography.html` — **built 12/15** from the owner's photo brief (`PHOTO_PORTFOLIO_BRIEF.md`, not committed). 29 photos, captions and alt text exactly as supplied; no dates, numbers or camera data on screen.
 8. **Life in the US** (B) — `life-in-the-us.html` — **built 12/15**, 12 photos. Owner confirmed the people in group photos agreed to appear.
-9. **Piano** (B) — `music.html` — **built 12/15** from the owner's 60-second .mov, re-encoded to `assets/video/piano.mp4` (H.264, 3.9 MB) with all metadata removed (the original held a capture date). The piece in the recording is not named on the site: ask the owner before naming it.
+9. **Piano** (B) — `music.html` — **built 12/15** from the owner's 60-second .mov, re-encoded to `assets/video/piano.mp4` (H.264, 3.9 MB) with all metadata removed (the original held a capture date). The piece is *Autumn Leaves*, played as jazz piano (owner confirmed 12/15).
+
+10. **Home cooking** (B) — `home-cooking.html` — **built 12/15** from the owner's cooking brief (`HOME_COOKING_BRIEF.md`, not committed): 15 photos, captions and alt text exactly as supplied, rows edge to edge with 0 px gaps, background is the brand's warm ink instead of the brief's `#2E2B2A`, title only.
 
 **Interactive projects** (CAHSR, College-Town, Airbnb) open with a "Try it first" block right under the header: one short paragraph on what it is, numbered steps, the live embed on ≥ 768 px, a screenshot + button on phones. **Team photos** (Western Digital, ICBSC) sit at the top of their pages.
 
