@@ -8,7 +8,8 @@ Personal portfolio of Tzu-Jui (Ray) Huang, M.S. Business Analytics student at th
 
 ```
 index.html            Home: hero, introduction, selected work, contact
-about.html            About page
+about.html            About: education, experience, skills, languages, awards
+work/*.html           One case-study page per project
 css/site.css          Styles and design tokens
 js/site.js            Mobile navigation
 assets/               Favicon, images and documents
@@ -21,7 +22,8 @@ AGENT_LOG.md          Record of coding-agent sessions
 
 - Plain HTML, CSS and JavaScript, with no build step. Hosted on GitHub Pages from `main`, folder `/ (root)`.
 - Built step by step with Claude Code on the web; every session is logged in [`AGENT_LOG.md`](AGENT_LOG.md).
-- Fonts: [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts.
+- Fonts: [Newsreader](https://fonts.google.com/specimen/Newsreader) and [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) from Google Fonts.
+- Project images are screenshots of my own live sites and slides from my own presentations, resized with EXIF metadata removed.
 
 ## Checking the site
 

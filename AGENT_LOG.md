@@ -16,3 +16,19 @@ A record of every coding-agent session used to build this site, as required by t
   - Added `scripts/check_site.py` (broken links/images/anchors, root-absolute URLs, placeholder text, `<h1>`, alt text, duplicate titles).
 - **Checks:** checker reports no problems. Playwright at 360, 390, 768 and 1440 px: no horizontal overflow on either page; body text 17 px; mobile menu opens and closes on Esc.
 - **Not done yet:** LinkedIn link (URL not provided), About page content, work items.
+
+---
+
+## Session 1, continued — 2026-12-15 · Warm redesign, About page and five case studies
+
+- **Tool / model:** Claude Code on the web, Opus 5.5
+- **Asked:** use my resume (not to be committed) for the About page; build pages from my LinkedIn, live sites, Tableau dashboard, Western Digital and Airbnb decks, ICBSC report and photos; don't name teammates; make the design more minimal, warm and aesthetic instead of high-tech; follow the instructor's announcement ("show what you actually did": problem, data, method, findings with numbers, credit).
+- **Changed:**
+  - Restyled the whole site: oat and terracotta palette, Newsreader + Source Sans 3, arched portrait, borderless cards, no grid motif.
+  - Wrote `about.html` from the resume (education, projects at a glance, skills, languages, certifications, awards, outside work, contact). No phone number; resume file not added.
+  - Built five project pages under `work/`: College-Town Home Sales, CAHSR workforce dashboard, Western Digital generative AI forecast, ICBSC strategy, Chicago Airbnb pricing. Each has a role/timeline/team/tools row, the problem, what I did, the real screenshots or slides, findings written as conclusions with numbers, and credits.
+  - Images: screenshots of the live home-sales site and Wolfram Host Guide (Playwright), the Tableau dashboard (credit line with names cropped out), slides without names, three report pages; all resized and EXIF-free.
+  - Redesigned `index.html` with the portrait hero, intro, five project cards and LinkedIn.
+  - Updated `CLAUDE.md` (LinkedIn, no-names rule, corrected map credit, ICBSC number sources, design direction).
+- **Accuracy notes:** every number was checked against its source deck, report, live site or the resume. ICBSC's 55.4% and 22.06% are not in the written report; they come from the final pitch (resume) and are labeled as pitch projections.
+- **Checks:** `scripts/check_site.py` reports no problems on 7 pages. Playwright at 360, 390, 768, 1024 and 1440 px: no horizontal overflow and no broken images on any page.

@@ -36,7 +36,7 @@ scripts/check_site.py      Link / image / placeholder checker
 AGENT_LOG.md               Session log (required by the syllabus)
 ```
 
-**Navigation:** link only to pages that exist. Order: Home · Work · About · Photography · Life in the US · Music.
+**Navigation:** link only to pages that exist. Currently Home · Work (`index.html#work`) · About; add Photography · Life in the US · Music when those pages exist.
 Header and footer markup must be identical on every page (only relative-path prefixes differ under `work/`).
 
 ## 3. Contact (the only contact info allowed on the site)
@@ -44,7 +44,7 @@ Header and footer markup must be identical on every page (only relative-path pre
 - Personal email: `ray000629@gmail.com`
 - School email: `tzujuih2@illinois.edu`
 - GitHub: `https://github.com/ray000629-png`
-- LinkedIn: **URL not yet provided — ask the owner. Do not guess it.**
+- LinkedIn: `https://www.linkedin.com/in/tzu-jui-huang/`
 - **Never** add a phone number, home address, or a resume file.
 
 ## 4. Quality rules (rubric: polish 80 pts, accuracy 20 pts)
@@ -54,7 +54,7 @@ Header and footer markup must be identical on every page (only relative-path pre
 - No broken internal links, images, or `#anchors`. Every `<img>` has meaningful `alt`. One `<h1>` per page. Unique `<title>` and meta description per page.
 - No raw code dumps, no raw `.ipynb` / `.twbx` links as the work itself. A project page must stand on its own; original files are linked only as extras.
 - **Never invent numbers, names, dates, quotes, or images.** Every figure must match section 6 or the owner's source files. If a source disagrees with this file, stop and ask.
-- Credit teammates, other people's code, and data sources on every project page.
+- Credit data sources and say clearly when a project is team work. **Do not name teammates** (owner's choice): write "team project" and describe only Ray's own part. Do not use slides or pages that show teammates' names (e.g. title and team slides); crop names out of screenshots.
 - Uploaded private files (resumes, `.docx`, raw notebooks, raw datasets) are **not** committed unless the owner says so.
 - All images: resized (≤ 1600 px for figures, ≤ 2000 px for photos, ~600 px thumbnails), EXIF/GPS stripped.
 
@@ -70,7 +70,7 @@ Header and footer markup must be identical on every page (only relative-path pre
 - **Journey:** Taiwan → San José, CA → Champaign, IL.
 - **Outside work:** photography; documenting life in the US; piano (plays daily, working toward Liszt's *Liebestraum*).
 - **Tools named in the projects:** Python, SQL, BigQuery, DuckDB, Tableau, Excel, Wolfram Language, JavaScript, Chart.js, Leaflet, Claude Code.
-- **Still needed from the owner:** LinkedIn URL, full skills list, certifications & awards list, portrait photo.
+- **Source of profile facts:** the owner's resume (not committed; contains a phone number that must never appear on the site).
 
 Tone: first person, confident and plain, no buzzword stacking.
 
@@ -82,7 +82,7 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Live: `https://ray000629-png.github.io/campustown-home-sales-site/` · code: `https://github.com/ray000629-png/campustown-home-sales-site`
    - Course Final Project (Website Project Part 2). Built and directed end to end with Claude Code, including verifying answers with an independent Python checker.
    - Tools: JavaScript · Chart.js · Leaflet · Python.
-   - Credits: dataset from the University of Illinois–Deloitte Foundation Center for Business Emerging Technologies; map tiles © CARTO / OpenStreetMap contributors; built with Claude Code.
+   - Credits: dataset from the University of Illinois–Deloitte Foundation Center for Business Emerging Technologies; map is Leaflet with U.S. state outlines from the U.S. Census Bureau (no CARTO tiles); Chart.js; built with Claude Code.
 2. **CAHSR Workforce Dashboard** (A) — `work/cahsr-workforce-dashboard.html`
    - Client: California High-Speed Rail Authority. SJSU Honors Practicum client project.
    - Role: Project Lead and Research Consultant. Team: Marketing and Business Analytics students.
@@ -93,39 +93,40 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Adoption forecast benchmarked against 13 years of U.S. smartphone adoption, projected from recent YoY trends → mainstream (> 50%) by early 2027.
    - Storage model: 34M AI images/day at SDXL 1.0 resolutions → 9.5–38.1 PB of new data per year (low / high-resolution scenarios).
    - 4 recommendations across 5 industries.
-   - Only visuals allowed: team group photo, presentation title slide.
+   - Visuals: team photo and slides from the final deck that show no names (not the title or team slides).
    - Tools: Forecasting · Excel · Market Research.
 4. **ICBSC — International Collegiate Business Strategy Competition** (A) — `work/icbsc-business-strategy.html`
    - Team Blue Ocean ST. Role: Chief Data Analytics Officer.
-   - Results: Runner-Up, Overall Performance; Runner-Up, Best Written Documents. 55.4% share-price growth and 22.06% ROI by Year 5 (verify against the report before publishing).
+   - Results: Runner-Up, Overall Performance; Runner-Up, Best Written Documents. 55.4% share-price growth and 22.06% ROI by Year 5 come from the final pitch (resume), **not** the written report; label them as pitch projections.
+   - The written report (submitted Mar 11, 2025) has empty appendix tables and lists teammates, so it is not linked; only the cover, page 1 and page 5 are shown.
    - Tools: Strategy · Excel KPI Tracking · Finance.
 5. **SF Patrol Allocation** (A) — `work/sf-patrol-allocation.html`
-   - Team: David Flores, Aiqi Wang, Grace Requeno, Tzu-Jui Huang.
-   - Ray's parts: data integration, shared grain decision, validation checks, NOAA weather source.
+   - Team project (four students; do not name teammates). BADM 554, Aug 2026 – present. Role: Data Integrator & Analyst.
+   - Ray's parts: data integration, shared grain decision (chosen from 3 design options), validation checks, NOAA weather source.
+   - Resume facts: 21,910 district-day rows; 768K SFPD incidents; 3.9M 311 requests; high-311-demand days had ~17% more incidents per resident than other days in Tenderloin and Southern; rainy days showed no increase in any district.
+   - Status: waiting for the team repo link and slides before building the page.
    - Star schema, fact table at district-day grain. 38 automated checks tying 100% of counts back to source; caught an AM/PM timestamp bug.
    - Data: SFPD incident reports (DataSF), SF 311 (DataSF), NOAA GSOD, U.S. Census Bureau ACS.
    - Tools: SQL · BigQuery · DuckDB · Data Warehousing.
 6. **Chicago Airbnb Pricing** (A) — `work/chicago-airbnb-pricing.html`
-   - Group 10 "Mr. Wii" (member names needed). Ray's parts: data-box framing and EDA.
+   - Group 10 "Mr. Wii", five students (do not name them). Ray's parts: data-box framing and EDA. Source: final deck, Dec 7, 2026 (slides 2–10 used; slide 1 lists names).
    - Data: Inside Airbnb (Chicago). Built in Wolfram Language; includes a pricing assistant.
    - Tools: Wolfram Language · EDA · Regression.
-7. **Photography** (B) — `photography.html`
-8. **Life in the US** (B) — `life-in-the-us.html`
-9. **Piano** (B) — `music.html`
+7. **Photography** (B) — `photography.html` — waiting for photos.
+8. **Life in the US** (B) — `life-in-the-us.html` — waiting for photos.
+9. **Piano** (B) — `music.html` — waiting for the video (the 12/15 upload contained only a still photo).
 
 ## 7. Design direction
 
-**Concept: "editorial analytics."** A calm, print-like layout (think a well-set report or a photo book) that lets
-charts, screenshots and photographs carry the page. It suits someone whose work is analytics but whose
-hobbies are photography and piano: precise, quiet, warm.
+**Concept: warm minimal** (owner's request, 12/15): minimalist but warm and aesthetic, not a high-tech look.
+Think a quiet photo book or a well-set magazine page.
 
-- **Type:** Source Serif 4 (headings, display, pull quotes) + Inter (body, UI, labels). Google Fonts, `display=swap`.
-- **Color:** warm paper background `#F7F5F0`, ink text `#1B1F24`, muted text `#5A6270`, hairlines `#E2DED4`,
-  accent deep ink-blue `#1E4D6B` (links, buttons), secondary warm clay `#B5562E` (small highlights, eyebrows only).
-  All text pairs meet WCAG AA.
-- **Layout:** max content width ~1100 px; generous whitespace; 8-px spacing scale; thin hairline rules instead of heavy boxes; subtle chart-paper grid behind the hero.
-- **Components:** small uppercase "eyebrow" labels; cards with a fixed 16:10 image ratio and tag chips; pill tags; primary (filled) and secondary (outline) buttons.
-- **Motion:** minimal (hover lift on cards, smooth focus). Respect `prefers-reduced-motion`.
+- **Type:** Newsreader (headings, with italic accents in terracotta) + Source Sans 3 (body). Google Fonts, `display=swap`.
+- **Color:** oat paper `#F5F0E8`, cream surface `#FBF8F3`, warm ink `#2A2521`, muted `#6A6057`, hairlines `#E0D6C6`,
+  terracotta accent `#8C4A2F` (links, buttons, italic accents), sage `#5B6A50` (eyebrow labels). All text pairs meet WCAG AA.
+- **Layout:** max width ~1120 px, generous whitespace, hairline rules, soft rounded corners (14 px), no grids or tech motifs.
+- **Components:** arched portrait frame; borderless cards with a 16:10 image and pill tags; pill buttons; meta row; stat tiles; callouts; tables that scroll in their own box.
+- **Motion:** minimal (slow image zoom on card hover). Respect `prefers-reduced-motion`.
 - **Mobile-first:** hamburger menu below 768 px (`aria-expanded`, keyboard operable, closes on Esc and link click). No horizontal scroll at 360 px.
 
 **Project page template** (every `work/*.html`):
@@ -136,5 +137,5 @@ hobbies are photography and piano: precise, quiet, warm.
 5. What I did — my specific contribution
 6. The work — screenshots, charts, tables, embeds, each with a caption
 7. Results — outcomes, numbers from section 6 only
-8. Credits & links — teammates, data sources, original files as extras
+8. Credits & links — "team project" note (no names), data sources, original files as extras
 9. Prev / next project navigation
