@@ -26,7 +26,7 @@ about.html                 About: portrait, intro, education, skills, languages,
 work/<slug>.html           One project page per work item (template in section 7)
 photography.html           Photo portfolio: horizon strip, daylight → last light → after dark
 life-in-the-us.html        Photo story (title only, no other copy, per the owner's photo brief)
-music.html                 Piano recordings (added in a later round)
+music.html                 Piano recording (video + poster)
 css/site.css               All styles; design tokens at the top
 js/site.js                 Mobile nav (+ lightbox later)
 assets/img/<slug>/         Optimized images per page (EXIF stripped)
@@ -36,7 +36,7 @@ scripts/check_site.py      Link / image / placeholder checker
 AGENT_LOG.md               Session log (required by the syllabus)
 ```
 
-**Navigation:** link only to pages that exist. Currently Home · Work (`index.html#work`) · Photography · Life in the US · About; add Music when that page exists.
+**Navigation:** link only to pages that exist. Currently Home · Work (`index.html#work`) · Photography · Life in the US · Music · About.
 Header and footer markup must be identical on every page (only relative-path prefixes differ under `work/`).
 
 ## 3. Contact (the only contact info allowed on the site)
@@ -65,7 +65,7 @@ Header and footer markup must be identical on every page (only relative-path pre
 - **Before:** B.S. Business Administration, concentration Business Analytics, San José State University — May 2025, GPA 3.94/4.0, Summa Cum Laude, honors list. Part of a 2+2 dual-degree program with Feng Chia University (Taiwan).
 - **Seeking:** Summer 2027 Data Analyst / Business Intelligence Engineer / Business Analyst internships.
 - **Positioning:** turns messy, multi-source data into dashboards and recommendations that decision-makers actually use. Proof point: the CAHSR workforce dashboard was formally adopted by the client.
-- **Tone choice (owner, 12/15):** warm and approachable, but framed as an **analyst**, not as a dashboard builder or consultant. No suit headshot; the hero uses `assets/img/about/ray-autumn.jpg` (crop of `photography/portrait-autumn`). The owner may send a photo holding a camera to use instead.
+- **Tone choice (owner, 12/15):** warm and approachable, but framed as an **analyst**, not as a dashboard builder or consultant. No suit headshot. Home hero uses `assets/img/about/ray-camera.jpg` (owner holding a camera); About uses `assets/img/about/ray-autumn.jpg` (crop of `photography/portrait-autumn`).
 - **Hero:** "Hi, I'm Ray." + "I'm an analyst at heart. I like questions where the data comes from several places and doesn't quite agree, and I keep checking until I know what it actually says."
 - **Languages:** Mandarin, Taiwanese, English, Japanese (JLPT N1).
 - **Journey:** Taiwan → San José, CA → Champaign, IL.
@@ -116,7 +116,7 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Tools: Wolfram Language · EDA · Regression.
 7. **Photography** (B) — `photography.html` — **built 12/15** from the owner's photo brief (`PHOTO_PORTFOLIO_BRIEF.md`, not committed). 29 photos, captions and alt text exactly as supplied; no dates, numbers or camera data on screen.
 8. **Life in the US** (B) — `life-in-the-us.html` — **built 12/15**, 12 photos. Owner confirmed the people in group photos agreed to appear.
-9. **Piano** (B) — `music.html` — waiting for the video (both 12/15 uploads were still photos).
+9. **Piano** (B) — `music.html` — **built 12/15** from the owner's 60-second .mov, re-encoded to `assets/video/piano.mp4` (H.264, 3.9 MB) with all metadata removed (the original held a capture date). The piece in the recording is not named on the site: ask the owner before naming it.
 
 **Interactive projects** (CAHSR, College-Town, Airbnb) open with a "Try it first" block right under the header: one short paragraph on what it is, numbered steps, the live embed on ≥ 768 px, a screenshot + button on phones. **Team photos** (Western Digital, ICBSC) sit at the top of their pages.
 
