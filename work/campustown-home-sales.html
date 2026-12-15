@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College-Town Home Sales Report — Ray Huang</title>
+  <meta name="description" content="Case study: an interactive report on 35,442 home sales in 18 college towns, built by directing Claude Code and verified with an independent Python check.">
+  <meta name="theme-color" content="#F5F0E8">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="Tzu-Jui (Ray) Huang, home">Ray Huang<span class="brand-dot" aria-hidden="true">.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="project-header">
+      <div class="container">
+        <p class="breadcrumb"><a href="../index.html#work">← All work</a></p>
+        <span class="eyebrow">Course final project · Website Project Part 2</span>
+        <h1>What homes cost, and how fast they sell, in 18 college towns</h1>
+        <p class="lead">An interactive report that answers ten questions about 35,442 home sales near 11 university campuses. Every number is computed from the raw data in the browser each time the page opens.</p>
+        <dl class="meta-row">
+          <div><dt>Role</dt><dd>Sole builder. I set the data rules, directed Claude Code and verified every answer.</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+          <div><dt>Team</dt><dd>Individual project</dd></div>
+          <div><dt>Tools</dt><dd>JavaScript, Chart.js, Leaflet, Python, Claude Code</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="container project-body">
+        <figure class="figure ">
+          <img src="../assets/img/campustown-home-sales/hero.jpg" alt="Opening screen of the report: a navy header with the title, a short introduction and four summary numbers." width="1440" height="900">
+          <figcaption>The report's opening screen: 35,442 home sales in 18 cities around 11 campus areas, sold between Mar 2023 and Mar 2026.</figcaption>
+        </figure>
+
+      <section class="project-section" aria-labelledby="context">
+        <h2 id="context">The problem</h2>
+        <p>The assignment gave every student the same raw file of college-town home sales and ten questions to answer, from "which city has the highest median price?" to "which month has the most sales?" The goal was a public website that answers them clearly and lets a visitor explore the data on their own.</p>
+        <p>The data has traps. Some prices are impossible ($0, or an $81.5 million "home" that is almost certainly a commercial property), dates are sometimes blank, and one tax bill is $1,000,000,000. An answer is only as good as the rules used to clean it, so those rules had to be stated on the page.</p>
+      </section>
+
+      <section class="project-section" aria-labelledby="data">
+        <h2 id="data">The data</h2>
+        <ul class="stats">
+          <li><span class="stat-value">35,442</span><span class="stat-label">completed home sales</span></li>
+          <li><span class="stat-value">18</span><span class="stat-label">cities around 11 campus areas</span></li>
+          <li><span class="stat-value">3 years</span><span class="stat-label">of sale dates, Mar 2023 – Mar 2026</span></li>
+          <li><span class="stat-value">71</span><span class="stat-label">rows (0.20%) removed by the price rule</span></li>
+        </ul>
+        <p>Source: College-town home sales dataset, version 1.0 (2026), University of Illinois–Deloitte Foundation Center for Business Emerging Technologies, collected March 2026.</p>
+      </section>
+
+      <section class="project-section" aria-labelledby="did">
+        <h2 id="did">What I did</h2>
+        <ul>
+          <li><strong>Set the rules before the answers.</strong> A valid price is $10,000 to $5,000,000. Days on market counts only sales with both a list and a contract date, so a blank date is never treated as zero. Tax burden ignores blank bills and bills above 10% of the sale price.</li>
+          <li><strong>Directed a coding agent instead of writing pandas.</strong> I used Claude Code to build the filters, the clickable map, charts for all ten questions, a side-by-side comparison, and links that save the current filters. My job was the rules, the checks and the design decisions.</li>
+          <li><strong>Verified every answer a second way.</strong> I had the agent write a separate Python script that recomputes the Q1–Q6 answers and compares them with the page. It caught a four-way tie for the fastest market that a simple "top 1" would have hidden.</li>
+          <li><strong>Caught a mismatch with the description sheet.</strong> Early city medians did not match the provided sheet. Recomputing both ways showed the sheet used a $1,000 price cutoff and my rule used $10,000, so I documented the difference.</li>
+          <li><strong>Checked every change at phone width.</strong> The first phone layouts cut off city names and pushed a table off the screen; screenshots at phone width caught both.</li>
+        </ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="work">
+        <h2 id="work">The work</h2>
+        <figure class="figure ">
+          <img src="../assets/img/campustown-home-sales/explore-map.jpg" alt="Explore section with filters, four summary numbers, a map of the 18 cities and a line chart of median sale price by quarter." width="1112" height="1160" loading="lazy">
+          <figcaption>Explore: filters for campus area, city, year, bedrooms, price, living area and basement. Every number, the map and the quarterly price line update together.</figcaption>
+        </figure>
+        <figure class="figure ">
+          <img src="../assets/img/campustown-home-sales/q1-chart.jpg" alt="Bar chart of median sale price for all 18 cities, with Davis, California highlighted in orange at $889,000." width="1160" height="775" loading="lazy">
+          <figcaption>Q1: median sale price by city. The written answer sits next to the chart, and every chart can be switched to a table.</figcaption>
+        </figure>
+        <div class="figure-pair wide-left">
+        <figure class="figure ">
+          <img src="../assets/img/campustown-home-sales/insights.jpg" alt="Insights section explaining how impossible prices move the means but not the medians, with a table of the cities affected." width="1112" height="1150" loading="lazy">
+          <figcaption>Insights: how 71 impossible prices change the means but barely touch the medians.</figcaption>
+        </figure>
+        <figure class="figure figure-phone">
+          <img src="../assets/img/campustown-home-sales/mobile.jpg" alt="The report on a phone screen, with the title and summary numbers stacked in one column." width="600" height="1298" loading="lazy">
+          <figcaption>The same report on a phone.</figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="results">
+        <h2 id="results">What the data shows</h2>
+        <div class="finding">
+          <h3>Davis, CA is the most expensive market, at almost four times Urbana, IL</h3>
+          <p>Davis has the highest median sale price, $889,000 (941 sales). Pittsboro, NC is next at $876,986. The lowest is Urbana, IL at $229,900.</p>
+        </div>
+        <div class="finding">
+          <h3>Illinois had the fastest price growth: +7.6% from 2024 to 2025</h3>
+          <p>The University of Illinois campus area's median rose from $245,000 to $263,500. Two areas fell: UNC Chapel Hill (−4.6%) and UC Davis (−1.7%). Illinois also has the highest property tax burden of the 11 campus areas, 1.93%.</p>
+        </div>
+        <div class="finding">
+          <h3>Georgia homes take almost four times as long to sell</h3>
+          <p>The University of Georgia area has a median of 27.0 days on market. Four areas tie for the fastest at 7.0 days: Illinois, Michigan, Virginia and Wisconsin.</p>
+        </div>
+        <div class="finding">
+          <h3>A few extreme sales move the averages, not the medians</h3>
+          <p>Removing the 71 impossible prices lowers the overall mean from $509,380 to $500,972, while the median stays at $410,000. That is why the report leads with medians and says which rows every mean uses.</p>
+        </div>
+        <div class="callout">
+          <p><strong>Takeaway.</strong> A coding agent made it possible to ship a real interactive report quickly, but the value came from the rules and the second, independent check of every answer.</p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="credits">
+        <h2 id="credits">Credits and links</h2>
+        <dl class="credits">
+          <dt>Data</dt>
+          <dd>College-town home sales dataset, v1.0 (2026), University of Illinois–Deloitte Foundation Center for Business Emerging Technologies.</dd>
+          <dt>Libraries and map</dt>
+          <dd>Chart.js for charts, Leaflet for the map, U.S. state outlines from the U.S. Census Bureau.</dd>
+          <dt>Built with</dt>
+          <dd>Claude Code (cloud sessions in the Claude app), directed and checked by me.</dd>
+        </dl>
+        <div class="btn-row">
+          <a class="btn" href="https://ray000629-png.github.io/campustown-home-sales-site/" target="_blank" rel="noopener">Open the live report</a>
+          <a class="btn btn-outline" href="https://github.com/ray000629-png/campustown-home-sales-site" target="_blank" rel="noopener">View code on GitHub</a>
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="More projects">
+          <a class="prev" href="chicago-airbnb-pricing.html"><span class="pager-label">← Previous</span><span class="pager-title">How to price a room in Chicago</span></a>
+          <a class="next" href="cahsr-workforce-dashboard.html"><span class="pager-label">Next →</span><span class="pager-title">Which schools train high-speed rail workers?</span></a>
+        </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Tzu-Jui Huang</p>
+      <ul class="footer-links">
+        <li><a href="mailto:ray000629@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/tzu-jui-huang/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/ray000629-png" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
