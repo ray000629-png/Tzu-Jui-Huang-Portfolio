@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chicago Airbnb Pricing — Ray Huang</title>
+  <meta name="description" content="Case study: a regression of 7,418 Chicago Airbnb listed prices and a Wolfram Host Guide that estimates a nightly price for any home.">
+  <meta name="theme-color" content="#F5F0E8">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="Tzu-Jui (Ray) Huang, home">Ray Huang<span class="brand-dot" aria-hidden="true">.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="project-header">
+      <div class="container">
+        <p class="breadcrumb"><a href="../index.html#work">← All work</a></p>
+        <span class="eyebrow">Team course project · Inside Airbnb, Chicago</span>
+        <h1>How to price a room in Chicago</h1>
+        <p class="lead">What is each feature of a Chicago Airbnb worth per night? We modeled the listed prices of 7,418 listings and turned the model into a Host Guide that any host can try.</p>
+        <dl class="meta-row">
+          <div><dt>Role</dt><dd>Data-box framing and exploratory data analysis</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026, presented Dec 7, 2026</dd></div>
+          <div><dt>Team</dt><dd>Team project: Group 10 "Mr. Wii", five students</dd></div>
+          <div><dt>Tools</dt><dd>Wolfram Language, Excel, regression</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="container project-body">
+        <figure class="figure ">
+          <img src="../assets/img/chicago-airbnb-pricing/host-question.jpg" alt="Slide titled A new Near North Side 1-bedroom: about $357, with the model estimate and the percentage effect of each feature on price." width="1600" height="900">
+          <figcaption>The question a host actually asks, answered by the model: a new 1-bedroom in the Near North Side should list for about $357 a night.</figcaption>
+        </figure>
+
+      <section class="project-section" aria-labelledby="context">
+        <h2 id="context">The problem</h2>
+        <p>New Chicago hosts have to pick a nightly price with little to go on. Some things a host cannot change, such as the location and the size of the home. Others they can, such as becoming a Superhost, collecting reviews or allowing short stays. We asked: <strong>holding the place and size fixed, what is each of these worth per night?</strong></p>
+      </section>
+
+      <section class="project-section" aria-labelledby="databox">
+        <h2 id="databox">My part 1: framing the data box</h2>
+        <p>I set up the analysis as a data box: the outcome, the drivers, and the "so what" for hosts.</p>
+        <ul>
+          <li><strong>Y (outcome):</strong> the log of the listed price per night. Logs turn each effect into a percentage, which is easier for a host to use.</li>
+          <li><strong>X a host can't change:</strong> location (neighborhood), room type and size (guests, bedrooms, bathrooms).</li>
+          <li><strong>X a host can change:</strong> Superhost status, reviews (rating and count) and minimum nights.</li>
+          <li><strong>So what:</strong> host income and pricing choices, measured as nights booked and estimated yearly revenue.</li>
+        </ul>
+        <figure class="figure ">
+          <img src="../assets/img/chicago-airbnb-pricing/data-box.jpg" alt="Data box diagram linking drivers of price (location, the home, the host, reviews, booking rules) to price per night and then to host income." width="1600" height="900" loading="lazy">
+          <figcaption>The data box: what drives the price, the outcome, and why it matters to a host.</figcaption>
+        </figure>
+      </section>
+
+      <section class="project-section" aria-labelledby="eda">
+        <h2 id="eda">My part 2: exploring the data</h2>
+        <p>We used one Inside Airbnb snapshot of Chicago from September 19, 2026.</p>
+        <ul class="stats">
+          <li><span class="stat-value">8,695</span><span class="stat-label">listings in the snapshot</span></li>
+          <li><span class="stat-value">7,452</span><span class="stat-label">with a listed price (our Y)</span></li>
+          <li><span class="stat-value">$209</span><span class="stat-label">median listed price, checked in both Wolfram and Excel ($208.93)</span></li>
+          <li><span class="stat-value">75 of 77</span><span class="stat-label">community areas with a priced listing</span></li>
+        </ul>
+        <p>Cleaning note: 234 listings labeled "private room" were actually hotels, so we moved them to the hotel room type. The mean price is $293, pulled up by a few very large homes, which is one reason we modeled the log of price.</p>
+
+        <div class="finding">
+          <h3>Downtown entire homes list for almost three times as much as those in South Chicago</h3>
+          <p>The median entire home in the Loop asks $344 a night, against $127 in South Chicago (351 versus only 14 entire homes, a small sample).</p>
+        </div>
+        <figure class="figure ">
+          <img src="../assets/img/chicago-airbnb-pricing/location.jpg" alt="Slide titled Downtown costs the most, with a Chicago map of median listed price by community area." width="1600" height="900" loading="lazy">
+          <figcaption>Median listed price by community area.</figcaption>
+        </figure>
+
+        <div class="finding">
+          <h3>Superhosts charge about 6% more for the same home</h3>
+          <p>A raw comparison makes non-Superhosts look pricier, because many are new listings with zero reviews that ask more. Once the model compares the same kind of home, Superhost status adds about 6%.</p>
+        </div>
+
+        <div class="finding">
+          <h3>Guests talk most about location and cleanliness</h3>
+          <p>In English reviews from the last 12 months, "great location" and "very clean" dominate the praise; noise and "not clean" lead the complaints.</p>
+        </div>
+        <figure class="figure ">
+          <img src="../assets/img/chicago-airbnb-pricing/reviews.jpg" alt="Slide with two word clouds of review phrases, praise and complaints, above a bar chart of reviews per year from 2016 to 2026." width="1600" height="900" loading="lazy">
+          <figcaption>Review phrases guests like and dislike (top) and review volume per year (bottom).</figcaption>
+        </figure>
+
+        <div class="finding">
+          <h3>One in five listings earned nothing last year</h3>
+          <p>21% of listings have $0 in estimated revenue over the last 365 days. For the rest, the median is $27,378 a year. These are Inside Airbnb estimates (price × nights booked), not real income.</p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="model">
+        <h2 id="model">The model</h2>
+        <p>We compared five regressions on the log listed price. All control for room type and area. Model 3 is our main model.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Model 3, log listed price per night (coefficient, t-statistic in parentheses)</caption>
+            <thead><tr><th scope="col">Driver</th><th scope="col" class="num">Coefficient (t)</th><th scope="col">In plain terms</th></tr></thead>
+            <tbody>
+              <tr><td>Each extra bedroom</td><td class="num">0.113 (14.9)</td><td>about +12% per night</td></tr>
+              <tr><td>Each extra bathroom</td><td class="num">0.123 (14.5)</td><td>about +13%</td></tr>
+              <tr><td>Each extra guest (up to 8)</td><td class="num">0.054 (12.9)</td><td>about +6%</td></tr>
+              <tr><td>Superhost</td><td class="num">0.060 (5.2)</td><td>about +6%</td></tr>
+              <tr><td>Minimum stay of 30+ nights</td><td class="num">−0.503 (−33.0)</td><td>about −40%</td></tr>
+              <tr><td>Zero reviews</td><td class="num">0.187 (8.8)</td><td>new listings ask more</td></tr>
+              <tr><td>Review volume, log(1 + n)</td><td class="num">−0.035 (−7.9)</td><td>small effect</td></tr>
+            </tbody>
+            <tfoot><tr><td>R² / N</td><td class="num">0.678 / 7,418</td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="finding">
+          <h3>Home size drives price; reviews add little</h3>
+          <p>Bedrooms, bathrooms and guest capacity carry most of the effect. Adding review volume or review score raises R² by only about 0.003. Location still matters a lot: compared with the Near North Side, the Loop is about 17% higher, West Town 24% lower and South Chicago 65% lower; a private room is about 47% cheaper than an entire home.</p>
+        </div>
+        <figure class="figure ">
+          <img src="../assets/img/chicago-airbnb-pricing/regression.jpg" alt="Slide with a regression table of five models of log listed price, with coefficients, t-statistics, R-squared and sample size." width="1600" height="900" loading="lazy">
+          <figcaption>All five models side by side. The main effects are stable across specifications.</figcaption>
+        </figure>
+      </section>
+
+      <section class="project-section" aria-labelledby="guide">
+        <h2 id="guide">The Host Guide</h2>
+        <p>We built the model into a web app in Wolfram. A host picks an area, room type and size, and gets a price estimate, the range of similar homes, a price map, review words and the closest booked homes.</p>
+        <figure class="figure ">
+          <img src="../assets/img/chicago-airbnb-pricing/host-guide.jpg" alt="The Chicago Host Guide price estimate screen: inputs for area, room type, guests, bedrooms, baths and reviews, and an estimate of $357 per night with a range of $274 to $465." width="1140" height="1065" loading="lazy">
+          <figcaption>The Host Guide's price estimate: $357 a night for a 2-guest, 1-bedroom entire home in the Near North Side, with half of similar homes between $274 and $465.</figcaption>
+        </figure>
+        <div class="embed embed-app embed-desktop">
+          <iframe src="https://www.wolframcloud.com/obj/sc219/ChicagoAirbnbHostGuide" title="Chicago Airbnb Host Guide, interactive Wolfram app" loading="lazy"></iframe>
+        </div>
+        <p class="btn-row" style="margin-top: 1.5rem;"><a class="btn" href="https://www.wolframcloud.com/obj/sc219/ChicagoAirbnbHostGuide" target="_blank" rel="noopener">Try the Host Guide</a></p>
+        <div class="callout">
+          <p><strong>Limits.</strong> One snapshot (Sep 19, 2026), so no trend over time. Listed price, not the price guests paid. Revenue and nights booked are Inside Airbnb estimates. The percentages describe links in the data, not causes.</p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="credits">
+        <h2 id="credits">Credits</h2>
+        <dl class="credits">
+          <dt>Team</dt>
+          <dd>A team project by Group 10 "Mr. Wii" (five students). My parts were the data-box framing and the exploratory analysis.</dd>
+          <dt>Data</dt>
+          <dd><a href="https://insideairbnb.com/" target="_blank" rel="noopener">Inside Airbnb</a>, Chicago listings and reviews, Sep 19, 2026, licensed under Creative Commons Attribution 4.0.</dd>
+        </dl>
+      </section>
+
+        <nav class="pager" aria-label="More projects">
+          <a class="prev" href="icbsc-business-strategy.html"><span class="pager-label">← Previous</span><span class="pager-title">Two Runner-Up awards for a simulated tracker company</span></a>
+          <a class="next" href="campustown-home-sales.html"><span class="pager-label">Next →</span><span class="pager-title">What homes cost in 18 college towns</span></a>
+        </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Tzu-Jui Huang</p>
+      <ul class="footer-links">
+        <li><a href="mailto:ray000629@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/tzu-jui-huang/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/ray000629-png" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
