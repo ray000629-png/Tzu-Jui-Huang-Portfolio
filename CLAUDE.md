@@ -67,7 +67,7 @@ Header and footer markup must be identical on every page (only relative-path pre
 - **Seeking:** Summer 2027 Data Analyst / Business Intelligence Engineer / Business Analyst internships.
 - **Positioning:** turns messy, multi-source data into dashboards and recommendations that decision-makers actually use. Proof point: the CAHSR workforce dashboard was formally adopted by the client.
 - **Tone choice (owner, 12/15):** warm and approachable, but framed as an **analyst**, not as a dashboard builder or consultant. No suit headshot. Home hero: `assets/img/about/ray-autumn.jpg`. About: `assets/img/about/ray-camera.jpg`. Photography opens with `assets/img/photography/ray-sunset.jpg` as a self-introduction (owner's choice, 12/15); `portrait-autumn` is no longer in the gallery.
-- **Hero:** "Hi, I'm Ray." + "I'm an analyst at heart. I like questions where the data comes from several places and doesn't quite agree, and I keep checking until I know what it actually says."
+- **Hero:** `<h1>` is the full name "Tzu-Jui (Ray) Huang" (owner, 12/15), eyebrow "Business analytics · Champaign, Illinois", then "I'm an analyst at heart. I like questions where the data comes from several places and doesn't quite agree, and I keep checking until I know what it actually says."
 - **Languages:** Mandarin, Taiwanese, English, Japanese (JLPT N1).
 - **Journey:** Taiwan → San José, CA → Champaign, IL.
 - **Outside work:** photography; documenting life in the US; cooking and sharing meals at home; piano (plays daily, working toward Liszt's *Liebestraum*).
