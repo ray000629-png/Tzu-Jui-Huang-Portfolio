@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>California High-Speed Rail Workforce Dashboard — Ray Huang</title>
+  <meta name="description" content="Case study: a Tableau skills map of 38 schools and 57 rail skills, built for the California High-Speed Rail Authority and adopted into its internal system.">
+  <meta name="theme-color" content="#F5F0E8">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="Tzu-Jui (Ray) Huang, home">Ray Huang<span class="brand-dot" aria-hidden="true">.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="project-header">
+      <div class="container">
+        <p class="breadcrumb"><a href="../index.html#work">← All work</a></p>
+        <span class="eyebrow">Client project · SJSU Honors Practicum × California High-Speed Rail Authority</span>
+        <h1>Which U.S. schools train the workers high-speed rail will need?</h1>
+        <p class="lead">The Authority wanted to know where its future workforce would come from. We mapped 38 institutions in 18 states against 57 technical skills and built a Tableau dashboard that leadership can filter on its own.</p>
+        <dl class="meta-row">
+          <div><dt>Role</dt><dd>Project Lead and Research Consultant</dd></div>
+          <div><dt>Timeline</dt><dd>Sep 2024 – Dec 2024</dd></div>
+          <div><dt>Team</dt><dd>Team project with SJSU marketing and business analytics students; I led it</dd></div>
+          <div><dt>Tools</dt><dd>Tableau, data modeling, curriculum research</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="container project-body">
+        <figure class="figure ">
+          <img src="../assets/img/cahsr-workforce-dashboard/dashboard.jpg" alt="Tableau dashboard titled Railway Education in the United States (2024): filters for school, job type and skill; totals of 55 skills offered and 38 schools; a U.S. map of schools; a treemap of skills by job type; a bar chart of skills per school; and a ranked list of skills." width="1600" height="922">
+          <figcaption>The finished dashboard. Filter by school, job type or skill, and every view updates: the map (blue = required in the curriculum, yellow = optional), the job-type treemap, skills per school and how often each skill is offered.</figcaption>
+        </figure>
+
+      <section class="project-section" aria-labelledby="results-top">
+        <h2 id="results-top">Result</h2>
+        <div class="callout">
+          <p><strong>The framework was formally adopted into the Authority's internal system</strong> for ongoing workforce research, and it was extended to a Canada regional study.</p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="context">
+        <h2 id="context">The problem</h2>
+        <p>California is building a high-speed rail system, and it will need maintenance, safety, engineering and operations staff with skills few programs teach. Recruiters had no single view of which schools teach which skills, so they could not tell where the talent pipeline had gaps or where to recruit first.</p>
+      </section>
+
+      <section class="project-section" aria-labelledby="did">
+        <h2 id="did">What I did</h2>
+        <ul>
+          <li><strong>Led the data collection and analysis</strong> across 38 institutions in 18 states, as the project lead.</li>
+          <li><strong>Built a skills-mapping database.</strong> We extracted curriculum and job-description data and mapped each course to 6 job categories and 57 technical skills, marking whether a skill is required or optional in the curriculum.</li>
+          <li><strong>Designed the Tableau dashboard</strong> so leadership could filter by school, skill or job type and compare talent supply with workforce needs without asking an analyst.</li>
+        </ul>
+        <ul class="stats">
+          <li><span class="stat-value">38</span><span class="stat-label">institutions in 18 states</span></li>
+          <li><span class="stat-value">57</span><span class="stat-label">technical skills across 6 job categories</span></li>
+          <li><span class="stat-value">96%</span><span class="stat-label">of needed skills taught somewhere (55 of 57)</span></li>
+        </ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="findings">
+        <h2 id="findings">What the dashboard shows</h2>
+        <div class="finding">
+          <h3>U.S. schools already teach 55 of the 57 skills the industry needs</h3>
+          <p>Coverage is broad, so the gap is less about missing subjects and more about knowing which schools to recruit from.</p>
+        </div>
+        <div class="finding">
+          <h3>Maintenance has the most mapped skills (16), followed by safety (14) and engineering (13)</h3>
+          <p>Operations has 11, and communications and components have 8 each.</p>
+        </div>
+        <div class="finding">
+          <h3>A few schools cover far more skills than the rest</h3>
+          <p>Oregon State University covers the most skills of any school in the dataset, followed by San Diego University, UC Berkeley and Michigan State University. Industry-ready schools like these were flagged as priority recruiting targets.</p>
+        </div>
+      </section>
+
+      <section class="project-section embed-desktop" aria-labelledby="interactive">
+        <h2 id="interactive">Try the dashboard</h2>
+        <p>The live version on Tableau Public. Hover and click to filter.</p>
+        <div class="embed embed-dashboard">
+          <iframe src="https://public.tableau.com/views/USRailwayEducation202412_2/Dashboard?:showVizHome=no&amp;:embed=true" title="Interactive Tableau dashboard: Railway Education in the United States (2024)" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="credits">
+        <h2 id="credits">Credits and links</h2>
+        <dl class="credits">
+          <dt>Team</dt>
+          <dd>A team project in the SJSU Gary J. Sbona Honors Program for the California High-Speed Rail Authority. The dashboard is published on a teammate's Tableau Public profile.</dd>
+          <dt>Data</dt>
+          <dd>Program curricula and job descriptions collected by the team. Map © Mapbox © OpenStreetMap.</dd>
+        </dl>
+        <div class="btn-row">
+          <a class="btn" href="https://public.tableau.com/views/USRailwayEducation202412_2/Dashboard" target="_blank" rel="noopener">Open the interactive dashboard</a>
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="More projects">
+          <a class="prev" href="campustown-home-sales.html"><span class="pager-label">← Previous</span><span class="pager-title">What homes cost in 18 college towns</span></a>
+          <a class="next" href="western-digital-genai-forecast.html"><span class="pager-label">Next →</span><span class="pager-title">When will generative AI go mainstream?</span></a>
+        </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Tzu-Jui Huang</p>
+      <ul class="footer-links">
+        <li><a href="mailto:ray000629@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/tzu-jui-huang/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/ray000629-png" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
