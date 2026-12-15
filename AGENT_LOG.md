@@ -6,7 +6,7 @@ A record of every coding-agent session used to build this site, as required by t
 
 ## Session 1 — 2026-12-14 · Site skeleton and design system
 
-- **Tool / model:** Claude Code on the web, Opus 5.5
+- **Tool:** Claude Code on the web (exact model listed in the Canvas submission)
 - **Asked:** read the course brief and the round-by-round prompt plan, choose a style that fits the content, list the materials still needed, and start building the repository.
 - **Changed:**
   - Added `CLAUDE.md`, the project specification (rules, structure, contact, quality checks, owner facts, work-item facts, design direction and project-page template).
@@ -21,7 +21,7 @@ A record of every coding-agent session used to build this site, as required by t
 
 ## Session 1, continued — 2026-12-15 · Warm redesign, About page and five case studies
 
-- **Tool / model:** Claude Code on the web, Opus 5.5
+- **Tool:** Claude Code on the web (exact model listed in the Canvas submission)
 - **Asked:** use my resume (not to be committed) for the About page; build pages from my LinkedIn, live sites, Tableau dashboard, Western Digital and Airbnb decks, ICBSC report and photos; don't name teammates; make the design more minimal, warm and aesthetic instead of high-tech; follow the instructor's announcement ("show what you actually did": problem, data, method, findings with numbers, credit).
 - **Changed:**
   - Restyled the whole site: oat and terracotta palette, Newsreader + Source Sans 3, arched portrait, borderless cards, no grid motif.
@@ -32,3 +32,16 @@ A record of every coding-agent session used to build this site, as required by t
   - Updated `CLAUDE.md` (LinkedIn, no-names rule, corrected map credit, ICBSC number sources, design direction).
 - **Accuracy notes:** every number was checked against its source deck, report, live site or the resume. ICBSC's 55.4% and 22.06% are not in the written report; they come from the final pitch (resume) and are labeled as pitch projections.
 - **Checks:** `scripts/check_site.py` reports no problems on 7 pages. Playwright at 360, 390, 768, 1024 and 1440 px: no horizontal overflow and no broken images on any page.
+
+---
+
+## Session 1, continued — 2026-12-15 · SF incident warehouse page
+
+- **Tool:** Claude Code on the web (exact model listed in the Canvas submission)
+- **Asked:** build the SF Patrol Allocation page from my project folder (brief, case study, verified facts, results CSV, two SQL files, diagrams); keep teammates unnamed.
+- **Changed:**
+  - Added `work/sf-patrol-allocation.html`: sources, the question, what I did, the star schema, reconciliation table, validation, analysis choices, results, the post-review revision, BigQuery cost table, collapsible SQL, AI-use disclosure, next steps and credits.
+  - Rebuilt the star schema and the results chart in HTML/CSS (from `results-by-district.csv`) so they stay readable on phones; the results table is shaded by % change. Left out the join sketch because it names teammates.
+  - Credited BigQuery deployment and cost measurement to a teammate, as `facts.md` requires; findings are described as associations only.
+  - Added the project to the home grid (now led by the CAHSR and SF projects) and to About; added DuckDB to skills.
+- **Checks:** `scripts/check_site.py` passes on 8 pages. Playwright at 360, 390, 768, 1024 and 1440 px: no horizontal overflow or broken images on any page.

@@ -100,14 +100,14 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Results: Runner-Up, Overall Performance; Runner-Up, Best Written Documents. 55.4% share-price growth and 22.06% ROI by Year 5 come from the final pitch (resume), **not** the written report; label them as pitch projections.
    - The written report (submitted Mar 11, 2025) has empty appendix tables and lists teammates, so it is not linked; only the cover, page 1 and page 5 are shown.
    - Tools: Strategy · Excel KPI Tracking · Finance.
-5. **SF Patrol Allocation** (A) — `work/sf-patrol-allocation.html`
-   - Team project (four students; do not name teammates). BADM 554, Aug 2026 – present. Role: Data Integrator & Analyst.
-   - Ray's parts: data integration, shared grain decision (chosen from 3 design options), validation checks, NOAA weather source.
-   - Resume facts: 21,910 district-day rows; 768K SFPD incidents; 3.9M 311 requests; high-311-demand days had ~17% more incidents per resident than other days in Tenderloin and Southern; rainy days showed no increase in any district.
-   - Status: waiting for the team repo link and slides before building the page.
-   - Star schema, fact table at district-day grain. 38 automated checks tying 100% of counts back to source; caught an AM/PM timestamp bug.
-   - Data: SFPD incident reports (DataSF), SF 311 (DataSF), NOAA GSOD, U.S. Census Bureau ACS.
-   - Tools: SQL · BigQuery · DuckDB · Data Warehousing.
+5. **SF incident warehouse ("SF Patrol Allocation")** (A) — `work/sf-patrol-allocation.html` — **built 12/15**
+   - Source of truth: the owner's project folder (`AGENT-BRIEF.md`, `case-study.md`, `facts.md`, results CSV, two SQL files). Use no number that is not in `facts.md` or `case-study.md`.
+   - Team project, four students, BADM 554 at UIUC, Fall 2026, presented Dec 8, 2026. Do not name teammates. The repo is private: never link or invent a GitHub URL.
+   - Owner's part: weather pipeline, integration (DuckDB star schema, 8 conflicts resolved), validation (20 integrity + 18 edge-case checks), BigQuery export and load script, final revision. **Not** the owner's: SFPD, 311 and Census pipelines, BigQuery deployment and cost measurement, independent BigQuery verification.
+   - Findings are associations, never causes. No instructor names, grades, quoted feedback, NetIDs or BigQuery project IDs.
+   - AI disclosure must stay: Claude Code drafted the build notebook and reconciliation write-up; the owner specified and ran checks, verified numbers and made decisions.
+   - Diagrams were rebuilt in HTML (readable on phones). `join-diagram.svg` is not used because it names teammates.
+   - Tools: SQL · DuckDB · BigQuery · Data Warehousing.
 6. **Chicago Airbnb Pricing** (A) — `work/chicago-airbnb-pricing.html`
    - Group 10 "Mr. Wii", five students (do not name them). Ray's parts: data-box framing and EDA. Source: final deck, Dec 7, 2026 (slides 2–10 used; slide 1 lists names).
    - Data: Inside Airbnb (Chicago). Built in Wolfram Language; includes a pricing assistant.
