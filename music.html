@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piano — Ray Huang</title>
+  <meta name="description" content="A one-minute piano recording by Ray Huang, who plays every day and is working toward Liszt's Liebestraum.">
+  <meta name="theme-color" content="#F5F0E8">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Tzu-Jui (Ray) Huang, home">Ray Huang<span class="brand-dot" aria-hidden="true">.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="photography.html">Photography</a></li>
+          <li><a href="life-in-the-us.html">Life in the US</a></li>
+          <li><a href="music.html" aria-current="page">Music</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container music-grid">
+        <div>
+          <span class="eyebrow">Music</span>
+          <h1>At the <em>piano</em></h1>
+          <p class="lead">I play piano every day. Here is one minute of it.</p>
+          <p>It was recorded at my keyboard and filmed from the side so you can see the hands. The piece I'm working toward is Liszt's <em>Liebestraum</em>.</p>
+          <p class="muted">The video has sound and no speech. Press play to listen.</p>
+        </div>
+        <figure class="video-frame">
+          <video controls playsinline preload="metadata" poster="assets/img/music/poster.jpg" width="720" height="1280" aria-label="One-minute video of Ray playing a digital piano, filmed from the side of the keyboard">
+            <source src="assets/video/piano.mp4" type="video/mp4">
+            <a href="assets/video/piano.mp4">Download the piano recording (MP4)</a>
+          </video>
+          <figcaption>Played and recorded by me on a digital piano.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">More</span>
+          <h2 id="more-title">Outside <em>class</em></h2>
+        </div>
+        <div class="intro-text">
+          <p>When I'm not working with data, I'm usually taking pictures. See <a href="photography.html">Photographs</a> and <a href="life-in-the-us.html">Life in the US</a>, or go back to <a href="index.html#work">my work</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Tzu-Jui Huang</p>
+      <ul class="footer-links">
+        <li><a href="mailto:ray000629@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/tzu-jui-huang/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/ray000629-png" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
