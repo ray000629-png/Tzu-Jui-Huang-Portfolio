@@ -72,3 +72,32 @@ A record of every coding-agent session used to build this site, as required by t
   - Added Music to the navigation on every page and a Music card to the home grid ("Photography, life and music").
   - Home hero now uses the camera photo (EXIF removed); About keeps the autumn portrait and links to Music.
 - **Checks:** `scripts/check_site.py` passes on 11 pages. Playwright at 360–1920 px: no horizontal overflow; the six-item nav fits from 768 px up.
+
+---
+
+## Session 1, continued — 2026-12-15 · Review fixes, SF explorer, brand-tone galleries
+
+- **Tool:** Claude Code on the web (exact model listed in the Canvas submission)
+- **Asked:** apply `portfolio-recommendations.md` (accuracy fixes, less repetition, SF district explorer); use a new sunset photo to introduce me on Photography and keep the autumn portrait on Home; recolor the galleries, whose blue background looked chaotic, to fit the brand.
+- **Changed:**
+  - Photo pages now use oat, sand and warm-ink backgrounds; rows are narrower and all justified; Photography opens with a self-introduction and the new photo (EXIF removed). Home uses the autumn portrait, About the camera photo.
+  - Accuracy:
+    - One wording for the CAHSR adoption everywhere, and scope added to "55 of 57".
+    - Degree name fixed; College-Town checker described as Q1–Q6 only.
+    - Western Digital forecast dated to 2024, with a look-back citing Pew Research Center and a note on the 170 million threshold (9.24 → about 9.4 years).
+    - ICBSC pitch projections in their own group; the unsupported judges line removed; ROI vs profit explained from the report.
+    - Airbnb wording softened, and the 7,452 vs 7,418 sample sizes noted.
+    - SF BigQuery sizes in one unit; `facts.md` shows the billed numbers are MiB.
+  - SF page reordered: question, findings with a new interactive district explorer (day type × district, from the results CSV), what I did, what I changed, warehouse; checks, thresholds and BigQuery folded into `<details>`.
+  - About rewritten as a short story; the duplicated "what I enjoy" paragraph stays on Home only.
+  - Menu is now Home · Work · Beyond work · About, with a sub-nav on the three personal pages.
+- **Not done (needs the owner):**
+  - Retake the CAHSR screenshot: Tableau is blocked from this sandbox, and redrawing the hidden label would fake part of the image.
+  - The CAHSR 70-vs-57 count and the school name.
+  - Confirm the Q7–Q10 checking and the reason for the 34-listing difference.
+  - Personal sentences for Life in the US.
+  - The review's post-deadline items (3.2–3.4).
+- **Checks:** `scripts/check_site.py` passes on 11 pages. Playwright at 360–1920 px: no horizontal overflow and no script errors; the explorer was tested by click at 360 and 1440 px.
+
+- **Follow-up (same day):** owner confirmed overlapping job-type counts and San Diego State University; both are now stated on the CAHSR page. The Q7–Q10 checker scope stays unclaimed (owner unsure). Life in the US stays without extra text (owner's choice). The new dashboard screenshot was not used: its map is zoomed into Canada and the Pacific Northwest, and its footer names teammates.
+- **Follow-up 2:** replaced the CAHSR dashboard screenshot and thumbnail with the owner's clean public-view capture (full U.S. map, no toolbar); the "Designed by" line with names was cropped off and metadata removed.

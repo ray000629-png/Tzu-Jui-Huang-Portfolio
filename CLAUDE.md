@@ -36,7 +36,7 @@ scripts/check_site.py      Link / image / placeholder checker
 AGENT_LOG.md               Session log (required by the syllabus)
 ```
 
-**Navigation:** link only to pages that exist. Currently Home · Work (`index.html#work`) · Photography · Life in the US · Music · About.
+**Navigation:** link only to pages that exist. Main menu: Home · Work (`index.html#work`) · Beyond work (`index.html#beyond`) · About. Photography, Life in the US and Music carry a "Beyond work" sub-nav (`subnav()` in the generator) and mark Beyond work as current.
 Header and footer markup must be identical on every page (only relative-path prefixes differ under `work/`).
 
 ## 3. Contact (the only contact info allowed on the site)
@@ -65,7 +65,7 @@ Header and footer markup must be identical on every page (only relative-path pre
 - **Before:** B.S. Business Administration, concentration Business Analytics, San José State University — May 2025, GPA 3.94/4.0, Summa Cum Laude, honors list. Part of a 2+2 dual-degree program with Feng Chia University (Taiwan).
 - **Seeking:** Summer 2027 Data Analyst / Business Intelligence Engineer / Business Analyst internships.
 - **Positioning:** turns messy, multi-source data into dashboards and recommendations that decision-makers actually use. Proof point: the CAHSR workforce dashboard was formally adopted by the client.
-- **Tone choice (owner, 12/15):** warm and approachable, but framed as an **analyst**, not as a dashboard builder or consultant. No suit headshot. Home hero uses `assets/img/about/ray-camera.jpg` (owner holding a camera); About uses `assets/img/about/ray-autumn.jpg` (crop of `photography/portrait-autumn`).
+- **Tone choice (owner, 12/15):** warm and approachable, but framed as an **analyst**, not as a dashboard builder or consultant. No suit headshot. Home hero: `assets/img/about/ray-autumn.jpg`. About: `assets/img/about/ray-camera.jpg`. Photography opens with `assets/img/photography/ray-sunset.jpg` as a self-introduction (owner's choice, 12/15); `portrait-autumn` is no longer in the gallery.
 - **Hero:** "Hi, I'm Ray." + "I'm an analyst at heart. I like questions where the data comes from several places and doesn't quite agree, and I keep checking until I know what it actually says."
 - **Languages:** Mandarin, Taiwanese, English, Japanese (JLPT N1).
 - **Journey:** Taiwan → San José, CA → Champaign, IL.
@@ -87,7 +87,9 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
 2. **CAHSR Workforce Dashboard** (A) — `work/cahsr-workforce-dashboard.html`
    - Client: California High-Speed Rail Authority. SJSU Honors Practicum client project.
    - Role: Project Lead and Research Consultant. Team: Marketing and Business Analytics students.
-   - Result: the framework was formally adopted into the Authority's internal system and extended to a Canada regional study.
+   - Result: the framework was formally adopted into the Authority's internal system and extended to a Canada regional study. Use exactly "framework … formally adopted into the Authority's internal system" everywhere.
+   - Owner confirmed 12/15: some skills count toward several job types (so 16+14+13+11+8+8 = 70 > 57); "San Diego University" in the dashboard is San Diego State University.
+   - Dashboard screenshots must crop the "Designed by …" credit line (teammate names).
    - Tools: Tableau · Data Modeling · Research.
 3. **Western Digital — Generative AI adoption & storage forecast** (A) — `work/western-digital-genai-forecast.html`
    - SJSU Honors Practicum client project, Feb–May 2024. Role: Data Analyst and Research Consultant.
@@ -109,6 +111,7 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - AI disclosure must stay: Claude Code drafted the build notebook and reconciliation write-up; the owner specified and ran checks, verified numbers and made decisions.
    - Diagrams were rebuilt in HTML (readable on phones). `join-diagram.svg` is not used because it names teammates.
    - Tools: SQL · DuckDB · BigQuery · Data Warehousing.
+   - Page order: question → findings (district explorer from the results CSV; no per-district totals exist except Tenderloin and Central) → what I did → what I changed → warehouse → folded checks / thresholds / BigQuery → SQL. BigQuery sizes are decimal MB; billed figures are 66 MiB and 10 MiB.
 6. **Chicago Airbnb Pricing** (A) — `work/chicago-airbnb-pricing.html`
    - Course: BDI 513 Data Storytelling, Fall 2026 (owner confirmed 12/15).
    - Group 10 "Mr. Wii", five students (do not name them). Ray's parts: data-box framing and EDA. Source: final deck, Dec 7, 2026 (slides 2–10 used; slide 1 lists names).
@@ -133,7 +136,7 @@ Think a quiet photo book or a well-set magazine page.
 - **Motion:** minimal (slow image zoom on card hover). Respect `prefers-reduced-motion`.
 - **Mobile-first:** hamburger menu below 768 px (`aria-expanded`, keyboard operable, closes on Esc and link click). No horizontal scroll at 360 px.
 
-**Photo pages** follow the owner's photo brief inside the site's header, footer and typefaces: backgrounds `#E6EFF9` (daylight), `#B3B2BF` (last light), `#10101E` (after dark, text `#EEF2F8`); square corners, no shadows; justified rows (flex-grow = aspect ratio, nothing cropped or upscaled); WebP `srcset` with JPEG fallback; lightbox in `js/site.js`.
+**Photo pages** follow the owner's photo brief inside the site's header, footer and typefaces, but in brand tones (owner, 12/15: the blue looked chaotic): oat `#F5F0E8` (daylight), sand `#EBE2D4` (last light), warm ink `#2A2521` (after dark, text `#F5F0E8`); square corners, no shadows; justified rows (flex-grow = aspect ratio, nothing cropped or upscaled); WebP `srcset` with JPEG fallback; lightbox in `js/site.js`.
 
 **Project page template** (every `work/*.html`):
 1. Breadcrumb back to Work · eyebrow (category) · `<h1>` title · one-line summary
