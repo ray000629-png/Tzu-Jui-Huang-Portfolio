@@ -142,6 +142,8 @@ Think a quiet photo book or a well-set magazine page.
 
 **Photo pages** follow the owner's photo brief inside the site's header, footer and typefaces, but in brand tones (owner, 12/15: the blue looked chaotic): oat `#F5F0E8` (daylight), sand `#EBE2D4` (last light), warm ink `#2A2521` (after dark, text `#F5F0E8`); square corners, no shadows; justified rows (flex-grow = aspect ratio, nothing cropped or upscaled); WebP `srcset` with JPEG fallback; lightbox in `js/site.js`.
 
+**Project section layout** (owner, 12/15: too much empty space on the right): from 1024 px each section is two columns. A sticky left rail holds the `<h2>` and one short takeaway (a key number or a one-line insight) taken from that same page, never a new figure. The content sits on the right. Below 1024 px the rail shows only the heading. The takeaways live in `insights.py` in the generator.
+
 **Project page template** (every `work/*.html`):
 1. Breadcrumb back to Work · eyebrow (category) · `<h1>` title · one-line summary
 2. Meta row: Role · Timeline · Team · Tools

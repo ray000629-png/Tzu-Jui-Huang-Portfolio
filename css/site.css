@@ -854,14 +854,89 @@ a:hover {
   padding-block: var(--space-7) 0;
 }
 
-.project-section > h2 {
+.section-rail h2 {
   font-size: var(--text-2xl);
 }
 
-.project-section > p,
-.project-section > ul,
-.project-section > ol {
+.section-content > p,
+.section-content > ul,
+.section-content > ol {
   max-width: var(--max-prose);
+}
+
+.section-content > :first-child {
+  margin-top: 0;
+}
+
+/* Side rail: a short takeaway next to each section, desktop only.
+   On phones the rail is just the heading, so nothing is repeated. */
+.rail-note {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .project-section {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .section-rail {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
+
+  .section-rail h2 {
+    margin-bottom: 0;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+  }
+
+  .rail-note {
+    display: block;
+    margin: var(--space-5) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .rail-value {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    color: var(--color-accent);
+  }
+
+  .rail-label {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .rail-text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .section-content .figure-narrow,
+  .section-content > .callout {
+    max-width: none;
+  }
+
+  .section-content figure:first-child,
+  .section-content > .stats:first-child,
+  .section-content > .finding:first-child,
+  .section-content > .callout:first-child {
+    margin-top: 0;
+  }
 }
 
 .finding {
