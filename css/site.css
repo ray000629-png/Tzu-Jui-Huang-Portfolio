@@ -1427,16 +1427,18 @@ td code {
 }
 
 /* ---------- 15. Photo pages (Photography, Life in the US) ---------- */
-/* Colors taken from the photographs: sky above Bansuiso, Yosemite dusk, the night garden sky */
+/* Brand tones, darkening from daylight into night: oat paper, warm sand, warm ink */
 .photo-page {
-  --day: #e6eff9;
-  --last: #b3b2bf;
-  --dark: #10101e;
-  --on-dark: #eef2f8;
+  --day: var(--color-bg);
+  --last: #ebe2d4;
+  --dark: #2a2521;
+  --on-dark: #f5f0e8;
+  --caption: var(--color-muted);
+  --caption-dark: #cfc4b5;
   --group-gap: clamp(72px, 10vw, 168px);
   --in-row: clamp(8px, 1vw, 16px);
   --pad: clamp(16px, 3vw, 40px);
-  color: var(--dark);
+  color: var(--color-ink);
 }
 
 .visually-hidden {
@@ -1467,34 +1469,45 @@ td code {
 
 .photo-wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: calc(1120px + 2 * var(--pad));
   margin-inline: auto;
   padding-inline: var(--pad);
 }
 
 .photo-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-5);
-  margin-bottom: clamp(40px, 6vw, 88px);
+  display: grid;
+  gap: var(--space-6);
+  align-items: end;
+  margin-bottom: clamp(48px, 7vw, 96px);
+}
+
+@media (min-width: 860px) {
+  .photo-head { grid-template-columns: 1fr minmax(0, 520px); gap: var(--space-8); }
 }
 
 .photo-head h1 {
-  margin: 0;
-  font-size: clamp(44px, 7.2vw, 112px);
+  margin: 0 0 var(--space-5);
+  font-size: clamp(44px, 6vw, 88px);
   font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-  color: inherit;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .photo-head p {
-  max-width: 24ch;
+  max-width: 40ch;
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.photo-self { margin: 0; }
+
+.photo-self img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
 }
 
 .life .photo-head { margin-bottom: 0; }
@@ -1528,10 +1541,10 @@ td code {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.4;
-  color: inherit;
+  color: var(--caption);
 }
 
-.zone-dark .ph figcaption { color: var(--on-dark); }
+.zone-dark .ph figcaption { color: var(--caption-dark); }
 
 /* Opening strip: six prints sharing one horizon (margin-top % is set per photo) */
 .horizon-scroll {
@@ -1559,8 +1572,8 @@ td code {
   .horizon-scroll { overflow: visible; }
   .horizon-strip {
     width: auto;
-    max-width: calc(1440px - 2 * var(--pad));
-    margin-inline: max(var(--pad), (100% - 1440px) / 2 + var(--pad));
+    max-width: 1120px;
+    margin-inline: max(var(--pad), (100% - 1120px) / 2);
   }
 }
 
@@ -1593,22 +1606,12 @@ td code {
 .frow.align-end > .ph { display: flex; flex-direction: column; }
 
 .photo-close {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(24px, 4vw, 64px);
-  width: 100%;
-  max-width: calc(1200px + 2 * var(--pad));
-  margin-inline: auto;
-  padding-inline: var(--pad);
-}
-
-.photo-close .ph { flex: 0 1 720px; }
-
-.photo-close p {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
-  line-height: 1.4;
+  padding-inline: var(--pad);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
   color: var(--on-dark);
 }
 
@@ -1650,13 +1653,6 @@ td code {
 
   .jrow.street > .ph:nth-child(2) { order: -1; flex-basis: 100%; }
   .jrow.first-full > .ph:first-child { flex-basis: 100%; }
-
-  .photo-close {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .photo-close .ph { flex: none; width: 100%; }
 }
 
 /* Lightbox */
