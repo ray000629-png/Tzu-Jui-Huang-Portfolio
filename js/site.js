@@ -201,3 +201,35 @@
   root.hidden = false;
   render();
 })();
+
+/* "My path" timeline: one step open at a time. Without JavaScript every step stays open. */
+(function () {
+  "use strict";
+
+  var path = document.querySelector("[data-path]");
+  if (!path) return;
+  var toggles = Array.prototype.slice.call(path.querySelectorAll(".path-toggle"));
+
+  function open(target) {
+    toggles.forEach(function (t) {
+      var on = t === target;
+      t.setAttribute("aria-expanded", String(on));
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      t.parentNode.classList.toggle("is-open", on);
+    });
+  }
+
+  toggles.forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (t.getAttribute("aria-expanded") === "true") {
+        t.setAttribute("aria-expanded", "false");
+        document.getElementById(t.getAttribute("aria-controls")).hidden = true;
+        t.parentNode.classList.remove("is-open");
+      } else {
+        open(t);
+      }
+    });
+  });
+
+  open(toggles[toggles.length - 1]);
+})();
