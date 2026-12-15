@@ -45,3 +45,18 @@ A record of every coding-agent session used to build this site, as required by t
   - Credited BigQuery deployment and cost measurement to a teammate, as `facts.md` requires; findings are described as associations only.
   - Added the project to the home grid (now led by the CAHSR and SF projects) and to About; added DuckDB to skills.
 - **Checks:** `scripts/check_site.py` passes on 8 pages. Playwright at 360, 390, 768, 1024 and 1440 px: no horizontal overflow or broken images on any page.
+
+---
+
+## Session 1, continued — 2026-12-15 · Photo pages, warmer intro, "Try it first" blocks
+
+- **Tool:** Claude Code on the web (exact model listed in the Canvas submission)
+- **Asked:** build Photography and Life in the US from my photo zip and brief; confirm courses (Airbnb = BDI 513 Data Storytelling, College-Town = BDI 475 (ACCY 593), both Fall 2026); put a short "what it is and how it works" paragraph with the live Tableau dashboard, home-sales site and Airbnb Host Guide at the top of those pages; move team photos to the top; give me options for how the site presents me. I chose warm and approachable, but framed as an analyst rather than a dashboard maker.
+- **Changed:**
+  - Added `photography.html`: six-photo opening strip with every horizon on one line (CSS percentages, scrolls sideways on phones), then daylight, last light and after dark sections in the brief's colors. Added `life-in-the-us.html` with five justified rows.
+  - Images: 41 photos re-saved without metadata (color profiles kept), max 2000 px, with WebP sizes and `srcset`; first row loads eagerly, the rest lazily.
+  - Added a photo lightbox to `js/site.js` (Esc, click, arrow keys, swipe, focus returns to the photo).
+  - Nav now lists Photography and Life in the US on every page; the home grid has a "Photography and life" group.
+  - New hero ("Hi, I'm Ray.", analyst framing) with the autumn portrait. The suit headshot was removed. About intro reworded the same way and links to both photo pages.
+  - "Try it first" block at the top of the CAHSR, College-Town and Airbnb pages; Western Digital team photo moved to the top; course names added.
+- **Checks:** `scripts/check_site.py` passes on 10 pages. Playwright at 360, 390, 768, 1024, 1440 and 1920 px: no horizontal overflow on any page. Photography's six horizons measured on one line at 390 and 1440 px; no photo displayed wider than its file.

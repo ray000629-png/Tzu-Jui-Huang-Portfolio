@@ -24,8 +24,8 @@ and the owner's facts. Where something is not written here, **ask the owner; do 
 index.html                 Home: hero, short intro, Selected work grid, contact
 about.html                 About: portrait, intro, education, skills, languages, awards, outside work, contact
 work/<slug>.html           One project page per work item (template in section 7)
-photography.html           Gallery (added in a later round)
-life-in-the-us.html        Gallery (added in a later round)
+photography.html           Photo portfolio: horizon strip, daylight → last light → after dark
+life-in-the-us.html        Photo story (title only, no other copy, per the owner's photo brief)
 music.html                 Piano recordings (added in a later round)
 css/site.css               All styles; design tokens at the top
 js/site.js                 Mobile nav (+ lightbox later)
@@ -36,7 +36,7 @@ scripts/check_site.py      Link / image / placeholder checker
 AGENT_LOG.md               Session log (required by the syllabus)
 ```
 
-**Navigation:** link only to pages that exist. Currently Home · Work (`index.html#work`) · About; add Photography · Life in the US · Music when those pages exist.
+**Navigation:** link only to pages that exist. Currently Home · Work (`index.html#work`) · Photography · Life in the US · About; add Music when that page exists.
 Header and footer markup must be identical on every page (only relative-path prefixes differ under `work/`).
 
 ## 3. Contact (the only contact info allowed on the site)
@@ -65,7 +65,8 @@ Header and footer markup must be identical on every page (only relative-path pre
 - **Before:** B.S. Business Administration, concentration Business Analytics, San José State University — May 2025, GPA 3.94/4.0, Summa Cum Laude, honors list. Part of a 2+2 dual-degree program with Feng Chia University (Taiwan).
 - **Seeking:** Summer 2027 Data Analyst / Business Intelligence Engineer / Business Analyst internships.
 - **Positioning:** turns messy, multi-source data into dashboards and recommendations that decision-makers actually use. Proof point: the CAHSR workforce dashboard was formally adopted by the client.
-- **Headline (hero):** "Business analytics student who turns messy, multi-source data into dashboards and decisions people use."
+- **Tone choice (owner, 12/15):** warm and approachable, but framed as an **analyst**, not as a dashboard builder or consultant. No suit headshot; the hero uses `assets/img/about/ray-autumn.jpg` (crop of `photography/portrait-autumn`). The owner may send a photo holding a camera to use instead.
+- **Hero:** "Hi, I'm Ray." + "I'm an analyst at heart. I like questions where the data comes from several places and doesn't quite agree, and I keep checking until I know what it actually says."
 - **Languages:** Mandarin, Taiwanese, English, Japanese (JLPT N1).
 - **Journey:** Taiwan → San José, CA → Champaign, IL.
 - **Outside work:** photography; documenting life in the US; piano (plays daily, working toward Liszt's *Liebestraum*).
@@ -80,7 +81,7 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
 
 1. **College-Town Home Sales site** (A) — `work/campustown-home-sales.html`
    - Live: `https://ray000629-png.github.io/campustown-home-sales-site/` · code: `https://github.com/ray000629-png/campustown-home-sales-site`
-   - Course Final Project (Website Project Part 2). Built and directed end to end with Claude Code, including verifying answers with an independent Python checker.
+   - Course: BDI 475 (ACCY 593) Intro to DA Apps in Bus, Fall 2026 — Final Project (Website Project Part 2). Built and directed end to end with Claude Code, including verifying answers with an independent Python checker.
    - Tools: JavaScript · Chart.js · Leaflet · Python.
    - Credits: dataset from the University of Illinois–Deloitte Foundation Center for Business Emerging Technologies; map is Leaflet with U.S. state outlines from the U.S. Census Bureau (no CARTO tiles); Chart.js; built with Claude Code.
 2. **CAHSR Workforce Dashboard** (A) — `work/cahsr-workforce-dashboard.html`
@@ -109,12 +110,15 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Diagrams were rebuilt in HTML (readable on phones). `join-diagram.svg` is not used because it names teammates.
    - Tools: SQL · DuckDB · BigQuery · Data Warehousing.
 6. **Chicago Airbnb Pricing** (A) — `work/chicago-airbnb-pricing.html`
+   - Course: BDI 513 Data Storytelling, Fall 2026 (owner confirmed 12/15).
    - Group 10 "Mr. Wii", five students (do not name them). Ray's parts: data-box framing and EDA. Source: final deck, Dec 7, 2026 (slides 2–10 used; slide 1 lists names).
    - Data: Inside Airbnb (Chicago). Built in Wolfram Language; includes a pricing assistant.
    - Tools: Wolfram Language · EDA · Regression.
-7. **Photography** (B) — `photography.html` — waiting for photos.
-8. **Life in the US** (B) — `life-in-the-us.html` — waiting for photos.
-9. **Piano** (B) — `music.html` — waiting for the video (the 12/15 upload contained only a still photo).
+7. **Photography** (B) — `photography.html` — **built 12/15** from the owner's photo brief (`PHOTO_PORTFOLIO_BRIEF.md`, not committed). 29 photos, captions and alt text exactly as supplied; no dates, numbers or camera data on screen.
+8. **Life in the US** (B) — `life-in-the-us.html` — **built 12/15**, 12 photos. Owner confirmed the people in group photos agreed to appear.
+9. **Piano** (B) — `music.html` — waiting for the video (both 12/15 uploads were still photos).
+
+**Interactive projects** (CAHSR, College-Town, Airbnb) open with a "Try it first" block right under the header: one short paragraph on what it is, numbered steps, the live embed on ≥ 768 px, a screenshot + button on phones. **Team photos** (Western Digital, ICBSC) sit at the top of their pages.
 
 ## 7. Design direction
 
@@ -128,6 +132,8 @@ Think a quiet photo book or a well-set magazine page.
 - **Components:** arched portrait frame; borderless cards with a 16:10 image and pill tags; pill buttons; meta row; stat tiles; callouts; tables that scroll in their own box.
 - **Motion:** minimal (slow image zoom on card hover). Respect `prefers-reduced-motion`.
 - **Mobile-first:** hamburger menu below 768 px (`aria-expanded`, keyboard operable, closes on Esc and link click). No horizontal scroll at 360 px.
+
+**Photo pages** follow the owner's photo brief inside the site's header, footer and typefaces: backgrounds `#E6EFF9` (daylight), `#B3B2BF` (last light), `#10101E` (after dark, text `#EEF2F8`); square corners, no shadows; justified rows (flex-grow = aspect ratio, nothing cropped or upscaled); WebP `srcset` with JPEG fallback; lightbox in `js/site.js`.
 
 **Project page template** (every `work/*.html`):
 1. Breadcrumb back to Work · eyebrow (category) · `<h1>` title · one-line summary
