@@ -52,21 +52,6 @@
       </div>
     </header>
     <div class="container project-body">
-      <section aria-labelledby="sources-title">
-        <h2 id="sources-title" class="eyebrow">Four public sources, one warehouse</h2>
-        <ul class="source-grid">
-          <li><span class="source-name">SFPD incidents</span><span class="source-detail">768,775 reports kept</span></li>
-          <li><span class="source-name">SF 311 requests</span><span class="source-detail">3.9 million service requests</span></li>
-          <li><span class="source-name">NOAA weather</span><span class="source-detail">SFO station: daily rain and heat (my pipeline)</span></li>
-          <li><span class="source-name">Census population</span><span class="source-detail">836,321 residents (ACS 2019–2023)</span></li>
-        </ul>
-        <ul class="stats">
-          <li><span class="stat-value">21,910</span><span class="stat-label">district-day rows (10 districts × 2,191 days)</span></li>
-          <li><span class="stat-value">20 / 20</span><span class="stat-label">integrity checks pass on two independent rebuilds, plus 18 / 18 edge-case checks</span></li>
-          <li><span class="stat-value">−99%</span><span class="stat-label">bytes processed on BigQuery when reading the warehouse instead of raw 311 data</span></li>
-        </ul>
-      </section>
-
       <section class="project-section" aria-labelledby="question">
         <h2 id="question">The question</h2>
         <blockquote class="question">Which police districts have the highest incident rates per resident, and how do those rates change on rainy days, hot days, and days with high 311 service demand?</blockquote>
@@ -84,6 +69,70 @@
         </div>
       </section>
 
+      <section class="project-section" aria-labelledby="findings">
+        <h2 id="findings">What we found</h2>
+        <div class="explorer" data-explorer hidden>
+          <div class="explorer-head">
+            <h3 id="explore-title">Explore the districts</h3>
+            <p>Pick a type of day, then a district. Bars show reported incidents per 1,000 residents per day, 2018–2023.</p>
+          </div>
+          <fieldset class="seg" aria-label="Type of day">
+            <legend class="visually-hidden">Type of day</legend>
+            <label><input type="radio" name="daytype" value="all" checked><span>All days</span></label>
+            <label><input type="radio" name="daytype" value="rainy"><span>Rainy</span></label>
+            <label><input type="radio" name="daytype" value="hot"><span>Hot (≥ 80°F)</span></label>
+            <label><input type="radio" name="daytype" value="high311"><span>High-311</span></label>
+          </fieldset>
+          <ol class="bars" aria-labelledby="explore-title"></ol>
+          <p class="explorer-summary" aria-live="polite"></p>
+          <p class="explorer-note">These are historical associations, not causes. Rates are per resident, so districts with many commuters and visitors, such as Tenderloin, can look higher than the risk per person actually present.</p>
+          <script type="application/json" class="explorer-data">[{"district":"Tenderloin","all_days_rate":1.401,"rainy_rate":1.385,"rainy_other_rate":1.405,"rainy_pct":-1.4,"hot_rate":1.492,"hot_other_rate":1.392,"hot_pct":7.2,"high311_rate":1.568,"high311_other_rate":1.345,"high311_pct":16.6},{"district":"Central","all_days_rate":0.771,"rainy_rate":0.75,"rainy_other_rate":0.776,"rainy_pct":-3.3,"hot_rate":0.788,"hot_other_rate":0.77,"hot_pct":2.4,"high311_rate":0.772,"high311_other_rate":0.771,"high311_pct":0.2},{"district":"Southern","all_days_rate":0.668,"rainy_rate":0.648,"rainy_other_rate":0.672,"rainy_pct":-3.5,"hot_rate":0.678,"hot_other_rate":0.667,"hot_pct":1.6,"high311_rate":0.748,"high311_other_rate":0.641,"high311_pct":16.7},{"district":"Mission","all_days_rate":0.593,"rainy_rate":0.577,"rainy_other_rate":0.596,"rainy_pct":-3.1,"hot_rate":0.59,"hot_other_rate":0.593,"hot_pct":-0.5,"high311_rate":0.612,"high311_other_rate":0.586,"high311_pct":4.5},{"district":"Northern","all_days_rate":0.494,"rainy_rate":0.476,"rainy_other_rate":0.498,"rainy_pct":-4.4,"hot_rate":0.511,"hot_other_rate":0.493,"hot_pct":3.7,"high311_rate":0.494,"high311_other_rate":0.495,"high311_pct":-0.2},{"district":"Bayview","all_days_rate":0.458,"rainy_rate":0.457,"rainy_other_rate":0.458,"rainy_pct":-0.1,"hot_rate":0.436,"hot_other_rate":0.46,"hot_pct":-5.1,"high311_rate":0.476,"high311_other_rate":0.452,"high311_pct":5.4},{"district":"Richmond","all_days_rate":0.278,"rainy_rate":0.269,"rainy_other_rate":0.279,"rainy_pct":-3.7,"hot_rate":0.294,"hot_other_rate":0.276,"hot_pct":6.3,"high311_rate":0.289,"high311_other_rate":0.274,"high311_pct":5.3},{"district":"Park","all_days_rate":0.267,"rainy_rate":0.25,"rainy_other_rate":0.271,"rainy_pct":-7.8,"hot_rate":0.286,"hot_other_rate":0.265,"hot_pct":7.7,"high311_rate":0.257,"high311_other_rate":0.271,"high311_pct":-5.3},{"district":"Ingleside","all_days_rate":0.209,"rainy_rate":0.208,"rainy_other_rate":0.209,"rainy_pct":-0.5,"hot_rate":0.206,"hot_other_rate":0.209,"hot_pct":-1.5,"high311_rate":0.219,"high311_other_rate":0.205,"high311_pct":6.8},{"district":"Taraval","all_days_rate":0.166,"rainy_rate":0.164,"rainy_other_rate":0.167,"rainy_pct":-1.4,"hot_rate":0.171,"hot_other_rate":0.166,"hot_pct":2.9,"high311_rate":0.174,"high311_other_rate":0.164,"high311_pct":6.1}]</script>
+        </div>
+
+
+        <div class="finding">
+          <h3>Tenderloin has the highest rate: 1.401 incidents per 1,000 residents a day, about 1.8× Central</h3>
+          <p>Central (0.771) and Southern (0.668) follow. Taraval is lowest at 0.166.</p>
+        </div>
+        <div class="finding">
+          <h3>On high-311 days, incidents run about 17% higher in Southern and Tenderloin</h3>
+          <p>Southern goes from about 41 to 48 incidents a day (+16.7%) and Tenderloin from about 34 to 39 (+16.6%). No other district comes close.</p>
+        </div>
+        <div class="finding">
+          <h3>Hot days are mixed: seven districts up, three down</h3>
+          <p>The largest increases are Park (+7.7%), Tenderloin (+7.2%) and Richmond (+6.3%); Bayview falls 5.1%.</p>
+        </div>
+        <div class="finding">
+          <h3>Rainy days are slightly quieter in all ten districts</h3>
+          <p>The change ranges from −0.1% to −7.8%.</p>
+        </div>
+        <details class="fold">
+          <summary>See the full table for all ten districts</summary>
+        <div class="table-wrap">
+          <table class="heat">
+            <caption>Reported incidents per 1,000 residents per day, 2018–2023, and the % change on each type of day versus the same district's other days</caption>
+            <thead><tr><th scope="col">District</th><th scope="col">Rate, all days</th><th scope="col" class="num">Rainy</th><th scope="col" class="num">Hot (≥ 80°F)</th><th scope="col" class="num">High-311</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Tenderloin</th><td><span class="rate-cell"><span class="rate-bar" style="width: 110px" aria-hidden="true"></span>1.401</span></td><td class="down" style="--a: 0.10">−1.4%</td><td class="up strong" style="--a: 0.28">+7.2%</td><td class="up strong" style="--a: 0.59">+16.6%</td></tr>
+              <tr><th scope="row">Central</th><td><span class="rate-cell"><span class="rate-bar" style="width: 61px" aria-hidden="true"></span>0.771</span></td><td class="down" style="--a: 0.16">−3.3%</td><td class="up" style="--a: 0.13">+2.4%</td><td class="up" style="--a: 0.06">+0.2%</td></tr>
+              <tr><th scope="row">Southern</th><td><span class="rate-cell"><span class="rate-bar" style="width: 52px" aria-hidden="true"></span>0.668</span></td><td class="down" style="--a: 0.16">−3.5%</td><td class="up" style="--a: 0.10">+1.6%</td><td class="up strong" style="--a: 0.59">+16.7%</td></tr>
+              <tr><th scope="row">Mission</th><td><span class="rate-cell"><span class="rate-bar" style="width: 47px" aria-hidden="true"></span>0.593</span></td><td class="down" style="--a: 0.15">−3.1%</td><td class="down" style="--a: 0.07">−0.5%</td><td class="up" style="--a: 0.20">+4.5%</td></tr>
+              <tr><th scope="row">Northern</th><td><span class="rate-cell"><span class="rate-bar" style="width: 39px" aria-hidden="true"></span>0.494</span></td><td class="down" style="--a: 0.19">−4.4%</td><td class="up" style="--a: 0.17">+3.7%</td><td class="down" style="--a: 0.06">−0.2%</td></tr>
+              <tr><th scope="row">Bayview</th><td><span class="rate-cell"><span class="rate-bar" style="width: 36px" aria-hidden="true"></span>0.458</span></td><td class="down" style="--a: 0.05">−0.1%</td><td class="down" style="--a: 0.22">−5.1%</td><td class="up" style="--a: 0.22">+5.4%</td></tr>
+              <tr><th scope="row">Richmond</th><td><span class="rate-cell"><span class="rate-bar" style="width: 22px" aria-hidden="true"></span>0.278</span></td><td class="down" style="--a: 0.17">−3.7%</td><td class="up strong" style="--a: 0.25">+6.3%</td><td class="up" style="--a: 0.22">+5.3%</td></tr>
+              <tr><th scope="row">Park</th><td><span class="rate-cell"><span class="rate-bar" style="width: 21px" aria-hidden="true"></span>0.267</span></td><td class="down strong" style="--a: 0.30">−7.8%</td><td class="up strong" style="--a: 0.30">+7.7%</td><td class="down" style="--a: 0.22">−5.3%</td></tr>
+              <tr><th scope="row">Ingleside</th><td><span class="rate-cell"><span class="rate-bar" style="width: 16px" aria-hidden="true"></span>0.209</span></td><td class="down" style="--a: 0.07">−0.5%</td><td class="down" style="--a: 0.10">−1.5%</td><td class="up strong" style="--a: 0.27">+6.8%</td></tr>
+              <tr><th scope="row">Taraval</th><td><span class="rate-cell"><span class="rate-bar" style="width: 13px" aria-hidden="true"></span>0.166</span></td><td class="down" style="--a: 0.10">−1.4%</td><td class="up" style="--a: 0.14">+2.9%</td><td class="up strong" style="--a: 0.25">+6.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="legend">Shading:<span class="swatch swatch-up" aria-hidden="true"></span>higher than the district's other days<span class="swatch swatch-down" aria-hidden="true"></span>lower. Darker means a bigger change. The three day types can overlap.</p>
+        </details>
+        <div class="callout">
+          <p><strong>These are historical associations, not causes.</strong> Our final recommendation: treat Tenderloin and Central as joint priorities for review, and plan flexible support for Southern and Tenderloin on days that typically bring high 311 demand.</p>
+        </div>
+      </section>
+
       <section class="project-section" aria-labelledby="did">
         <h2 id="did">What I did</h2>
         <ul>
@@ -95,8 +144,32 @@
         </ul>
       </section>
 
+      <section class="project-section" aria-labelledby="changed">
+        <h2 id="changed">What I changed after review</h2>
+        <p>The first version of our recommendation said to make Tenderloin the top priority. Feedback on the final presentation challenged that, and I agreed with the challenge:</p>
+        <ul>
+          <li><strong>The rate and the raw count disagree.</strong> Tenderloin leads per resident, but Central has more incidents (117,764 against 76,414). Tenderloin also has the fewest residents (24,890), and its daytime commuters and visitors are not in that count, so its per-resident rate likely overstates the risk per person actually present.</li>
+          <li><strong>The recommendation was revised.</strong> Tenderloin and Central are now joint priorities for review, and neither is ranked above the other for staffing until daytime population, incident severity and response times are added.</li>
+          <li><strong>The weather proxy was justified.</strong> One airport station stands in for all ten districts. I used the warehouse's own results to show why that is acceptable for flagging which days were rainy or hot, and documented what it cannot capture: weather differences between districts on the same day.</li>
+        </ul>
+      </section>
+
       <section class="project-section" aria-labelledby="warehouse">
         <h2 id="warehouse">The warehouse</h2>
+      <div class="sources-block">
+          <h3 class="eyebrow">Four public sources, one warehouse</h3>
+          <ul class="source-grid">
+            <li><span class="source-name">SFPD incidents</span><span class="source-detail">768,775 reports kept</span></li>
+            <li><span class="source-name">SF 311 requests</span><span class="source-detail">3.9 million service requests</span></li>
+            <li><span class="source-name">NOAA weather</span><span class="source-detail">SFO station: daily rain and heat (my pipeline)</span></li>
+            <li><span class="source-name">Census population</span><span class="source-detail">836,321 residents (ACS 2019–2023)</span></li>
+          </ul>
+          <ul class="stats">
+            <li><span class="stat-value">21,910</span><span class="stat-label">district-day rows (10 districts × 2,191 days)</span></li>
+            <li><span class="stat-value">20 / 20</span><span class="stat-label">integrity checks pass on two independent rebuilds, plus 18 / 18 edge-case checks</span></li>
+            <li><span class="stat-value">−99%</span><span class="stat-label">bytes processed on BigQuery when reading the warehouse instead of raw 311 data</span></li>
+          </ul>
+        </div>
         <p>A star schema with one fact table at the grain I chose for the team: <strong>one row per police district per day</strong>.</p>
         <figure class="schema" aria-label="Star schema: fact_district_day in the center, joined to dim_date and dim_weather_day on date_id and to dim_district on district_id.">
           <div class="schema-table dim-left">
@@ -146,93 +219,49 @@
       <section class="project-section" aria-labelledby="validation">
         <h2 id="validation">How we know the numbers are right</h2>
         <p>The step I care most about is checking that the numbers are correct, not just producing them.</p>
-        <ul>
-          <li><strong>Rebuild test.</strong> The warehouse is deleted and rebuilt from the raw inputs twice. Both builds pass 20 of 20 checks with identical fingerprints, including from a fresh clone of the repository.</li>
-          <li><strong>Join safety.</strong> We check for fan-out, orphaned keys and lost rows at every join, and the fact table's totals must match the input totals exactly.</li>
-          <li><strong>A timestamp that lied.</strong> The 311 data labeled its timestamps "UTC". We matched five sample requests against the city's original records: the dates, minutes and seconds matched, and the hours were either identical or exactly 12 hours apart. So the values were local San Francisco time with AM/PM lost, not UTC. "Correcting" them to Pacific time would have moved requests onto the wrong day, so we kept the stored date and documented that the hour field must never be used.</li>
-          <li><strong>Sensitivity check.</strong> NOAA's day boundary could not be verified, so we shifted all the weather by one day and re-ran the analysis. The rainy-day result did not change: mean incidents per district-day moved only from 34.249 to 34.193 on rainy days and from 35.263 to 35.276 on dry days.</li>
-          <li><strong>Outliers judged, not deleted.</strong> The most extreme district-days lined up with Outside Lands festival weekends (Richmond, up to 171 incidents against a mean of 22.8) and Pride Sundays (Tenderloin). We kept them as real events and documented them.</li>
-        </ul>
+        <details class="fold">
+          <summary>Show the checks</summary>
+          <ul>
+            <li><strong>Rebuild test.</strong> The warehouse is deleted and rebuilt from the raw inputs twice. Both builds pass 20 of 20 checks with identical fingerprints, including from a fresh clone of the repository.</li>
+            <li><strong>Join safety.</strong> We check for fan-out, orphaned keys and lost rows at every join, and the fact table's totals must match the input totals exactly.</li>
+            <li><strong>A timestamp that lied.</strong> The 311 data labeled its timestamps "UTC". We matched five sample requests against the city's original records: the dates, minutes and seconds matched, and the hours were either identical or exactly 12 hours apart. So the values were local San Francisco time with AM/PM lost, not UTC. "Correcting" them to Pacific time would have moved requests onto the wrong day, so we kept the stored date and documented that the hour field must never be used.</li>
+            <li><strong>Sensitivity check.</strong> NOAA's day boundary could not be verified, so we shifted all the weather by one day and re-ran the analysis. The rainy-day result did not change: mean incidents per district-day moved only from 34.249 to 34.193 on rainy days and from 35.263 to 35.276 on dry days.</li>
+            <li><strong>Outliers judged, not deleted.</strong> The most extreme district-days lined up with Outside Lands festival weekends (Richmond, up to 171 incidents against a mean of 22.8) and Pride Sundays (Tenderloin). We kept them as real events and documented them.</li>
+          </ul>
+        </details>
       </section>
 
       <section class="project-section" aria-labelledby="choices">
         <h2 id="choices">Choices that made the analysis fair</h2>
-        <ul>
-          <li><strong>The "hot day" threshold.</strong> A 75°F cutoff would flag 507 days (about 23%), which in San Francisco is warm rather than hot. I chose ≥ 80°F, which gives 208 days, still enough to compare. Rainy days (any precipitation) number 378.</li>
-          <li><strong>The "high 311 day" threshold.</strong> A single citywide cutoff would flag 2,016 days in Mission and none in Tenderloin. That would measure district size, not busy days. We used each district's own top 25% instead: cutoffs from 85 requests a day (Tenderloin) to 393 (Mission).</li>
-          <li><strong>Each district compared with itself.</strong> On rainy, hot and high-311 days, each district's rate is compared with its own other days, so district size cancels out.</li>
-        </ul>
-      </section>
-
-      <section class="project-section" aria-labelledby="findings">
-        <h2 id="findings">What we found</h2>
-        <div class="table-wrap">
-          <table class="heat">
-            <caption>Reported incidents per 1,000 residents per day, 2018–2023, and the % change on each type of day versus the same district's other days</caption>
-            <thead><tr><th scope="col">District</th><th scope="col">Rate, all days</th><th scope="col" class="num">Rainy</th><th scope="col" class="num">Hot (≥ 80°F)</th><th scope="col" class="num">High-311</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Tenderloin</th><td><span class="rate-cell"><span class="rate-bar" style="width: 110px" aria-hidden="true"></span>1.401</span></td><td class="down" style="--a: 0.10">−1.4%</td><td class="up strong" style="--a: 0.28">+7.2%</td><td class="up strong" style="--a: 0.59">+16.6%</td></tr>
-              <tr><th scope="row">Central</th><td><span class="rate-cell"><span class="rate-bar" style="width: 61px" aria-hidden="true"></span>0.771</span></td><td class="down" style="--a: 0.16">−3.3%</td><td class="up" style="--a: 0.13">+2.4%</td><td class="up" style="--a: 0.06">+0.2%</td></tr>
-              <tr><th scope="row">Southern</th><td><span class="rate-cell"><span class="rate-bar" style="width: 52px" aria-hidden="true"></span>0.668</span></td><td class="down" style="--a: 0.16">−3.5%</td><td class="up" style="--a: 0.10">+1.6%</td><td class="up strong" style="--a: 0.59">+16.7%</td></tr>
-              <tr><th scope="row">Mission</th><td><span class="rate-cell"><span class="rate-bar" style="width: 47px" aria-hidden="true"></span>0.593</span></td><td class="down" style="--a: 0.15">−3.1%</td><td class="down" style="--a: 0.07">−0.5%</td><td class="up" style="--a: 0.20">+4.5%</td></tr>
-              <tr><th scope="row">Northern</th><td><span class="rate-cell"><span class="rate-bar" style="width: 39px" aria-hidden="true"></span>0.494</span></td><td class="down" style="--a: 0.19">−4.4%</td><td class="up" style="--a: 0.17">+3.7%</td><td class="down" style="--a: 0.06">−0.2%</td></tr>
-              <tr><th scope="row">Bayview</th><td><span class="rate-cell"><span class="rate-bar" style="width: 36px" aria-hidden="true"></span>0.458</span></td><td class="down" style="--a: 0.05">−0.1%</td><td class="down" style="--a: 0.22">−5.1%</td><td class="up" style="--a: 0.22">+5.4%</td></tr>
-              <tr><th scope="row">Richmond</th><td><span class="rate-cell"><span class="rate-bar" style="width: 22px" aria-hidden="true"></span>0.278</span></td><td class="down" style="--a: 0.17">−3.7%</td><td class="up strong" style="--a: 0.25">+6.3%</td><td class="up" style="--a: 0.22">+5.3%</td></tr>
-              <tr><th scope="row">Park</th><td><span class="rate-cell"><span class="rate-bar" style="width: 21px" aria-hidden="true"></span>0.267</span></td><td class="down strong" style="--a: 0.30">−7.8%</td><td class="up strong" style="--a: 0.30">+7.7%</td><td class="down" style="--a: 0.22">−5.3%</td></tr>
-              <tr><th scope="row">Ingleside</th><td><span class="rate-cell"><span class="rate-bar" style="width: 16px" aria-hidden="true"></span>0.209</span></td><td class="down" style="--a: 0.07">−0.5%</td><td class="down" style="--a: 0.10">−1.5%</td><td class="up strong" style="--a: 0.27">+6.8%</td></tr>
-              <tr><th scope="row">Taraval</th><td><span class="rate-cell"><span class="rate-bar" style="width: 13px" aria-hidden="true"></span>0.166</span></td><td class="down" style="--a: 0.10">−1.4%</td><td class="up" style="--a: 0.14">+2.9%</td><td class="up strong" style="--a: 0.25">+6.1%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="legend">Shading:<span class="swatch swatch-up" aria-hidden="true"></span>higher than the district's other days<span class="swatch swatch-down" aria-hidden="true"></span>lower. Darker means a bigger change. The three day types can overlap.</p>
-
-        <div class="finding">
-          <h3>Tenderloin has the highest rate: 1.401 incidents per 1,000 residents a day, about 1.8× Central</h3>
-          <p>Central (0.771) and Southern (0.668) follow. Taraval is lowest at 0.166.</p>
-        </div>
-        <div class="finding">
-          <h3>On high-311 days, incidents run about 17% higher in Southern and Tenderloin</h3>
-          <p>Southern goes from about 41 to 48 incidents a day (+16.7%) and Tenderloin from about 34 to 39 (+16.6%). No other district comes close.</p>
-        </div>
-        <div class="finding">
-          <h3>Hot days are mixed: seven districts up, three down</h3>
-          <p>The largest increases are Park (+7.7%), Tenderloin (+7.2%) and Richmond (+6.3%); Bayview falls 5.1%.</p>
-        </div>
-        <div class="finding">
-          <h3>Rainy days are slightly quieter in all ten districts</h3>
-          <p>The change ranges from −0.1% to −7.8%.</p>
-        </div>
-        <div class="callout">
-          <p><strong>These are historical associations, not causes.</strong> Our final recommendation: treat Tenderloin and Central as joint priorities for review, and plan flexible support for Southern and Tenderloin on days that typically bring high 311 demand.</p>
-        </div>
-      </section>
-
-      <section class="project-section" aria-labelledby="changed">
-        <h2 id="changed">What I changed after review</h2>
-        <p>The first version of our recommendation said to make Tenderloin the top priority. Feedback on the final presentation challenged that, and I agreed with the challenge:</p>
-        <ul>
-          <li><strong>The rate and the raw count disagree.</strong> Tenderloin leads per resident, but Central has more incidents (117,764 against 76,414). Tenderloin also has the fewest residents (24,890), and its daytime commuters and visitors are not in that count, so its per-resident rate likely overstates the risk per person actually present.</li>
-          <li><strong>The recommendation was revised.</strong> Tenderloin and Central are now joint priorities for review, and neither is ranked above the other for staffing until daytime population, incident severity and response times are added.</li>
-          <li><strong>The weather proxy was justified.</strong> One airport station stands in for all ten districts. I used the warehouse's own results to show why that is acceptable for flagging which days were rainy or hot, and documented what it cannot capture: weather differences between districts on the same day.</li>
-        </ul>
+        <details class="fold">
+          <summary>Show the threshold choices</summary>
+          <ul>
+            <li><strong>The "hot day" threshold.</strong> A 75°F cutoff would flag 507 days (about 23%), which in San Francisco is warm rather than hot. I chose ≥ 80°F, which gives 208 days, still enough to compare. Rainy days (any precipitation) number 378.</li>
+            <li><strong>The "high 311 day" threshold.</strong> A single citywide cutoff would flag 2,016 days in Mission and none in Tenderloin. That would measure district size, not busy days. We used each district's own top 25% instead: cutoffs from 85 requests a day (Tenderloin) to 393 (Mission).</li>
+            <li><strong>Each district compared with itself.</strong> On rainy, hot and high-311 days, each district's rate is compared with its own other days, so district size cancels out.</li>
+          </ul>
+        </details>
       </section>
 
       <section class="project-section" aria-labelledby="bigquery">
         <h2 id="bigquery">How the warehouse performs on BigQuery</h2>
         <p>A teammate deployed the warehouse to BigQuery and measured the before-and-after cost; my part was the export and load script.</p>
-        <div class="table-wrap">
-          <table>
-            <caption>Answering the same question from raw 311 data versus from the warehouse table</caption>
-            <thead><tr><th scope="col"></th><th scope="col" class="num">Rebuild from raw 311 data</th><th scope="col" class="num">Read the warehouse table</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Bytes processed</th><td class="num">68.7 MB</td><td class="num">0.56 MB (<strong>−99.2%</strong>)</td></tr>
-              <tr><th scope="row">Bytes billed</th><td class="num">69.2 MB (66 MiB, computed)</td><td class="num">10.5 MB (10 MiB, measured; <strong>~−85%</strong>)</td></tr>
-              <tr><th scope="row">Storage</th><td class="num">679 MB</td><td class="num">0.73 MB</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted">All sizes are in decimal megabytes (1 MB = 1,000,000 bytes). Billed bytes are rounded up to whole mebibytes (1 MiB = 1,048,576 bytes), which is why billed can be higher than processed.</p>
-        <p>The tables are under 1 MB, so we chose not to partition or cluster them. At this size, that would add overhead without reducing the bytes scanned.</p>
+        <details class="fold">
+          <summary>Show the BigQuery comparison</summary>
+          <div class="table-wrap">
+            <table>
+              <caption>Answering the same question from raw 311 data versus from the warehouse table</caption>
+              <thead><tr><th scope="col"></th><th scope="col" class="num">Rebuild from raw 311 data</th><th scope="col" class="num">Read the warehouse table</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Bytes processed</th><td class="num">68.7 MB</td><td class="num">0.56 MB (<strong>−99.2%</strong>)</td></tr>
+                <tr><th scope="row">Bytes billed</th><td class="num">69.2 MB (66 MiB, computed)</td><td class="num">10.5 MB (10 MiB, measured; <strong>~−85%</strong>)</td></tr>
+                <tr><th scope="row">Storage</th><td class="num">679 MB</td><td class="num">0.73 MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">All sizes are in decimal megabytes (1 MB = 1,000,000 bytes). Billed bytes are rounded up to whole mebibytes (1 MiB = 1,048,576 bytes), which is why billed can be higher than processed.</p>
+          <p>The tables are under 1 MB, so we chose not to partition or cluster them. At this size, that would add overhead without reducing the bytes scanned.</p>
+        </details>
       </section>
 
       <section class="project-section" aria-labelledby="sql">
