@@ -27,6 +27,8 @@
         <ul>
           <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../photography.html">Photography</a></li>
+          <li><a href="../life-in-the-us.html">Life in the US</a></li>
           <li><a href="../about.html">About</a></li>
         </ul>
       </nav>
@@ -37,22 +39,39 @@
     <header class="project-header">
       <div class="container">
         <p class="breadcrumb"><a href="../index.html#work">← All work</a></p>
-        <span class="eyebrow">Course final project · Website Project Part 2</span>
+        <span class="eyebrow">Course final project · BDI 475 (ACCY 593) Intro to Data Analytics Applications in Business</span>
         <h1>What homes cost, and how fast they sell, in 18 college towns</h1>
         <p class="lead">An interactive report that answers ten questions about 35,442 home sales near 11 university campuses. Every number is computed from the raw data in the browser each time the page opens.</p>
         <dl class="meta-row">
           <div><dt>Role</dt><dd>Sole builder. I set the data rules, directed Claude Code and verified every answer.</dd></div>
-          <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026 · Website Project Part 2</dd></div>
           <div><dt>Team</dt><dd>Individual project</dd></div>
           <div><dt>Tools</dt><dd>JavaScript, Chart.js, Leaflet, Python, Claude Code</dd></div>
         </dl>
       </div>
     </header>
     <div class="container project-body">
+      <section class="try-it" aria-labelledby="try">
+        <span class="eyebrow">Try it first</span>
+        <h2 id="try">Explore 35,442 home sales yourself</h2>
+        <p>The live report is the project itself. It loads the raw sales file in your browser and recomputes every number, map and chart from it, so whatever you filter, the answers update with it.</p>
+        <ol class="try-steps">
+            <li>Pick a campus area, city, year, bedroom count, price range, living area or basement filter in <strong>Explore</strong>. The summary numbers, the map and the quarterly price line all follow.</li>
+            <li>Click a city on the map to focus on it.</li>
+            <li>Scroll to the ten questions. Each has a written answer beside its chart, and any chart can be switched to a table.</li>
+            <li>Use the side-by-side comparison to put two areas next to each other, and copy the link to save the filters you chose.</li>
+        </ol>
+        <div class="embed embed-site embed-desktop">
+          <iframe src="https://ray000629-png.github.io/campustown-home-sales-site/" title="Live College-Town Home Sales report" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="try-fallback">
         <figure class="figure ">
           <img src="../assets/img/campustown-home-sales/hero.jpg" alt="Opening screen of the report: a navy header with the title, a short introduction and four summary numbers." width="1440" height="900">
-          <figcaption>The report's opening screen: 35,442 home sales in 18 cities around 11 campus areas, sold between Mar 2023 and Mar 2026.</figcaption>
+          <figcaption>The report's opening screen. On a phone, open the live report with the button below.</figcaption>
         </figure>
+        </div>
+        <p class="btn-row"><a class="btn" href="https://ray000629-png.github.io/campustown-home-sales-site/" target="_blank" rel="noopener">Open the live report</a></p>
+      </section>
 
       <section class="project-section" aria-labelledby="context">
         <h2 id="context">The problem</h2>
@@ -144,8 +163,8 @@
       </section>
 
         <nav class="pager" aria-label="More projects">
-          <a class="prev" href="chicago-airbnb-pricing.html"><span class="pager-label">← Previous</span><span class="pager-title">How to price a room in Chicago</span></a>
-          <a class="next" href="cahsr-workforce-dashboard.html"><span class="pager-label">Next →</span><span class="pager-title">Which schools train high-speed rail workers?</span></a>
+          <a class="prev" href="sf-patrol-allocation.html"><span class="pager-label">← Previous</span><span class="pager-title">Where San Francisco's police districts are busiest</span></a>
+          <a class="next" href="western-digital-genai-forecast.html"><span class="pager-label">Next →</span><span class="pager-title">When will generative AI go mainstream?</span></a>
         </nav>
     </div>
   </main>

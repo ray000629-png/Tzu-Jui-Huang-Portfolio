@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SF Police District Incident Warehouse — Ray Huang</title>
+  <meta name="description" content="Case study: a star-schema warehouse of 21,910 district-days from four public sources, comparing San Francisco police district incident rates on rainy, hot and high-311 days.">
+  <meta name="theme-color" content="#F5F0E8">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="Tzu-Jui (Ray) Huang, home">Ray Huang<span class="brand-dot" aria-hidden="true">.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../photography.html">Photography</a></li>
+          <li><a href="../life-in-the-us.html">Life in the US</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="project-header">
+      <div class="container">
+        <p class="breadcrumb"><a href="../index.html#work">← All work</a></p>
+        <span class="eyebrow">Team course project · BADM 554, UIUC · Fall 2026</span>
+        <h1>Where and when San Francisco's police districts are busiest</h1>
+        <p class="lead">A district captain has to decide where to add support, and on which days. Our team built one data warehouse from four public sources (2018–2023) to compare incident rates by district on rainy, hot and high-311-demand days.</p>
+        <dl class="meta-row">
+          <div><dt>Role</dt><dd>Integrator and weather-pipeline owner: I built the warehouse, designed the validation and led the final revision</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026, presented Dec 8, 2026</dd></div>
+          <div><dt>Team</dt><dd>Team project, four students. 125 of the team's 344 commits are mine</dd></div>
+          <div><dt>Tools</dt><dd>SQL, DuckDB, Google BigQuery, Python (pandas), Parquet, Git</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="container project-body">
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title" class="eyebrow">Four public sources, one warehouse</h2>
+        <ul class="source-grid">
+          <li><span class="source-name">SFPD incidents</span><span class="source-detail">768,775 reports kept</span></li>
+          <li><span class="source-name">SF 311 requests</span><span class="source-detail">3.9 million service requests</span></li>
+          <li><span class="source-name">NOAA weather</span><span class="source-detail">SFO station: daily rain and heat (my pipeline)</span></li>
+          <li><span class="source-name">Census population</span><span class="source-detail">836,321 residents (ACS 2019–2023)</span></li>
+        </ul>
+        <ul class="stats">
+          <li><span class="stat-value">21,910</span><span class="stat-label">district-day rows (10 districts × 2,191 days)</span></li>
+          <li><span class="stat-value">20 / 20</span><span class="stat-label">integrity checks pass on two independent rebuilds, plus 18 / 18 edge-case checks</span></li>
+          <li><span class="stat-value">−99%</span><span class="stat-label">bytes processed on BigQuery when reading the warehouse instead of raw 311 data</span></li>
+        </ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="question">
+        <h2 id="question">The question</h2>
+        <blockquote class="question">Which police districts have the highest incident rates per resident, and how do those rates change on rainy days, hot days, and days with high 311 service demand?</blockquote>
+        <div class="table-wrap">
+          <table>
+            <caption>Sources, 2018–2023, and who built each pipeline</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">What it adds</th><th scope="col">Pipeline owner</th></tr></thead>
+            <tbody>
+              <tr><td>SFPD incident reports (DataSF)</td><td>Daily incident counts by district</td><td>Teammate</td></tr>
+              <tr><td>SF 311 service requests (DataSF, ~4M rows)</td><td>Daily public-service demand by district</td><td>Teammate</td></tr>
+              <tr><td>NOAA GSOD weather, SFO station</td><td>Daily rain and temperature</td><td><strong>Me</strong></td></tr>
+              <tr><td>U.S. Census ACS 2019–2023</td><td>Resident population by district</td><td>Teammate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="did">
+        <h2 id="did">What I did</h2>
+        <ul>
+          <li><strong>Integrated the team's four pipelines into one warehouse.</strong> I merged five member data files into a DuckDB star schema. I resolved eight conflicts between the files, covering key types, naming, grain, time zones and spatial coverage, and wrote down each decision.</li>
+          <li><strong>Built and owned the weather pipeline.</strong> I extracted six years of NOAA GSOD data for the SFO station from BigQuery and turned NOAA's missing-value codes (<code>9999.9</code>, <code>99.99</code>) into real NULLs. I also defined the <code>is_rainy</code> and <code>is_hot</code> day flags and recorded why each threshold was chosen.</li>
+          <li><strong>Designed the validation.</strong> The build runs 20 integrity checks and 18 edge-case checks. It builds the warehouse twice from scratch and confirms that both builds produce identical data fingerprints.</li>
+          <li><strong>Wrote the BigQuery export and load script</strong> (<code>load.sh</code>), so the warehouse can be reloaded the same way every time.</li>
+          <li><strong>Led the final revision.</strong> Feedback on our presentation said the recommendation went further than the evidence supported, so I reworked both the analysis and the recommendation (see <a href="#changed">what I changed</a>).</li>
+        </ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="warehouse">
+        <h2 id="warehouse">The warehouse</h2>
+        <p>A star schema with one fact table at the grain I chose for the team: <strong>one row per police district per day</strong>.</p>
+        <figure class="schema" aria-label="Star schema: fact_district_day in the center, joined to dim_date and dim_weather_day on date_id and to dim_district on district_id.">
+          <div class="schema-table dim-left">
+            <h3>dim_date</h3>
+            <ul><li><span class="key">PK</span><code>date_id</code></li><li class="muted">2,191 days</li></ul>
+            <span class="schema-join">joins the fact table on date_id</span>
+          </div>
+          <div class="schema-table fact">
+            <h3>fact_district_day</h3>
+            <ul>
+              <li><span class="key">PK</span><code>(date_id, district_id)</code></li>
+              <li><span class="key key-fk">FK</span><code>date_id → dim_date</code></li>
+              <li><span class="key key-fk">FK</span><code>district_id → dim_district</code></li>
+              <li class="muted">incident_count · request_311_count</li>
+            </ul>
+            <span class="schema-join">1 row = 1 district × 1 day · 21,910 rows</span>
+          </div>
+          <div class="schema-table dim-right-top">
+            <h3>dim_weather_day</h3>
+            <ul><li><span class="key">PK</span><span class="key key-fk">FK</span><code>date_id</code></li><li class="muted">NOAA SFO · is_rainy, is_hot</li></ul>
+          </div>
+          <div class="schema-table dim-right-bottom">
+            <h3>dim_district</h3>
+            <ul><li><span class="key">PK</span><code>district_id</code></li><li class="muted">10 districts · population</li></ul>
+            <span class="schema-join">joins the fact table on district_id</span>
+          </div>
+        </figure>
+        <ul>
+          <li><strong>A quiet day is stored as 0, not dropped</strong>, so averages are not biased upward.</li>
+          <li><strong>Primary and foreign keys are declared</strong>, so the database itself rejects a duplicate key or an unknown date.</li>
+          <li><strong>Every row is accounted for.</strong> Totals tie back to each source, and every dropped row is counted by its cause:</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <caption>Reconciliation from raw sources to the warehouse</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col" class="num">Raw rows</th><th scope="col">Dropped, and why</th><th scope="col" class="num">Kept</th></tr></thead>
+            <tbody>
+              <tr><td>SFPD incidents</td><td class="num">793,949</td><td>25,174 marked "Out of SF"</td><td class="num"><strong>768,775</strong></td></tr>
+              <tr><td>311 requests</td><td class="num">3,998,676</td><td>75,291 with no police district</td><td class="num"><strong>3,923,385</strong></td></tr>
+              <tr><td>Census tracts</td><td class="num">244</td><td>2 with no residents (islands, open water)</td><td class="num"><strong>242</strong> (836,321 residents)</td></tr>
+              <tr><td>NOAA weather</td><td class="num">2,191 days</td><td>None</td><td class="num"><strong>2,191</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="validation">
+        <h2 id="validation">How we know the numbers are right</h2>
+        <p>The step I care most about is checking that the numbers are correct, not just producing them.</p>
+        <ul>
+          <li><strong>Rebuild test.</strong> The warehouse is deleted and rebuilt from the raw inputs twice. Both builds pass 20 of 20 checks with identical fingerprints, including from a fresh clone of the repository.</li>
+          <li><strong>Join safety.</strong> We check for fan-out, orphaned keys and lost rows at every join, and the fact table's totals must match the input totals exactly.</li>
+          <li><strong>A timestamp that lied.</strong> The 311 data labeled its timestamps "UTC". We matched five sample requests against the city's original records: the dates, minutes and seconds matched, and the hours were either identical or exactly 12 hours apart. So the values were local San Francisco time with AM/PM lost, not UTC. "Correcting" them to Pacific time would have moved requests onto the wrong day, so we kept the stored date and documented that the hour field must never be used.</li>
+          <li><strong>Sensitivity check.</strong> NOAA's day boundary could not be verified, so we shifted all the weather by one day and re-ran the analysis. The rainy-day result did not change: mean incidents per district-day moved only from 34.249 to 34.193 on rainy days and from 35.263 to 35.276 on dry days.</li>
+          <li><strong>Outliers judged, not deleted.</strong> The most extreme district-days lined up with Outside Lands festival weekends (Richmond, up to 171 incidents against a mean of 22.8) and Pride Sundays (Tenderloin). We kept them as real events and documented them.</li>
+        </ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="choices">
+        <h2 id="choices">Choices that made the analysis fair</h2>
+        <ul>
+          <li><strong>The "hot day" threshold.</strong> A 75°F cutoff would flag 507 days (about 23%), which in San Francisco is warm rather than hot. I chose ≥ 80°F, which gives 208 days, still enough to compare. Rainy days (any precipitation) number 378.</li>
+          <li><strong>The "high 311 day" threshold.</strong> A single citywide cutoff would flag 2,016 days in Mission and none in Tenderloin. That would measure district size, not busy days. We used each district's own top 25% instead: cutoffs from 85 requests a day (Tenderloin) to 393 (Mission).</li>
+          <li><strong>Each district compared with itself.</strong> On rainy, hot and high-311 days, each district's rate is compared with its own other days, so district size cancels out.</li>
+        </ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="findings">
+        <h2 id="findings">What we found</h2>
+        <div class="table-wrap">
+          <table class="heat">
+            <caption>Reported incidents per 1,000 residents per day, 2018–2023, and the % change on each type of day versus the same district's other days</caption>
+            <thead><tr><th scope="col">District</th><th scope="col">Rate, all days</th><th scope="col" class="num">Rainy</th><th scope="col" class="num">Hot (≥ 80°F)</th><th scope="col" class="num">High-311</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Tenderloin</th><td><span class="rate-cell"><span class="rate-bar" style="width: 110px" aria-hidden="true"></span>1.401</span></td><td class="down" style="--a: 0.10">−1.4%</td><td class="up strong" style="--a: 0.28">+7.2%</td><td class="up strong" style="--a: 0.59">+16.6%</td></tr>
+              <tr><th scope="row">Central</th><td><span class="rate-cell"><span class="rate-bar" style="width: 61px" aria-hidden="true"></span>0.771</span></td><td class="down" style="--a: 0.16">−3.3%</td><td class="up" style="--a: 0.13">+2.4%</td><td class="up" style="--a: 0.06">+0.2%</td></tr>
+              <tr><th scope="row">Southern</th><td><span class="rate-cell"><span class="rate-bar" style="width: 52px" aria-hidden="true"></span>0.668</span></td><td class="down" style="--a: 0.16">−3.5%</td><td class="up" style="--a: 0.10">+1.6%</td><td class="up strong" style="--a: 0.59">+16.7%</td></tr>
+              <tr><th scope="row">Mission</th><td><span class="rate-cell"><span class="rate-bar" style="width: 47px" aria-hidden="true"></span>0.593</span></td><td class="down" style="--a: 0.15">−3.1%</td><td class="down" style="--a: 0.07">−0.5%</td><td class="up" style="--a: 0.20">+4.5%</td></tr>
+              <tr><th scope="row">Northern</th><td><span class="rate-cell"><span class="rate-bar" style="width: 39px" aria-hidden="true"></span>0.494</span></td><td class="down" style="--a: 0.19">−4.4%</td><td class="up" style="--a: 0.17">+3.7%</td><td class="down" style="--a: 0.06">−0.2%</td></tr>
+              <tr><th scope="row">Bayview</th><td><span class="rate-cell"><span class="rate-bar" style="width: 36px" aria-hidden="true"></span>0.458</span></td><td class="down" style="--a: 0.05">−0.1%</td><td class="down" style="--a: 0.22">−5.1%</td><td class="up" style="--a: 0.22">+5.4%</td></tr>
+              <tr><th scope="row">Richmond</th><td><span class="rate-cell"><span class="rate-bar" style="width: 22px" aria-hidden="true"></span>0.278</span></td><td class="down" style="--a: 0.17">−3.7%</td><td class="up strong" style="--a: 0.25">+6.3%</td><td class="up" style="--a: 0.22">+5.3%</td></tr>
+              <tr><th scope="row">Park</th><td><span class="rate-cell"><span class="rate-bar" style="width: 21px" aria-hidden="true"></span>0.267</span></td><td class="down strong" style="--a: 0.30">−7.8%</td><td class="up strong" style="--a: 0.30">+7.7%</td><td class="down" style="--a: 0.22">−5.3%</td></tr>
+              <tr><th scope="row">Ingleside</th><td><span class="rate-cell"><span class="rate-bar" style="width: 16px" aria-hidden="true"></span>0.209</span></td><td class="down" style="--a: 0.07">−0.5%</td><td class="down" style="--a: 0.10">−1.5%</td><td class="up strong" style="--a: 0.27">+6.8%</td></tr>
+              <tr><th scope="row">Taraval</th><td><span class="rate-cell"><span class="rate-bar" style="width: 13px" aria-hidden="true"></span>0.166</span></td><td class="down" style="--a: 0.10">−1.4%</td><td class="up" style="--a: 0.14">+2.9%</td><td class="up strong" style="--a: 0.25">+6.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="legend">Shading:<span class="swatch swatch-up" aria-hidden="true"></span>higher than the district's other days<span class="swatch swatch-down" aria-hidden="true"></span>lower. Darker means a bigger change. The three day types can overlap.</p>
+
+        <div class="finding">
+          <h3>Tenderloin has the highest rate: 1.401 incidents per 1,000 residents a day, about 1.8× Central</h3>
+          <p>Central (0.771) and Southern (0.668) follow. Taraval is lowest at 0.166.</p>
+        </div>
+        <div class="finding">
+          <h3>On high-311 days, incidents run about 17% higher in Southern and Tenderloin</h3>
+          <p>Southern goes from about 41 to 48 incidents a day (+16.7%) and Tenderloin from about 34 to 39 (+16.6%). No other district comes close.</p>
+        </div>
+        <div class="finding">
+          <h3>Hot days are mixed: seven districts up, three down</h3>
+          <p>The largest increases are Park (+7.7%), Tenderloin (+7.2%) and Richmond (+6.3%); Bayview falls 5.1%.</p>
+        </div>
+        <div class="finding">
+          <h3>Rainy days are slightly quieter in all ten districts</h3>
+          <p>The change ranges from −0.1% to −7.8%.</p>
+        </div>
+        <div class="callout">
+          <p><strong>These are historical associations, not causes.</strong> Our final recommendation: treat Tenderloin and Central as joint priorities for review, and plan flexible support for Southern and Tenderloin on days that typically bring high 311 demand.</p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="changed">
+        <h2 id="changed">What I changed after review</h2>
+        <p>The first version of our recommendation said to make Tenderloin the top priority. Feedback on the final presentation challenged that, and I agreed with the challenge:</p>
+        <ul>
+          <li><strong>The rate and the raw count disagree.</strong> Tenderloin leads per resident, but Central has more incidents (117,764 against 76,414). Tenderloin also has the fewest residents (24,890), and its daytime commuters and visitors are not in that count, so its per-resident rate likely overstates the risk per person actually present.</li>
+          <li><strong>The recommendation was revised.</strong> Tenderloin and Central are now joint priorities for review, and neither is ranked above the other for staffing until daytime population, incident severity and response times are added.</li>
+          <li><strong>The weather proxy was justified.</strong> One airport station stands in for all ten districts. I used the warehouse's own results to show why that is acceptable for flagging which days were rainy or hot, and documented what it cannot capture: weather differences between districts on the same day.</li>
+        </ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="bigquery">
+        <h2 id="bigquery">How the warehouse performs on BigQuery</h2>
+        <p>A teammate deployed the warehouse to BigQuery and measured the before-and-after cost; my part was the export and load script.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Answering the same question from raw 311 data versus from the warehouse table</caption>
+            <thead><tr><th scope="col"></th><th scope="col" class="num">Rebuild from raw 311 data</th><th scope="col" class="num">Read the warehouse table</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bytes processed</th><td class="num">68.7 MB</td><td class="num">0.56 MB (<strong>−99.2%</strong>)</td></tr>
+              <tr><th scope="row">Bytes billed</th><td class="num">~66 MB (computed)</td><td class="num">10 MB (<strong>~−85%</strong>, measured)</td></tr>
+              <tr><th scope="row">Storage</th><td class="num">679 MB</td><td class="num">0.73 MB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The tables are under 1 MB, so we chose not to partition or cluster them. At this size, that would add overhead without reducing the bytes scanned.</p>
+      </section>
+
+      <section class="project-section" aria-labelledby="sql">
+        <h2 id="sql">The SQL</h2>
+        <p>Two queries from the project. Open them to read the code.</p>
+        <details class="code">
+          <summary>My weather pipeline: extract from BigQuery, clean in DuckDB</summary>
+          <p>Reads only the needed columns (BigQuery bills by columns read), turns NOAA's missing-value codes into NULLs, drops impossible dates, and sets the rainy and hot flags.</p>
+          <pre><code>-- Owner&#x27;s own pipeline: NOAA GSOD weather for the SFO station, 2018-2023.
+
+-- 1. Extract (BigQuery public dataset; reads only the needed columns, because
+--    BigQuery bills by columns read and LIMIT does not reduce the bytes scanned).
+SELECT stn, wban, year, mo, da, temp, max, min, prcp, fog, rain_drizzle
+FROM `bigquery-public-data.noaa_gsod.gsod20*`
+WHERE _TABLE_SUFFIX BETWEEN &#x27;18&#x27; AND &#x27;23&#x27;
+  AND stn = &#x27;724940&#x27;
+  AND wban = &#x27;23234&#x27;;
+
+-- 2. Transform (DuckDB): build dim_weather_day.
+--    NOAA codes missing values as 9999.9 (temperature) and 99.99 (precipitation),
+--    not NULL, so they are turned into NULL before any flag is computed.
+WITH cleaned AS (
+    SELECT
+        CAST(year || LPAD(mo, 2, &#x27;0&#x27;) || LPAD(da, 2, &#x27;0&#x27;) AS INTEGER) AS date_id,
+        CASE WHEN temp &gt;= 9999 THEN NULL ELSE temp END AS temp_mean_f,
+        CASE WHEN max  &gt;= 9999 THEN NULL ELSE max  END AS temp_max_f,
+        CASE WHEN min  &gt;= 9999 THEN NULL ELSE min  END AS temp_min_f,
+        CASE WHEN prcp &gt;= 99   THEN NULL ELSE prcp END AS precip_in,
+        fog = &#x27;1&#x27; AS fog
+    FROM src
+    WHERE stn = &#x27;724940&#x27; AND wban = &#x27;23234&#x27;
+      -- keep real calendar dates only (2019-02-30 is dropped)
+      AND TRY_STRPTIME(year || LPAD(mo, 2, &#x27;0&#x27;) || LPAD(da, 2, &#x27;0&#x27;), &#x27;%Y%m%d&#x27;) IS NOT NULL
+)
+SELECT
+    date_id,
+    temp_mean_f,
+    temp_max_f,
+    temp_min_f,
+    precip_in,
+    precip_in &gt; 0      AS is_rainy,   -- 378 days; NULL stays NULL
+    temp_max_f &gt;= 80   AS is_hot      -- 208 days; 75°F would flag 507 (warm, not hot, for SF)
+FROM cleaned;</code></pre>
+        </details>
+        <details class="code">
+          <summary>The stakeholder query: rate by district and type of day</summary>
+          <p>Computes each district's 75th-percentile 311 cutoff, labels every district-day, and compares the rate on flagged days with the same district's other days.</p>
+          <pre><code>-- Incident rate per 1,000 residents per day, by district, on rainy / hot / high-311 days
+-- versus the same district&#x27;s other days. DuckDB SQL on the team warehouse.
+-- Rates are in incidents per 1,000 residents per day; the three day types can overlap.
+WITH cutoff AS (
+    SELECT district_id,
+           quantile_cont(request_311_count, 0.75) AS p75_311
+    FROM fact_district_day
+    GROUP BY district_id
+),
+labeled AS (
+    SELECT f.district_id, f.incident_count, k.population_total,
+           w.is_rainy, w.is_hot,
+           f.request_311_count &gt;= c.p75_311 AS is_high_311
+    FROM fact_district_day f
+    JOIN dim_weather_day w USING (date_id)
+    JOIN dim_district    k USING (district_id)
+    JOIN cutoff          c USING (district_id)
+),
+long AS (
+    SELECT district_id, incident_count, population_total, &#x27;rainy&#x27; AS day_type, is_rainy AS flag FROM labeled
+    UNION ALL
+    SELECT district_id, incident_count, population_total, &#x27;hot&#x27;, is_hot FROM labeled
+    UNION ALL
+    SELECT district_id, incident_count, population_total, &#x27;high 311&#x27;, is_high_311 FROM labeled
+)
+SELECT district_id, day_type,
+       ROUND(SUM(incident_count) * 1000.0
+             / (ANY_VALUE(population_total) * COUNT(*)), 3) AS all_day_rate,
+       COUNT(*) FILTER (WHERE flag) AS flagged_days,
+       ROUND(SUM(incident_count) FILTER (WHERE flag)     * 1000.0
+             / (ANY_VALUE(population_total) * COUNT(*) FILTER (WHERE flag)), 3)     AS rate_on_flagged_days,
+       ROUND(SUM(incident_count) FILTER (WHERE NOT flag) * 1000.0
+             / (ANY_VALUE(population_total) * COUNT(*) FILTER (WHERE NOT flag)), 3) AS rate_on_other_days,
+       ROUND(100.0 * (
+             (SUM(incident_count) FILTER (WHERE flag)     * 1.0 / COUNT(*) FILTER (WHERE flag))
+           / (SUM(incident_count) FILTER (WHERE NOT flag) * 1.0 / COUNT(*) FILTER (WHERE NOT flag)) - 1), 1) AS pct_change
+FROM long
+GROUP BY district_id, day_type
+ORDER BY all_day_rate DESC, district_id, day_type;</code></pre>
+        </details>
+      </section>
+
+      <section class="project-section" aria-labelledby="ai">
+        <h2 id="ai">How I used AI</h2>
+        <p>I used Claude Code as a coding and review assistant, and logged every use in the project's AI attribution logs. For example, it drafted the warehouse build notebook and the reconciliation write-up. My part was to specify the checks, run everything, verify each number against the source notebooks, and choose between the options it proposed.</p>
+        <p>One example: it offered three options for the high-311 cutoff, and I chose the within-district top 25%. In testing, its type check wrongly counted temporary views, and the check was narrowed to the warehouse tables. I think of AI output as a draft to validate, the same way I treat a data source.</p>
+      </section>
+
+      <section class="project-section" aria-labelledby="next">
+        <h2 id="next">If I continued</h2>
+        <ul>
+          <li>Add daytime population (commuters and visitors), so the per-person rate stops relying on residents alone.</li>
+          <li>Use weather stations inside the city, to measure differences between districts.</li>
+          <li>Add incident severity and response times before making any staffing recommendation.</li>
+        </ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="credits">
+        <h2 id="credits">Credits</h2>
+        <dl class="credits">
+          <dt>Team</dt>
+          <dd>A four-person team project for BADM 554 at the University of Illinois Urbana-Champaign. Teammates built the SFPD, 311 and Census pipelines, the BigQuery deployment and cost measurement, and an independent BigQuery verification. The project repository is private.</dd>
+          <dt>Data</dt>
+          <dd>San Francisco Police Department incident reports and SF 311 service requests (DataSF); NOAA Global Surface Summary of the Day (GSOD), SFO station, via the BigQuery public dataset; U.S. Census Bureau American Community Survey 2019–2023.</dd>
+        </dl>
+      </section>
+
+        <nav class="pager" aria-label="More projects">
+          <a class="prev" href="cahsr-workforce-dashboard.html"><span class="pager-label">← Previous</span><span class="pager-title">Which schools train high-speed rail workers?</span></a>
+          <a class="next" href="campustown-home-sales.html"><span class="pager-label">Next →</span><span class="pager-title">What homes cost in 18 college towns</span></a>
+        </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Tzu-Jui Huang</p>
+      <ul class="footer-links">
+        <li><a href="mailto:ray000629@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/tzu-jui-huang/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/ray000629-png" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -27,6 +27,8 @@
         <ul>
           <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../photography.html">Photography</a></li>
+          <li><a href="../life-in-the-us.html">Life in the US</a></li>
           <li><a href="../about.html">About</a></li>
         </ul>
       </nav>
@@ -49,10 +51,27 @@
       </div>
     </header>
     <div class="container project-body">
+      <section class="try-it" aria-labelledby="try">
+        <span class="eyebrow">Try it first</span>
+        <h2 id="try">Explore the dashboard yourself</h2>
+        <p>This is the live Tableau dashboard from the project. It shows which U.S. schools teach which of the 57 technical skills high-speed rail jobs need. Every view is linked, so one click filters the whole page.</p>
+        <ol class="try-steps">
+            <li>Use the filters at the top to pick a school, a job type or a skill.</li>
+            <li>Click a school on the map. Blue dots teach the skill as a required course, yellow dots as an optional one.</li>
+            <li>Click a job type in the treemap to see only its skills, then read the bars to see which schools cover them.</li>
+            <li>Hover over any mark for the details, and click an empty spot to clear the selection.</li>
+        </ol>
+        <div class="embed embed-dashboard embed-desktop">
+          <iframe src="https://public.tableau.com/views/USRailwayEducation202412_2/Dashboard?:showVizHome=no&amp;:embed=true" title="Interactive Tableau dashboard: Railway Education in the United States (2024)" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="try-fallback">
         <figure class="figure ">
           <img src="../assets/img/cahsr-workforce-dashboard/dashboard.jpg" alt="Tableau dashboard titled Railway Education in the United States (2024): filters for school, job type and skill; totals of 55 skills offered and 38 schools; a U.S. map of schools; a treemap of skills by job type; a bar chart of skills per school; and a ranked list of skills." width="1600" height="922">
           <figcaption>The finished dashboard. Filter by school, job type or skill, and every view updates: the map (blue = required in the curriculum, yellow = optional), the job-type treemap, skills per school and how often each skill is offered.</figcaption>
         </figure>
+        </div>
+        <p class="btn-row"><a class="btn" href="https://public.tableau.com/views/USRailwayEducation202412_2/Dashboard" target="_blank" rel="noopener">Open the dashboard on Tableau Public</a></p>
+      </section>
 
       <section class="project-section" aria-labelledby="results-top">
         <h2 id="results-top">Result</h2>
@@ -96,14 +115,6 @@
         </div>
       </section>
 
-      <section class="project-section embed-desktop" aria-labelledby="interactive">
-        <h2 id="interactive">Try the dashboard</h2>
-        <p>The live version on Tableau Public. Hover and click to filter.</p>
-        <div class="embed embed-dashboard">
-          <iframe src="https://public.tableau.com/views/USRailwayEducation202412_2/Dashboard?:showVizHome=no&amp;:embed=true" title="Interactive Tableau dashboard: Railway Education in the United States (2024)" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </section>
-
       <section class="project-section" aria-labelledby="credits">
         <h2 id="credits">Credits and links</h2>
         <dl class="credits">
@@ -118,8 +129,8 @@
       </section>
 
         <nav class="pager" aria-label="More projects">
-          <a class="prev" href="campustown-home-sales.html"><span class="pager-label">← Previous</span><span class="pager-title">What homes cost in 18 college towns</span></a>
-          <a class="next" href="western-digital-genai-forecast.html"><span class="pager-label">Next →</span><span class="pager-title">When will generative AI go mainstream?</span></a>
+          <a class="prev" href="chicago-airbnb-pricing.html"><span class="pager-label">← Previous</span><span class="pager-title">How to price a room in Chicago</span></a>
+          <a class="next" href="sf-patrol-allocation.html"><span class="pager-label">Next →</span><span class="pager-title">Where San Francisco's police districts are busiest</span></a>
         </nav>
     </div>
   </main>
