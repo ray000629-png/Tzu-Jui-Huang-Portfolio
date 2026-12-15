@@ -51,7 +51,11 @@
     </header>
     <div class="container project-body">
       <section class="project-section" aria-labelledby="question">
-        <h2 id="question">The question</h2>
+          <div class="section-rail">
+            <h2 id="question">The question</h2>
+            <p class="rail-note"><span class="rail-value">4 sources</span><span class="rail-label">SFPD incidents, 311 requests, NOAA weather and Census population, 2018–2023. The weather pipeline is mine.</span></p>
+          </div>
+          <div class="section-content">
         <blockquote class="question">Which police districts have the highest incident rates per resident, and how do those rates change on rainy days, hot days, and days with high 311 service demand?</blockquote>
         <div class="table-wrap">
           <table>
@@ -65,10 +69,15 @@
             </tbody>
           </table>
         </div>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="findings">
-        <h2 id="findings">What we found</h2>
+          <div class="section-rail">
+            <h2 id="findings">What we found</h2>
+            <p class="rail-note"><span class="rail-value">1.401</span><span class="rail-label">incidents per 1,000 residents a day in Tenderloin, the highest rate, about 1.8× Central. Associations, not causes.</span></p>
+          </div>
+          <div class="section-content">
         <div class="explorer" data-explorer hidden>
           <div class="explorer-head">
             <h3 id="explore-title">Explore the districts</h3>
@@ -129,10 +138,15 @@
         <div class="callout">
           <p><strong>These are historical associations, not causes.</strong> Our final recommendation: treat Tenderloin and Central as joint priorities for review, and plan flexible support for Southern and Tenderloin on days that typically bring high 311 demand.</p>
         </div>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="did">
-        <h2 id="did">What I did</h2>
+          <div class="section-rail">
+            <h2 id="did">What I did</h2>
+            <p class="rail-note"><span class="rail-value">8</span><span class="rail-label">conflicts resolved between the team's files, covering keys, naming, grain, time zones and coverage</span></p>
+          </div>
+          <div class="section-content">
         <ul>
           <li><strong>Integrated the team's four pipelines into one warehouse.</strong> I merged five member data files into a DuckDB star schema. I resolved eight conflicts between the files, covering key types, naming, grain, time zones and spatial coverage, and wrote down each decision.</li>
           <li><strong>Built and owned the weather pipeline.</strong> I extracted six years of NOAA GSOD data for the SFO station from BigQuery and turned NOAA's missing-value codes (<code>9999.9</code>, <code>99.99</code>) into real NULLs. I also defined the <code>is_rainy</code> and <code>is_hot</code> day flags and recorded why each threshold was chosen.</li>
@@ -140,20 +154,30 @@
           <li><strong>Wrote the BigQuery export and load script</strong> (<code>load.sh</code>), so the warehouse can be reloaded the same way every time.</li>
           <li><strong>Led the final revision.</strong> Feedback on our presentation said the recommendation went further than the evidence supported, so I reworked both the analysis and the recommendation (see <a href="#changed">what I changed</a>).</li>
         </ul>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="changed">
-        <h2 id="changed">What I changed after review</h2>
+          <div class="section-rail">
+            <h2 id="changed">What I changed after review</h2>
+            <p class="rail-note rail-text">Tenderloin leads per resident; Central leads in raw count (117,764 against 76,414). Both became joint priorities.</p>
+          </div>
+          <div class="section-content">
         <p>The first version of our recommendation said to make Tenderloin the top priority. Feedback on the final presentation challenged that, and I agreed with the challenge:</p>
         <ul>
           <li><strong>The rate and the raw count disagree.</strong> Tenderloin leads per resident, but Central has more incidents (117,764 against 76,414). Tenderloin also has the fewest residents (24,890), and its daytime commuters and visitors are not in that count, so its per-resident rate likely overstates the risk per person actually present.</li>
           <li><strong>The recommendation was revised.</strong> Tenderloin and Central are now joint priorities for review, and neither is ranked above the other for staffing until daytime population, incident severity and response times are added.</li>
           <li><strong>The weather proxy was justified.</strong> One airport station stands in for all ten districts. I used the warehouse's own results to show why that is acceptable for flagging which days were rainy or hot, and documented what it cannot capture: weather differences between districts on the same day.</li>
         </ul>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="warehouse">
-        <h2 id="warehouse">The warehouse</h2>
+          <div class="section-rail">
+            <h2 id="warehouse">The warehouse</h2>
+            <p class="rail-note"><span class="rail-value">21,910</span><span class="rail-label">district-day rows: 10 districts × 2,191 days, one row per district per day</span></p>
+          </div>
+          <div class="section-content">
       <div class="sources-block">
           <h3 class="eyebrow">Four public sources, one warehouse</h3>
           <ul class="source-grid">
@@ -212,10 +236,15 @@
             </tbody>
           </table>
         </div>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="validation">
-        <h2 id="validation">How we know the numbers are right</h2>
+          <div class="section-rail">
+            <h2 id="validation">How we know the numbers are right</h2>
+            <p class="rail-note"><span class="rail-value">20 / 20</span><span class="rail-label">integrity checks pass on two independent rebuilds, plus 18 / 18 edge-case checks</span></p>
+          </div>
+          <div class="section-content">
         <p>The step I care most about is checking that the numbers are correct, not just producing them.</p>
         <details class="fold">
           <summary>Show the checks</summary>
@@ -227,10 +256,15 @@
             <li><strong>Outliers judged, not deleted.</strong> The most extreme district-days lined up with Outside Lands festival weekends (Richmond, up to 171 incidents against a mean of 22.8) and Pride Sundays (Tenderloin). We kept them as real events and documented them.</li>
           </ul>
         </details>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="choices">
-        <h2 id="choices">Choices that made the analysis fair</h2>
+          <div class="section-rail">
+            <h2 id="choices">Choices that made the analysis fair</h2>
+            <p class="rail-note"><span class="rail-value">≥ 80°F</span><span class="rail-label">hot-day threshold: 208 days, instead of 507 warm days at 75°F</span></p>
+          </div>
+          <div class="section-content">
         <details class="fold">
           <summary>Show the threshold choices</summary>
           <ul>
@@ -239,10 +273,15 @@
             <li><strong>Each district compared with itself.</strong> On rainy, hot and high-311 days, each district's rate is compared with its own other days, so district size cancels out.</li>
           </ul>
         </details>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="bigquery">
-        <h2 id="bigquery">How the warehouse performs on BigQuery</h2>
+          <div class="section-rail">
+            <h2 id="bigquery">How the warehouse performs on BigQuery</h2>
+            <p class="rail-note"><span class="rail-value">−99.2%</span><span class="rail-label">bytes processed when reading the warehouse instead of raw 311 data</span></p>
+          </div>
+          <div class="section-content">
         <p>A teammate deployed the warehouse to BigQuery and measured the before-and-after cost; my part was the export and load script.</p>
         <details class="fold">
           <summary>Show the BigQuery comparison</summary>
@@ -260,10 +299,15 @@
           <p class="muted">All sizes are in decimal megabytes (1 MB = 1,000,000 bytes). Billed bytes are rounded up to whole mebibytes (1 MiB = 1,048,576 bytes), which is why billed can be higher than processed.</p>
           <p>The tables are under 1 MB, so we chose not to partition or cluster them. At this size, that would add overhead without reducing the bytes scanned.</p>
         </details>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="sql">
-        <h2 id="sql">The SQL</h2>
+          <div class="section-rail">
+            <h2 id="sql">The SQL</h2>
+            <p class="rail-note rail-text">The extract reads only the columns it needs, because BigQuery bills by columns read.</p>
+          </div>
+          <div class="section-content">
         <p>Two queries from the project. Open them to read the code.</p>
         <details class="code">
           <summary>My weather pipeline: extract from BigQuery, clean in DuckDB</summary>
@@ -347,31 +391,45 @@ FROM long
 GROUP BY district_id, day_type
 ORDER BY all_day_rate DESC, district_id, day_type;</code></pre>
         </details>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="ai">
-        <h2 id="ai">How I used AI</h2>
+          <div class="section-rail">
+            <h2 id="ai">How I used AI</h2>
+            <p class="rail-note rail-text">I treat AI output as a draft to validate, the same way I treat a data source.</p>
+          </div>
+          <div class="section-content">
         <p>I used Claude Code as a coding and review assistant, and logged every use in the project's AI attribution logs. For example, it drafted the warehouse build notebook and the reconciliation write-up. My part was to specify the checks, run everything, verify each number against the source notebooks, and choose between the options it proposed.</p>
         <p>One example: it offered three options for the high-311 cutoff, and I chose the within-district top 25%. In testing, its type check wrongly counted temporary views, and the check was narrowed to the warehouse tables. I think of AI output as a draft to validate, the same way I treat a data source.</p>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="next">
-        <h2 id="next">If I continued</h2>
+          <div class="section-rail">
+            <h2 id="next">If I continued</h2>
+          </div>
+          <div class="section-content">
         <ul>
           <li>Add daytime population (commuters and visitors), so the per-person rate stops relying on residents alone.</li>
           <li>Use weather stations inside the city, to measure differences between districts.</li>
           <li>Add incident severity and response times before making any staffing recommendation.</li>
         </ul>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="credits">
-        <h2 id="credits">Credits</h2>
+          <div class="section-rail">
+            <h2 id="credits">Credits</h2>
+          </div>
+          <div class="section-content">
         <dl class="credits">
           <dt>Team</dt>
           <dd>A four-person team project for BADM 554 at the University of Illinois Urbana-Champaign. Teammates built the SFPD, 311 and Census pipelines, the BigQuery deployment and cost measurement, and an independent BigQuery verification. The project repository is private.</dd>
           <dt>Data</dt>
           <dd>San Francisco Police Department incident reports and SF 311 service requests (DataSF); NOAA Global Surface Summary of the Day (GSOD), SFO station, via the BigQuery public dataset; U.S. Census Bureau American Community Survey 2019–2023.</dd>
         </dl>
+          </div>
       </section>
 
         <nav class="pager" aria-label="More projects">

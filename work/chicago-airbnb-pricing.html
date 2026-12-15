@@ -77,12 +77,21 @@
         </figure>
 
       <section class="project-section" aria-labelledby="context">
-        <h2 id="context">The problem</h2>
+          <div class="section-rail">
+            <h2 id="context">The problem</h2>
+            <p class="rail-note rail-text">Holding the place and size fixed, what is a Superhost badge, a review or a short-stay rule worth per night?</p>
+          </div>
+          <div class="section-content">
         <p>New Chicago hosts have to pick a nightly price with little to go on. Some things a host cannot change, such as the location and the size of the home. Others they can, such as becoming a Superhost, collecting reviews or allowing short stays. We asked: <strong>holding the place and size fixed, what is each of these worth per night?</strong></p>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="databox">
-        <h2 id="databox">My part 1: framing the data box</h2>
+          <div class="section-rail">
+            <h2 id="databox">My part 1: framing the data box</h2>
+            <p class="rail-note rail-text">Log of price as the outcome, so every effect reads as a percentage a host can use.</p>
+          </div>
+          <div class="section-content">
         <p>I set up the analysis as a data box: the outcome, the drivers, and the "so what" for hosts.</p>
         <ul>
           <li><strong>Y (outcome):</strong> the log of the listed price per night. Logs turn each effect into a percentage, which is easier for a host to use.</li>
@@ -94,10 +103,15 @@
           <img src="../assets/img/chicago-airbnb-pricing/data-box.jpg" alt="Data box diagram linking drivers of price (location, the home, the host, reviews, booking rules) to price per night and then to host income." width="1600" height="900" loading="lazy">
           <figcaption>The data box: what drives the price, the outcome, and why it matters to a host.</figcaption>
         </figure>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="eda">
-        <h2 id="eda">My part 2: exploring the data</h2>
+          <div class="section-rail">
+            <h2 id="eda">My part 2: exploring the data</h2>
+            <p class="rail-note"><span class="rail-value">$209</span><span class="rail-label">median listed price across 7,452 priced listings. The mean, $293, is pulled up by a few very large homes.</span></p>
+          </div>
+          <div class="section-content">
         <p>We used one Inside Airbnb snapshot of Chicago from September 19, 2026.</p>
         <ul class="stats">
           <li><span class="stat-value">8,695</span><span class="stat-label">listings in the snapshot</span></li>
@@ -134,10 +148,15 @@
           <h3>One in five listings had $0 in estimated revenue last year</h3>
           <p>21% of listings have $0 in estimated revenue over the last 365 days. For the rest, the median is $27,378 a year. These are Inside Airbnb estimates (price × nights booked), not real income.</p>
         </div>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="model">
-        <h2 id="model">The model</h2>
+          <div class="section-rail">
+            <h2 id="model">The model</h2>
+            <p class="rail-note"><span class="rail-value">R² 0.678</span><span class="rail-label">for our main model on 7,418 listings. Home size carries most of the effect; reviews add little.</span></p>
+          </div>
+          <div class="section-content">
         <p>We compared five regressions on the log listed price. All control for room type and area. Model 3 is our main model.</p>
         <div class="table-wrap">
           <table>
@@ -164,24 +183,34 @@
           <figcaption>All five models side by side. The main effects are stable across specifications.</figcaption>
         </figure>
         <p class="muted">Model 1 uses all 7,452 priced listings. Models 2–5 use 7,418, 34 fewer, as shown in the regression table.</p>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="guide">
-        <h2 id="guide">The Host Guide</h2>
+          <div class="section-rail">
+            <h2 id="guide">The Host Guide</h2>
+            <p class="rail-note rail-text">Pick an area, room type and size, and get an estimate, the range of similar homes and the closest booked homes.</p>
+          </div>
+          <div class="section-content">
         <p>We built the model into a web app in Wolfram, the one you can try at the top of this page. A host picks an area, room type and size, and gets a price estimate, the range of similar homes, a price map, review words and the closest booked homes.</p>
         <div class="callout">
           <p><strong>Limits.</strong> One snapshot (Sep 19, 2026), so no trend over time. Listed price, not the price guests paid. Revenue and nights booked are Inside Airbnb estimates. The percentages describe links in the data, not causes.</p>
         </div>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="credits">
-        <h2 id="credits">Credits</h2>
+          <div class="section-rail">
+            <h2 id="credits">Credits</h2>
+          </div>
+          <div class="section-content">
         <dl class="credits">
           <dt>Team</dt>
           <dd>A team project by Group 10 "Mr. Wii" (five students). My parts were the data-box framing and the exploratory analysis.</dd>
           <dt>Data</dt>
           <dd><a href="https://insideairbnb.com/" target="_blank" rel="noopener">Inside Airbnb</a>, Chicago listings and reviews, Sep 19, 2026, licensed under Creative Commons Attribution 4.0.</dd>
         </dl>
+          </div>
       </section>
 
         <nav class="pager" aria-label="More projects">

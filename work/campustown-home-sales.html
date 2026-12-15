@@ -73,13 +73,22 @@
       </section>
 
       <section class="project-section" aria-labelledby="context">
-        <h2 id="context">The problem</h2>
+          <div class="section-rail">
+            <h2 id="context">The problem</h2>
+            <p class="rail-note rail-text">An answer is only as good as the rules used to clean the data, so the rules are written on the page.</p>
+          </div>
+          <div class="section-content">
         <p>The assignment gave every student the same raw file of college-town home sales and ten questions to answer, from "which city has the highest median price?" to "which month has the most sales?" The goal was a public website that answers them clearly and lets a visitor explore the data on their own.</p>
         <p>The data has traps. Some prices are impossible ($0, or an $81.5 million "home" that is almost certainly a commercial property), dates are sometimes blank, and one tax bill is $1,000,000,000. An answer is only as good as the rules used to clean it, so those rules had to be stated on the page.</p>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="data">
-        <h2 id="data">The data</h2>
+          <div class="section-rail">
+            <h2 id="data">The data</h2>
+            <p class="rail-note rail-text">Medians, not means: dropping 71 impossible prices moves the mean from $509,380 to $500,972, while the median stays at $410,000.</p>
+          </div>
+          <div class="section-content">
         <ul class="stats">
           <li><span class="stat-value">35,442</span><span class="stat-label">completed home sales</span></li>
           <li><span class="stat-value">18</span><span class="stat-label">cities around 11 campus areas</span></li>
@@ -87,10 +96,15 @@
           <li><span class="stat-value">71</span><span class="stat-label">rows (0.20%) removed by the price rule</span></li>
         </ul>
         <p>Source: College-town home sales dataset, version 1.0 (2026), University of Illinois–Deloitte Foundation Center for Business Emerging Technologies, collected March 2026.</p>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="did">
-        <h2 id="did">What I did</h2>
+          <div class="section-rail">
+            <h2 id="did">What I did</h2>
+            <p class="rail-note"><span class="rail-value">Q1–Q6</span><span class="rail-label">answers recomputed by a separate Python checker, which caught a four-way tie for the fastest market</span></p>
+          </div>
+          <div class="section-content">
         <ul>
           <li><strong>Set the rules before the answers.</strong> A valid price is $10,000 to $5,000,000. Days on market counts only sales with both a list and a contract date, so a blank date is never treated as zero. Tax burden ignores blank bills and bills above 10% of the sale price.</li>
           <li><strong>Directed a coding agent instead of writing pandas.</strong> I used Claude Code to build the filters, the clickable map, charts for all ten questions, a side-by-side comparison, and links that save the current filters. My job was the rules, the checks and the design decisions.</li>
@@ -98,10 +112,15 @@
           <li><strong>Caught a mismatch with the description sheet.</strong> Early city medians did not match the provided sheet. Recomputing both ways showed the sheet used a $1,000 price cutoff and my rule used $10,000, so I documented the difference.</li>
           <li><strong>Checked every change at phone width.</strong> The first phone layouts cut off city names and pushed a table off the screen; screenshots at phone width caught both.</li>
         </ul>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="work">
-        <h2 id="work">The work</h2>
+          <div class="section-rail">
+            <h2 id="work">The work</h2>
+            <p class="rail-note rail-text">Every number, the map and the price line follow the filters, and every chart can be switched to a table.</p>
+          </div>
+          <div class="section-content">
         <figure class="figure ">
           <img src="../assets/img/campustown-home-sales/explore-map.jpg" alt="Explore section with filters, four summary numbers, a map of the 18 cities and a line chart of median sale price by quarter." width="1112" height="1160" loading="lazy">
           <figcaption>Explore: filters for campus area, city, year, bedrooms, price, living area and basement. Every number, the map and the quarterly price line update together.</figcaption>
@@ -120,10 +139,15 @@
           <figcaption>The same report on a phone.</figcaption>
         </figure>
         </div>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="results">
-        <h2 id="results">What the data shows</h2>
+          <div class="section-rail">
+            <h2 id="results">What the data shows</h2>
+            <p class="rail-note"><span class="rail-value">$889,000</span><span class="rail-label">median sale price in Davis, CA, the highest of 18 cities. Urbana, IL is lowest at $229,900.</span></p>
+          </div>
+          <div class="section-content">
         <div class="finding">
           <h3>Davis, CA is the most expensive market, at almost four times Urbana, IL</h3>
           <p>Davis has the highest median sale price, $889,000 (941 sales). Pittsboro, NC is next at $876,986. The lowest is Urbana, IL at $229,900.</p>
@@ -143,10 +167,14 @@
         <div class="callout">
           <p><strong>Takeaway.</strong> A coding agent made it possible to ship a real interactive report quickly, but the value came from the rules and the second, independent check of the answers.</p>
         </div>
+          </div>
       </section>
 
       <section class="project-section" aria-labelledby="credits">
-        <h2 id="credits">Credits and links</h2>
+          <div class="section-rail">
+            <h2 id="credits">Credits and links</h2>
+          </div>
+          <div class="section-content">
         <dl class="credits">
           <dt>Data</dt>
           <dd>College-town home sales dataset, v1.0 (2026), University of Illinois–Deloitte Foundation Center for Business Emerging Technologies.</dd>
@@ -159,6 +187,7 @@
           <a class="btn" href="https://ray000629-png.github.io/campustown-home-sales-site/" target="_blank" rel="noopener">Open the live report</a>
           <a class="btn btn-outline" href="https://github.com/ray000629-png/campustown-home-sales-site" target="_blank" rel="noopener">View code on GitHub</a>
         </div>
+          </div>
       </section>
 
         <nav class="pager" aria-label="More projects">
