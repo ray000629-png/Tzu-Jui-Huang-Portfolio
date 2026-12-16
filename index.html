@@ -53,7 +53,24 @@
           <div class="btn-row">
             <a class="btn" href="#work">See my work</a>
             <a class="btn btn-outline" href="photography.html">Photographs</a>
-            <a class="btn btn-outline" href="#contact">Say hello</a>
+            <a class="btn btn-outline" href="#contact" data-hello aria-haspopup="dialog" aria-controls="hello-pop">Say hello</a>
+          </div>
+          <div class="hello-pop" id="hello-pop" role="dialog" aria-label="Say hello" tabindex="-1" hidden>
+            <button class="hello-close" type="button" aria-label="Close">&times;</button>
+            <p class="hello-word" aria-hidden="true"><span lang="en">Hello</span></p>
+            <p class="hello-lang" aria-hidden="true">English</p>
+            <ul class="hello-langs" aria-label="Hello in my languages">
+              <li><button type="button" data-word="Hello" data-lang="en" aria-pressed="true">English</button></li>
+              <li><button type="button" data-word="你好" data-lang="zh-Hant" aria-pressed="false">Mandarin</button></li>
+              <li><button type="button" data-word="Lí hó" data-lang="nan-Latn" aria-pressed="false">Taiwanese</button></li>
+              <li><button type="button" data-word="こんにちは" data-lang="ja" aria-pressed="false">Japanese</button></li>
+            </ul>
+            <p class="hello-note">I speak all four, so say hello in whichever you like.</p>
+            <div class="hello-actions">
+              <a class="btn" href="mailto:ray000629@gmail.com">Email me</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/tzu-jui-huang/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <a class="hello-more" href="#contact">All contact details</a>
           </div>
           <ul class="hero-meta">
             <li>M.S. Business Analytics student, University of Illinois Urbana-Champaign · looking for Summer 2027 Data Analyst, BI Engineer and Business Analyst internships</li>
