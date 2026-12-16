@@ -2039,6 +2039,8 @@ details.fold[open] > summary { margin-bottom: var(--space-3); }
   list-style: none;
 }
 
+.subnav li + li { margin-top: 0; }
+
 .subnav a {
   display: inline-flex;
   align-items: center;
