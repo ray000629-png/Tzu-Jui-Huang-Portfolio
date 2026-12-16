@@ -229,3 +229,25 @@ A record of every coding-agent session used to build this site, as required by t
   - Playwright at 375, 1024 and 1440 px: no horizontal scroll, and the menu links scroll to their rows.
   - axe-core clean on every page.
 - **Files:** `life-in-the-us.html`, `home-cooking.html`, `css/site.css`, `work/western-digital-genai-forecast.html`, `work/icbsc-business-strategy.html`, `work/chicago-airbnb-pricing.html`, `work/sf-patrol-allocation.html`, `CLAUDE.md`, `AGENT_LOG.md`.
+
+## 2026-12-16 — Full-size photos in the Photography strip
+
+- **Tool / model:** Claude Code (cloud session), model Claude Opus 5.5 (`claude-opus-5-5`).
+- **Asked:** replace the original small versions of three photos with the full-size files the owner sent, on the Photography page.
+- **Changed:**
+  - The three are the sunset over the hazy skyline, Alcatraz at dusk and the Tamsui harbour at night.
+  - Each was checked against the existing file: same picture, same framing.
+  - The old small files were replaced: 360 × 480, 360 × 480 and 282 × 612, served only at that size.
+  - New sizes are 1500 × 2000, 768 × 1024 and 920 × 2000, each with WebP sizes from 480 px up and a `srcset`. Metadata removed (the Alcatraz upload had 8 EXIF tags); colour profiles kept.
+  - Captions, alt text, order and the horizon alignment are unchanged. The Tamsui photo's aspect ratio moved from 0.4608 to 0.4600, shifting it by 0.02% of the strip width.
+  - The photos are now sharp on high-resolution screens and open at full size in the lightbox.
+- **Checks:**
+  - `scripts/check_site.py`: no problems.
+  - Playwright at 390 and 1440 px: no horizontal scroll, no broken images, no JavaScript errors.
+  - The lightbox opens the Tamsui photo at its full 920 px width.
+- **Files:**
+  - `photography.html`, `AGENT_LOG.md`.
+  - `assets/img/photography/city-sunset.jpg`, `-480/-800/-1200/-1500.webp`.
+  - `assets/img/photography/alcatraz.jpg`, `-480/-768.webp`.
+  - `assets/img/photography/tamsui-harbor.jpg`, `-480/-800/-920.webp`.
+  - Removed: `city-sunset-360.webp`, `alcatraz-360.webp`, `tamsui-harbor-282.webp`.
