@@ -11,11 +11,11 @@ index.html            Home: hero, introduction with a "My path" timeline, select
 about.html            About: education, experience, skills, languages, awards
 work/*.html           One case-study page per project
 photography.html      Photo portfolio, arranged from daylight into dark
-life-in-the-us.html   Photo story of studying and living in the US
+life-in-the-us.html   My story: photos of studying and living in the US
 home-cooking.html     Photos of meals cooked at home
 music.html            Piano recording
 css/site.css          Styles and design tokens
-js/site.js            Mobile navigation, photo lightbox, "My path" timeline, SF district explorer
+js/site.js            Mobile navigation, photo lightbox, "My path" timeline, SF district explorer, "Say hello" pop-up
 assets/               Favicon, images (one folder per page) and the piano video
 scripts/check_site.py Link, image and placeholder checker
 CLAUDE.md             Project specification for the coding agent

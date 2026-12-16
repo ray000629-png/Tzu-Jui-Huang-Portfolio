@@ -173,3 +173,38 @@ A record of every coding-agent session used to build this site, as required by t
   - Intros are 19 px, with contrast 5.4:1 on light and 8.8:1 on dark.
   - The new photo opens in the lightbox at full size with its caption and closes on Esc.
 - **Files:** `life-in-the-us.html`, `home-cooking.html`, `index.html`, `about.html`, `work/sf-patrol-allocation.html`, `css/site.css`, `assets/img/life-in-the-us/western-digital.jpg`, `-480.webp`, `-769.webp`, `README.md`, `CLAUDE.md`, `AGENT_LOG.md`.
+
+## 2026-12-16 — Shorter intros, "My story" section, Say hello pop-up
+
+- **Tool / model:** Claude Code (cloud session), model Claude Opus 5.5 (`claude-opus-5-5`).
+- **Asked:**
+  - The Life in the US and Home cooking headers looked odd. Make the intros shorter and warmer, laid out like the other Beyond work pages.
+  - Give Life in the US its own section apart from the hobbies, because it is the owner's story.
+  - Make the home page "Say hello" button pop up a hello in different languages.
+- **Changed:**
+  - **Intros:**
+    - Both are now two sentences, drawn only from the owner's earlier text.
+    - Each is stacked under its title on the left, as on Photography; the side-by-side layout was removed.
+    - "Life in the US" now has the terracotta italic accent ("the US"), like the other photo-page titles.
+  - **My story:**
+    - New main-menu item "My story" (`index.html#story`).
+    - New home section between Selected work and Beyond work: photo, short intro and a "See my story" button.
+    - Life in the US leaves the Beyond work sub-nav and home grid. Its page marks My story as current and has no sub-nav.
+    - Beyond work is now its own home section: "Photography, cooking and music".
+    - The Selected work intro no longer lists the hobbies, which now have their own sections.
+    - The Music page links Life in the US as "my story".
+  - **Say hello:**
+    - The button opens a small card that cycles Hello → 你好 → Lí hó → こんにちは, labelled English, Mandarin, Taiwanese and Japanese. The owner's four languages are listed in CLAUDE.md.
+    - Language chips let a visitor pick one, which stops the cycle. Below them: "I speak all four, so say hello in whichever you like.", Email and LinkedIn buttons, and a link to all contact details.
+    - Closes on Esc, the × button or a click outside, and focus returns to the button.
+    - Reduced motion: no cycling or animation.
+    - Without JavaScript the button still links to the contact section.
+  - **Docs:** CLAUDE.md (structure, navigation, pop-up, page notes) and README (structure) updated.
+- **Checks:**
+  - `scripts/check_site.py`: no problems on 12 pages.
+  - Playwright on all 12 pages at 390 and 1440 px: no horizontal scroll, no broken images, no JavaScript errors; the correct menu item is current on every page.
+  - Pop-up tested at 320, 375, 768 and 1440 px: stays on screen, cycles languages, chips switch it, Esc closes it, and it works as a plain link without JS.
+- **Files:**
+  - Pages: `index.html`, `about.html`, `life-in-the-us.html`, `home-cooking.html`, `photography.html`, `music.html`, `work/*.html` (menu only).
+  - Code: `css/site.css`, `js/site.js`.
+  - Docs: `README.md`, `CLAUDE.md`, `AGENT_LOG.md`.
