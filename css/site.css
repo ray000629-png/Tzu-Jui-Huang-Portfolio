@@ -1587,8 +1587,8 @@ td code {
 
 .life .photo-head { margin-bottom: 0; }
 
-/* Life in the US and Home cooking: the title and the intro sit side by side, bottoms aligned */
-.photo-head > h1 { margin-bottom: 0; }
+/* Title and intro only (no portrait beside them): one column */
+.photo-head:not(:has(.photo-self)) { grid-template-columns: 1fr; }
 
 /* A photograph: square corners, no border, shadow or overlay */
 .ph {
