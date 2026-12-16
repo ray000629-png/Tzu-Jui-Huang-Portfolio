@@ -34,6 +34,7 @@
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#story">My story</a></li>
           <li><a href="index.html#beyond">Beyond work</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
@@ -52,7 +53,24 @@
           <div class="btn-row">
             <a class="btn" href="#work">See my work</a>
             <a class="btn btn-outline" href="photography.html">Photographs</a>
-            <a class="btn btn-outline" href="#contact">Say hello</a>
+            <a class="btn btn-outline" href="#contact" data-hello aria-haspopup="dialog" aria-controls="hello-pop">Say hello</a>
+          </div>
+          <div class="hello-pop" id="hello-pop" role="dialog" aria-label="Say hello" tabindex="-1" hidden>
+            <button class="hello-close" type="button" aria-label="Close">&times;</button>
+            <p class="hello-word" aria-hidden="true"><span lang="en">Hello</span></p>
+            <p class="hello-lang" aria-hidden="true">English</p>
+            <ul class="hello-langs" aria-label="Hello in my languages">
+              <li><button type="button" data-word="Hello" data-lang="en" aria-pressed="true">English</button></li>
+              <li><button type="button" data-word="你好" data-lang="zh-Hant" aria-pressed="false">Mandarin</button></li>
+              <li><button type="button" data-word="Lí hó" data-lang="nan-Latn" aria-pressed="false">Taiwanese</button></li>
+              <li><button type="button" data-word="こんにちは" data-lang="ja" aria-pressed="false">Japanese</button></li>
+            </ul>
+            <p class="hello-note">I speak all four, so say hello in whichever you like.</p>
+            <div class="hello-actions">
+              <a class="btn" href="mailto:ray000629@gmail.com">Email me</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/tzu-jui-huang/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <a class="hello-more" href="#contact">All contact details</a>
           </div>
           <ul class="hero-meta">
             <li>M.S. Business Analytics student, University of Illinois Urbana-Champaign · looking for Summer 2027 Data Analyst, BI Engineer and Business Analyst internships</li>
@@ -128,7 +146,7 @@
         <div class="section-head">
           <span class="eyebrow">Selected work</span>
           <h2 id="work-title">Projects and <em>case studies</em></h2>
-          <p>Client projects, a competition and coursework, followed by photography, cooking, music and life in the US. Each analytics and business project explains the question, the data, what I did and what we found.</p>
+          <p>Client projects, a competition and coursework. Each analytics and business project explains the question, the data, what I did and what we found.</p>
         </div>
         <div class="work-group">
           <h3 class="work-group-title">Analytics and business</h3>
@@ -213,9 +231,31 @@
           </li>
           </ul>
         </div>
-        <div class="work-group" id="beyond">
-          <h3 class="work-group-title">Beyond work: photography, life, cooking and music</h3>
-          <ul class="work-grid">
+      </div>
+    </section>
+
+    <section class="section story-section" id="story" aria-labelledby="story-title">
+      <div class="container story-feature">
+        <a class="story-media" href="life-in-the-us.html">
+          <img src="assets/img/life-in-the-us/thumb.jpg" alt="Foellinger Auditorium across a green quad under heavy clouds." width="800" height="500" loading="lazy">
+        </a>
+        <div class="story-text">
+          <span class="eyebrow">My story</span>
+          <h2 id="story-title">Life in <em>the US</em></h2>
+          <p>From sunny San José to snowy Champaign, this is my story so far: a team project for Western Digital, an international strategy competition, graduation, and many wonderful people along the way. I'm excited for what comes next.</p>
+          <p class="btn-row"><a class="btn" href="life-in-the-us.html">See my story</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beyond" aria-labelledby="beyond-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Beyond work</span>
+          <h2 id="beyond-title">Photography, cooking and <em>music</em></h2>
+          <p>What I do when I'm away from data.</p>
+        </div>
+        <ul class="work-grid">
           <li>
             <article class="card">
               <div class="card-media">
@@ -255,21 +295,7 @@
               </div>
             </article>
           </li>
-          <li>
-            <article class="card">
-              <div class="card-media">
-                <img src="assets/img/life-in-the-us/thumb.jpg" alt="Foellinger Auditorium across a green quad under heavy clouds." width="800" height="500" loading="lazy">
-              </div>
-              <div class="card-body">
-                <span class="card-kicker">Photo story · San José to Illinois</span>
-                <h3 class="card-title"><a href="life-in-the-us.html">Life in the US</a></h3>
-                <p class="card-summary">A photo story of studying in the United States: graduating in San José, arriving in Illinois, campus, evenings and friends.</p>
-                <ul class="tag-list"><li class="tag">Photography</li><li class="tag">Personal</li></ul>
-              </div>
-            </article>
-          </li>
-          </ul>
-        </div>
+        </ul>
       </div>
     </section>
 

@@ -233,3 +233,89 @@
 
   open(toggles[toggles.length - 1]);
 })();
+
+/* "Say hello" pop-up: greets in my four languages, then offers ways to get in touch.
+   Without JavaScript the button is a plain link to the contact section. */
+(function () {
+  "use strict";
+
+  var trigger = document.querySelector("[data-hello]");
+  var pop = document.getElementById("hello-pop");
+  if (!trigger || !pop) return;
+
+  var word = pop.querySelector(".hello-word");
+  var label = pop.querySelector(".hello-lang");
+  var langs = Array.prototype.slice.call(pop.querySelectorAll(".hello-langs button"));
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var index = 0;
+  var timer = null;
+
+  function show(i) {
+    index = i;
+    var b = langs[i];
+    word.innerHTML = "";
+    var span = document.createElement("span");
+    span.lang = b.getAttribute("data-lang");
+    span.textContent = b.getAttribute("data-word");
+    word.appendChild(span);
+    label.textContent = b.textContent;
+    langs.forEach(function (x, j) { x.setAttribute("aria-pressed", String(j === i)); });
+  }
+
+  function stopCycle() { if (timer) { clearInterval(timer); timer = null; } }
+
+  function startCycle() {
+    stopCycle();
+    if (still) return;
+    timer = setInterval(function () { show((index + 1) % langs.length); }, 1500);
+  }
+
+  function place() {
+    var parent = pop.offsetParent || pop.parentElement;
+    var maxLeft = Math.max(0, parent.clientWidth - pop.offsetWidth);
+    var left = Math.min(trigger.offsetLeft, maxLeft);
+    pop.style.top = (trigger.offsetTop + trigger.offsetHeight + 14) + "px";
+    pop.style.left = left + "px";
+    pop.style.setProperty("--arrow", Math.max(16, trigger.offsetLeft - left + trigger.offsetWidth / 2 - 6) + "px");
+  }
+
+  function open() {
+    pop.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    place();
+    show(0);
+    startCycle();
+    pop.focus();
+  }
+
+  function close(returnFocus) {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+    stopCycle();
+    if (returnFocus) trigger.focus();
+  }
+
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.addEventListener("click", function (event) {
+    event.preventDefault();
+    if (pop.hidden) open(); else close(true);
+  });
+
+  langs.forEach(function (b, i) {
+    b.addEventListener("click", function () { stopCycle(); show(i); });
+  });
+
+  pop.querySelector(".hello-close").addEventListener("click", function () { close(true); });
+  pop.querySelector(".hello-more").addEventListener("click", function () { close(false); });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") close(true);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!pop.hidden && !pop.contains(event.target) && event.target !== trigger) close(false);
+  });
+
+  window.addEventListener("resize", function () { if (!pop.hidden) place(); });
+})();

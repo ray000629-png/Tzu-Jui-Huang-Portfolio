@@ -21,15 +21,15 @@ and the owner's facts. Where something is not written here, **ask the owner; do 
 ## 2. Site structure
 
 ```
-index.html                 Home: hero, short intro, Selected work grid, contact
+index.html                 Home: hero (with the "Say hello" pop-up), short intro, Selected work, My story, Beyond work, contact
 about.html                 About: portrait, intro, education, skills, languages, awards, outside work, contact
 work/<slug>.html           One project page per work item (template in section 7)
 photography.html           Photo portfolio: horizon strip, daylight → last light → after dark
-life-in-the-us.html        Photo story: title, a short intro in the owner's words, then photos
+life-in-the-us.html        "My story": title, a short warm intro, then photos (its own section, not Beyond work)
 music.html                 Piano recording (video + poster)
-home-cooking.html          Home cooking: title, a short intro in the owner's words, then "one long table" photo rows
+home-cooking.html          Home cooking: title, a short warm intro, then "one long table" photo rows
 css/site.css               All styles; design tokens at the top
-js/site.js                 Mobile nav (+ lightbox later)
+js/site.js                 Mobile nav, photo lightbox, SF explorer, path timeline, "Say hello" pop-up
 assets/img/<slug>/         Optimized images per page (EXIF stripped)
 assets/docs/<slug>/        PDFs linked as extras
 assets/favicon.svg         "RH" monogram
@@ -37,7 +37,9 @@ scripts/check_site.py      Link / image / placeholder checker
 AGENT_LOG.md               Session log (required by the syllabus)
 ```
 
-**Navigation:** link only to pages that exist. Main menu: Home · Work (`index.html#work`) · Beyond work (`index.html#beyond`) · About. Photography, Life in the US, Home cooking and Music carry a "Beyond work" sub-nav (`subnav()` in the generator) and mark Beyond work as current.
+**Navigation:** link only to pages that exist. Main menu: Home · Work (`index.html#work`) · My story (`index.html#story`) · Beyond work (`index.html#beyond`) · About. Life in the US is the owner's story, kept apart from the hobbies (owner, 12/16): it marks My story as current and has no sub-nav. Photography, Home cooking and Music carry a "Beyond work" sub-nav (`subnav()` in the generator) and mark Beyond work as current.
+
+**Say hello pop-up** (owner, 12/16): the hero's "Say hello" button opens a small card that greets in the owner's four languages (Hello · 你好 · Lí hó · こんにちは), cycling unless reduced motion is set, with language chips, Email and LinkedIn buttons and a link to the contact section. Esc, the close button or a click outside closes it. Without JavaScript the button is a link to `#contact`.
 Header and footer markup must be identical on every page (only relative-path prefixes differ under `work/`).
 
 ## 3. Contact (the only contact info allowed on the site)
@@ -120,10 +122,10 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Data: Inside Airbnb (Chicago). Built in Wolfram Language; includes a pricing assistant.
    - Tools: Wolfram Language · EDA · Regression.
 7. **Photography** (B) — `photography.html` — **built 12/15** from the owner's photo brief (`PHOTO_PORTFOLIO_BRIEF.md`, not committed). 29 photos, captions and alt text exactly as supplied; no dates, numbers or camera data on screen.
-8. **Life in the US** (B) — `life-in-the-us.html` — **built 12/15**, 13 photos, with a short intro in the owner's words (added 12/16). Milestones are in date order: Western Digital (spring 2024), ICBSC (spring 2025), San José State graduation (May 2025). The Western Digital photo is the same picture as the team photo on the Western Digital project page (owner approved using it on both). Owner confirmed the people in group photos agreed to appear.
+8. **Life in the US** (B, "My story") — `life-in-the-us.html` — **built 12/15**, 13 photos. Intro shortened to a warm two-sentence version on 12/16, stacked under the title like Photography. Milestones are in date order: Western Digital (spring 2024), ICBSC (spring 2025), San José State graduation (May 2025). The Western Digital photo is the same picture as the team photo on the Western Digital project page (owner approved using it on both). Owner confirmed the people in group photos agreed to appear.
 9. **Piano** (B) — `music.html` — **built 12/15** from the owner's 60-second .mov, re-encoded to `assets/video/piano.mp4` (H.264, 3.9 MB) with all metadata removed (the original held a capture date). The piece is *Autumn Leaves*, played as jazz piano (owner confirmed 12/15).
 
-10. **Home cooking** (B) — `home-cooking.html` — **built 12/15** from the owner's cooking brief (`HOME_COOKING_BRIEF.md`, not committed): 15 photos, captions and alt text exactly as supplied, rows edge to edge with 0 px gaps, background is the brand's warm ink instead of the brief's `#2E2B2A`, title and a short intro in the owner's words (added 12/16).
+10. **Home cooking** (B) — `home-cooking.html` — **built 12/15** from the owner's cooking brief (`HOME_COOKING_BRIEF.md`, not committed): 15 photos, captions and alt text exactly as supplied, rows edge to edge with 0 px gaps, background is the brand's warm ink instead of the brief's `#2E2B2A`, title and a short warm intro stacked under it, like Photography (12/16).
 
 **Interactive projects** (CAHSR, College-Town, Airbnb) open with a "Try it first" block right under the header: one short paragraph on what it is, numbered steps, the live embed on ≥ 768 px, a screenshot + button on phones. **Team photos** (Western Digital, ICBSC) sit at the top of their pages.
 
