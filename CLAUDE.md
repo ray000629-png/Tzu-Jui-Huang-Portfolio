@@ -25,9 +25,9 @@ index.html                 Home: hero (with the "Say hello" pop-up), short intro
 about.html                 About: portrait, intro, education, skills, languages, awards, outside work, contact
 work/<slug>.html           One project page per work item (template in section 7)
 photography.html           Photo portfolio: horizon strip, daylight → last light → after dark
-life-in-the-us.html        "My story": title, a short warm intro, then photos (its own section, not Beyond work)
+life-in-the-us.html        "My story": title and short warm intro, "The route so far" beside them (Taiwan → San José → Champaign), then photos
 music.html                 Piano recording (video + poster)
-home-cooking.html          Home cooking: title, a short warm intro, then "one long table" photo rows
+home-cooking.html          Home cooking: title and short warm intro, an "On the menu" card beside them linking to each row, then "one long table" photo rows
 css/site.css               All styles; design tokens at the top
 js/site.js                 Mobile nav, photo lightbox, SF explorer, path timeline, "Say hello" pop-up
 assets/img/<slug>/         Optimized images per page (EXIF stripped)
@@ -54,6 +54,7 @@ Header and footer markup must be identical on every page (only relative-path pre
 
 - No placeholder or agent-leftover text. The checker flags this pattern (case-insensitive):
   `lorem ipsum | \bTODO\b | \bTBD\b | \bFIXME\b | placeholder | coming soon | \[your | example\.com | as an ai | here's your | here is your | i've updated | i have updated | <PASTE | <NAMES`
+- Tables that scroll sideways sit in a `.table-wrap` with `tabindex="0"`, `role="region"` and the caption as its label (added by `page()` in the generator).
 - No broken internal links, images, or `#anchors`. Every `<img>` has meaningful `alt`. One `<h1>` per page. Unique `<title>` and meta description per page.
 - No raw code dumps, no raw `.ipynb` / `.twbx` links as the work itself. A project page must stand on its own; original files are linked only as extras.
 - **Never invent numbers, names, dates, quotes, or images.** Every figure must match section 6 or the owner's source files. If a source disagrees with this file, stop and ask.
@@ -143,6 +144,8 @@ Think a quiet photo book or a well-set magazine page.
 - **Mobile-first:** hamburger menu below 768 px (`aria-expanded`, keyboard operable, closes on Esc and link click). No horizontal scroll at 360 px.
 
 **Photo pages** follow the owner's photo brief inside the site's header, footer and typefaces, but in brand tones (owner's choice, 12/15): oat `#F5F0E8` (daylight), sand `#EBE2D4` (last light), warm ink `#2A2521` (after dark, text `#F5F0E8`); square corners, no shadows; justified rows (flex-grow = aspect ratio, nothing cropped or upscaled); WebP `srcset` with JPEG fallback; lightbox in `js/site.js`.
+
+**Photo-page side panels** (owner, 12/16: no big blank beside the intro): from 860 px Life in the US shows "The route so far" (three stops from section 5) and Home cooking an "On the menu" card (cuisines from the intro, the five row names with their dish counts, each linking to its row) to the right of the title. Below 860 px they stack under the intro. Photography keeps its sunset portrait there.
 
 **Project section layout** (owner's choice, 12/15): from 1024 px each section is two columns. A sticky left rail holds the `<h2>` and one short takeaway (a key number or a one-line insight) taken from that same page, never a new figure. The content sits on the right. Below 1024 px the rail shows only the heading. The takeaways live in `insights.py` in the generator.
 

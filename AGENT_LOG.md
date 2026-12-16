@@ -208,3 +208,24 @@ A record of every coding-agent session used to build this site, as required by t
   - Pages: `index.html`, `about.html`, `life-in-the-us.html`, `home-cooking.html`, `photography.html`, `music.html`, `work/*.html` (menu only).
   - Code: `css/site.css`, `js/site.js`.
   - Docs: `README.md`, `CLAUDE.md`, `AGENT_LOG.md`.
+
+## 2026-12-16 — Side panels on Life in the US and Home cooking, self-review
+
+- **Tool / model:** Claude Code (cloud session), model Claude Opus 5.5 (`claude-opus-5-5`).
+- **Asked:**
+  - Life in the US and Home cooking looked empty on the right of the intro. Add symbols or pictures, or rework the layout.
+  - Then review the site independently and improve what I could.
+- **Changed:**
+  - **Life in the US:** "The route so far" sits to the right of the title and intro. Three stops are joined by a dotted line: Taiwan (where I grew up · Feng Chia University), San José, California (San José State University · B.S., May 2025) and Champaign, Illinois (University of Illinois · M.S., now). The current stop is filled in terracotta. All facts come from CLAUDE.md §5.
+  - **Home cooking:** an "On the menu" card in a thin double frame on the dark background.
+    - It lists the cuisines from the intro and the page's five rows with their dish counts: Noodles 3, Weeknights 4, Braises and soup 3, Shared table 3, Gatherings 2.
+    - Each row name links to that row, so the rows now have ids.
+    - The gap between the header and the first row is tighter.
+  - **Phones:** below 860 px both panels stack under the intro.
+  - **Self-review fix:** the axe-core accessibility scan (WCAG 2 A/AA plus best practice, all 12 pages at 390 and 1440 px) found that the sideways-scrolling tables on three project pages could not be reached by keyboard. Each table box is now focusable and named after its table caption. The rescan is clean.
+  - **Self-review, no change needed:** page weight (largest first load about 1.1 MB on Home cooking at 1440 px), image dimensions and lazy loading, no eager images below the fold, and no JavaScript errors.
+- **Checks:**
+  - `scripts/check_site.py`: no problems on 12 pages.
+  - Playwright at 375, 1024 and 1440 px: no horizontal scroll, and the menu links scroll to their rows.
+  - axe-core clean on every page.
+- **Files:** `life-in-the-us.html`, `home-cooking.html`, `css/site.css`, `work/western-digital-genai-forecast.html`, `work/icbsc-business-strategy.html`, `work/chicago-airbnb-pricing.html`, `work/sf-patrol-allocation.html`, `CLAUDE.md`, `AGENT_LOG.md`.
