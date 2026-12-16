@@ -2544,3 +2544,26 @@ details.fold[open] > summary { margin-bottom: var(--space-3); }
 .menu-list a:focus-visible .menu-name { color: #e3a983; }
 
 .table-row[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
+
+/* Photography: a short note that the photos open larger */
+.photo-head .photo-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-sage);
+}
+
+.photo-head .photo-hint::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 8px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 8px no-repeat;
+}
