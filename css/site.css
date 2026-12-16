@@ -2060,7 +2060,8 @@ details.fold[open] > summary { margin-bottom: var(--space-3); }
 
 /* ---------- 20. Home cooking: rows that read as one long table ---------- */
 .cook-page .zone-dark { padding-top: clamp(48px, 7vw, 96px); }
-.cook-page .photo-head { margin-bottom: 0; }
+.cook-page .photo-head { margin-bottom: clamp(40px, 6vw, 80px); }
+.cook-page .photo-head p { color: var(--caption-dark); }
 .cook-page h1 { color: var(--on-dark); }
 .zone-dark h1 em { color: #e3a983; }
 
