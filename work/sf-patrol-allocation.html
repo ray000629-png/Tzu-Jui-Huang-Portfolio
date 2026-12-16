@@ -58,7 +58,7 @@
           </div>
           <div class="section-content">
         <blockquote class="question">Which police districts have the highest incident rates per resident, and how do those rates change on rainy days, hot days, and days with high 311 service demand?</blockquote>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Sources, 2018–2023, and who built each pipeline">
           <table>
             <caption>Sources, 2018–2023, and who built each pipeline</caption>
             <thead><tr><th scope="col">Source</th><th scope="col">What it adds</th><th scope="col">Pipeline owner</th></tr></thead>
@@ -116,7 +116,7 @@
         </div>
         <details class="fold">
           <summary>See the full table for all ten districts</summary>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Reported incidents per 1,000 residents per day, 2018–2023, and the % change on each type of day versus the same district's other days">
           <table class="heat">
             <caption>Reported incidents per 1,000 residents per day, 2018–2023, and the % change on each type of day versus the same district's other days</caption>
             <thead><tr><th scope="col">District</th><th scope="col">Rate, all days</th><th scope="col" class="num">Rainy</th><th scope="col" class="num">Hot (≥ 80°F)</th><th scope="col" class="num">High-311</th></tr></thead>
@@ -225,7 +225,7 @@
           <li><strong>Primary and foreign keys are declared</strong>, so the database itself rejects a duplicate key or an unknown date.</li>
           <li><strong>Every row is accounted for.</strong> Totals tie back to each source, and every dropped row is counted by its cause:</li>
         </ul>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Reconciliation from raw sources to the warehouse">
           <table>
             <caption>Reconciliation from raw sources to the warehouse</caption>
             <thead><tr><th scope="col">Source</th><th scope="col" class="num">Raw rows</th><th scope="col">Dropped, and why</th><th scope="col" class="num">Kept</th></tr></thead>
@@ -286,7 +286,7 @@
         <p>A teammate deployed the warehouse to BigQuery and measured the before-and-after cost; my part was the export and load script.</p>
         <details class="fold">
           <summary>Show the BigQuery comparison</summary>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Answering the same question from raw 311 data versus from the warehouse table">
             <table>
               <caption>Answering the same question from raw 311 data versus from the warehouse table</caption>
               <thead><tr><th scope="col"></th><th scope="col" class="num">Rebuild from raw 311 data</th><th scope="col" class="num">Read the warehouse table</th></tr></thead>
