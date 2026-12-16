@@ -1587,8 +1587,8 @@ td code {
 
 .life .photo-head { margin-bottom: 0; }
 
-/* Title and intro only (no portrait beside them): one column */
-.photo-head:not(:has(.photo-self)) { grid-template-columns: 1fr; }
+/* Title and intro only (no portrait or side panel beside them): one column */
+.photo-head:not(:has(.photo-self, .photo-side)) { grid-template-columns: 1fr; }
 
 /* A photograph: square corners, no border, shadow or overlay */
 .ph {
@@ -2062,7 +2062,8 @@ details.fold[open] > summary { margin-bottom: var(--space-3); }
 
 /* ---------- 20. Home cooking: rows that read as one long table ---------- */
 .cook-page .zone-dark { padding-top: clamp(48px, 7vw, 96px); }
-.cook-page .photo-head { margin-bottom: clamp(40px, 6vw, 80px); }
+/* the zone already adds --group-gap; keep the header-to-photos gap smaller than that */
+.cook-page .photo-head { margin-bottom: calc(clamp(48px, 6vw, 88px) - var(--group-gap)); }
 .cook-page .photo-head p { color: var(--caption-dark); }
 .cook-page h1 { color: var(--on-dark); }
 .zone-dark h1 em { color: #e3a983; }
@@ -2409,3 +2410,137 @@ details.fold[open] > summary { margin-bottom: var(--space-3); }
   .hello-pop,
   .hello-word span { animation: none; }
 }
+
+/* ---------- 24. Photo-page side panels: Life in the US route, Home cooking menu ---------- */
+.photo-side { max-width: 420px; }
+
+@media (min-width: 860px) {
+  .photo-head:has(.photo-side) { grid-template-columns: 1fr minmax(0, 400px); }
+  .photo-side { justify-self: end; width: 100%; }
+}
+
+/* The route so far: three stops on a dotted line */
+.route .eyebrow { display: block; margin-bottom: var(--space-5); }
+
+.route-stops {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-stops li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 var(--space-6) var(--space-7);
+}
+
+.route-stops li + li { margin-top: 0; }
+.route-stops li:last-child { padding-bottom: 0; }
+
+/* dotted path between stops */
+.route-stops li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 4px;
+  left: 9px;
+  border-left: 2px dotted var(--color-line);
+  border-left-color: #cdbfa9;
+}
+
+/* the stop itself */
+.route-stops li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.route-stops li.is-now::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px var(--color-accent-soft);
+}
+
+.route-place {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.route-stops li.is-now .route-place { font-style: italic; color: var(--color-accent); }
+
+.route-note {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* On the menu: a small bill of fare on the dark counter */
+.menu-card {
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  border: 1px solid rgba(245, 240, 232, 0.22);
+  outline: 1px solid rgba(245, 240, 232, 0.1);
+  outline-offset: 5px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.menu-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-style: italic;
+  color: #e3a983;
+}
+
+.photo-head .menu-cuisines {
+  max-width: none;
+  margin: var(--space-2) 0 var(--space-5);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--caption-dark);
+}
+
+.menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.menu-list li + li { margin-top: 0; }
+
+.menu-list a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding-block: var(--space-2);
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
+.menu-name { font-family: var(--font-serif); font-size: var(--text-lg); }
+
+.menu-dots {
+  flex: 1;
+  min-width: var(--space-4);
+  border-bottom: 1px dotted rgba(245, 240, 232, 0.35);
+  transform: translateY(-4px);
+}
+
+.menu-count { color: var(--caption-dark); font-size: var(--text-sm); white-space: nowrap; }
+
+.menu-list a:hover .menu-name,
+.menu-list a:focus-visible .menu-name { color: #e3a983; }
+
+.table-row[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
