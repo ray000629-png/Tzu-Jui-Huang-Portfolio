@@ -25,9 +25,9 @@ index.html                 Home: hero, short intro, Selected work grid, contact
 about.html                 About: portrait, intro, education, skills, languages, awards, outside work, contact
 work/<slug>.html           One project page per work item (template in section 7)
 photography.html           Photo portfolio: horizon strip, daylight → last light → after dark
-life-in-the-us.html        Photo story (title only, no other copy, per the owner's photo brief)
+life-in-the-us.html        Photo story: title, a short intro in the owner's words, then photos
 music.html                 Piano recording (video + poster)
-home-cooking.html          Home cooking photos ("one long table" rows, per the owner's cooking brief)
+home-cooking.html          Home cooking: title, a short intro in the owner's words, then "one long table" photo rows
 css/site.css               All styles; design tokens at the top
 js/site.js                 Mobile nav (+ lightbox later)
 assets/img/<slug>/         Optimized images per page (EXIF stripped)
@@ -66,14 +66,14 @@ Header and footer markup must be identical on every page (only relative-path pre
 - **Before:** B.S. Business Administration, concentration Business Analytics, San José State University — May 2025, GPA 3.94/4.0, Summa Cum Laude, honors list. Part of a 2+2 dual-degree program with Feng Chia University (Taiwan).
 - **Seeking:** Summer 2027 Data Analyst / Business Intelligence Engineer / Business Analyst internships.
 - **Positioning:** turns messy, multi-source data into dashboards and recommendations that decision-makers actually use. Proof point: the CAHSR workforce dashboard was formally adopted by the client.
-- **Tone choice (owner, 12/15):** warm and approachable, but framed as an **analyst**, not as a dashboard builder or consultant. No suit headshot. Home hero: `assets/img/about/ray-autumn.jpg`. About: `assets/img/about/ray-camera.jpg`. Photography opens with `assets/img/photography/ray-sunset.jpg` as a self-introduction (owner's choice, 12/15); `portrait-autumn` is no longer in the gallery.
+- **Tone choice (owner, 12/15):** warm and approachable, but framed as an **analyst**, not as a dashboard builder or consultant. Home hero: `assets/img/about/ray-autumn.jpg`. About: `assets/img/about/ray-camera.jpg`. Photography opens with `assets/img/photography/ray-sunset.jpg` as a self-introduction (owner's choice, 12/15); `portrait-autumn` is no longer in the gallery.
 - **Hero:** `<h1>` is the full name "Tzu-Jui (Ray) Huang" (owner, 12/15), eyebrow "Business analytics · Champaign, Illinois", then "I'm an analyst at heart. I like questions where the data comes from several places and doesn't quite agree, and I keep checking until I know what it actually says."
-- **Languages:** Mandarin, Taiwanese, English, Japanese (JLPT N1).
+- **Languages:** proficient in English, Mandarin and Japanese. Mandarin is the native language; Japanese is JLPT N1, the highest level. Also speaks Taiwanese. (About intro and the detailed Languages list; the home intro names English, Mandarin and Japanese.)
 - **Journey:** Taiwan → San José, CA → Champaign, IL.
 - **Outside work:** photography; documenting life in the US; cooking and sharing meals at home; piano (plays daily, working toward Liszt's *Liebestraum*).
 - **Home intro:** a clickable "My path" timeline (Feng Chia → SJSU → UIUC now → Next roles), one step open at a time, all open without JS.
 - **Tools named in the projects:** Python, SQL, BigQuery, DuckDB, Tableau, Excel, Wolfram Language, JavaScript, Chart.js, Leaflet, Claude Code.
-- **Source of profile facts:** the owner's resume (not committed; contains a phone number that must never appear on the site).
+- **Source of profile facts:** the owner's resume (not committed).
 
 Tone: first person, confident and plain, no buzzword stacking.
 
@@ -102,8 +102,8 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Tools: Forecasting · Excel · Market Research.
 4. **ICBSC — International Collegiate Business Strategy Competition** (A) — `work/icbsc-business-strategy.html`
    - Team Blue Ocean ST. Role: Chief Data Analytics Officer.
-   - Results: Runner-Up, Overall Performance; Runner-Up, Best Written Documents. 55.4% share-price growth and 22.06% ROI by Year 5 come from the final pitch (resume), **not** the written report; label them as pitch projections.
-   - The written report (submitted Mar 11, 2025) has empty appendix tables and lists teammates, so it is not linked; only the cover, page 1 and page 5 are shown.
+   - Results: Runner-Up, Overall Performance; Runner-Up, Best Written Documents. 55.4% share-price growth and 22.06% ROI by Year 5 come from the final pitch, **not** the written report; label them as pitch projections.
+   - The written report (submitted Mar 11, 2025) is not linked; only the cover, page 1 and page 5 are shown.
    - Tools: Strategy · Excel KPI Tracking · Finance.
 5. **SF incident warehouse ("SF Patrol Allocation")** (A) — `work/sf-patrol-allocation.html` — **built 12/15**
    - Source of truth: the owner's project folder (`AGENT-BRIEF.md`, `case-study.md`, `facts.md`, results CSV, two SQL files). Use no number that is not in `facts.md` or `case-study.md`.
@@ -120,10 +120,10 @@ Category A = analytics / design / business (need ≥ 3). Category B = other crea
    - Data: Inside Airbnb (Chicago). Built in Wolfram Language; includes a pricing assistant.
    - Tools: Wolfram Language · EDA · Regression.
 7. **Photography** (B) — `photography.html` — **built 12/15** from the owner's photo brief (`PHOTO_PORTFOLIO_BRIEF.md`, not committed). 29 photos, captions and alt text exactly as supplied; no dates, numbers or camera data on screen.
-8. **Life in the US** (B) — `life-in-the-us.html` — **built 12/15**, 12 photos. Owner confirmed the people in group photos agreed to appear.
+8. **Life in the US** (B) — `life-in-the-us.html` — **built 12/15**, 13 photos, with a short intro in the owner's words (added 12/16). Milestones are in date order: Western Digital (spring 2024), ICBSC (spring 2025), San José State graduation (May 2025). The Western Digital photo is the same picture as the team photo on the Western Digital project page (owner approved using it on both). Owner confirmed the people in group photos agreed to appear.
 9. **Piano** (B) — `music.html` — **built 12/15** from the owner's 60-second .mov, re-encoded to `assets/video/piano.mp4` (H.264, 3.9 MB) with all metadata removed (the original held a capture date). The piece is *Autumn Leaves*, played as jazz piano (owner confirmed 12/15).
 
-10. **Home cooking** (B) — `home-cooking.html` — **built 12/15** from the owner's cooking brief (`HOME_COOKING_BRIEF.md`, not committed): 15 photos, captions and alt text exactly as supplied, rows edge to edge with 0 px gaps, background is the brand's warm ink instead of the brief's `#2E2B2A`, title only.
+10. **Home cooking** (B) — `home-cooking.html` — **built 12/15** from the owner's cooking brief (`HOME_COOKING_BRIEF.md`, not committed): 15 photos, captions and alt text exactly as supplied, rows edge to edge with 0 px gaps, background is the brand's warm ink instead of the brief's `#2E2B2A`, title and a short intro in the owner's words (added 12/16).
 
 **Interactive projects** (CAHSR, College-Town, Airbnb) open with a "Try it first" block right under the header: one short paragraph on what it is, numbered steps, the live embed on ≥ 768 px, a screenshot + button on phones. **Team photos** (Western Digital, ICBSC) sit at the top of their pages.
 
@@ -140,9 +140,9 @@ Think a quiet photo book or a well-set magazine page.
 - **Motion:** minimal (slow image zoom on card hover). Respect `prefers-reduced-motion`.
 - **Mobile-first:** hamburger menu below 768 px (`aria-expanded`, keyboard operable, closes on Esc and link click). No horizontal scroll at 360 px.
 
-**Photo pages** follow the owner's photo brief inside the site's header, footer and typefaces, but in brand tones (owner, 12/15: the blue looked chaotic): oat `#F5F0E8` (daylight), sand `#EBE2D4` (last light), warm ink `#2A2521` (after dark, text `#F5F0E8`); square corners, no shadows; justified rows (flex-grow = aspect ratio, nothing cropped or upscaled); WebP `srcset` with JPEG fallback; lightbox in `js/site.js`.
+**Photo pages** follow the owner's photo brief inside the site's header, footer and typefaces, but in brand tones (owner's choice, 12/15): oat `#F5F0E8` (daylight), sand `#EBE2D4` (last light), warm ink `#2A2521` (after dark, text `#F5F0E8`); square corners, no shadows; justified rows (flex-grow = aspect ratio, nothing cropped or upscaled); WebP `srcset` with JPEG fallback; lightbox in `js/site.js`.
 
-**Project section layout** (owner, 12/15: too much empty space on the right): from 1024 px each section is two columns. A sticky left rail holds the `<h2>` and one short takeaway (a key number or a one-line insight) taken from that same page, never a new figure. The content sits on the right. Below 1024 px the rail shows only the heading. The takeaways live in `insights.py` in the generator.
+**Project section layout** (owner's choice, 12/15): from 1024 px each section is two columns. A sticky left rail holds the `<h2>` and one short takeaway (a key number or a one-line insight) taken from that same page, never a new figure. The content sits on the right. Below 1024 px the rail shows only the heading. The takeaways live in `insights.py` in the generator.
 
 **Project page template** (every `work/*.html`):
 1. Breadcrumb back to Work · eyebrow (category) · `<h1>` title · one-line summary
