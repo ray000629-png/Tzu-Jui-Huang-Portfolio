@@ -2233,3 +2233,41 @@ details.fold[open] > summary { margin-bottom: var(--space-3); }
 .path-panel p { margin: 0 0 var(--space-2); }
 .path-roles { margin: var(--space-1) 0 var(--space-3); }
 .path-roles .tag { background: var(--color-accent-soft); color: var(--color-accent); font-size: var(--text-sm); }
+
+/* ---------- 22. Home: "My story" feature (Life in the US) ---------- */
+.story-section {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-line);
+}
+
+.story-feature {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.story-media {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.story-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 600ms ease;
+}
+
+.story-media:hover img { transform: scale(1.03); }
+
+.story-text p { max-width: 46ch; }
+
+@media (min-width: 768px) {
+  .story-feature { grid-template-columns: 1.15fr 1fr; gap: var(--space-8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-media img { transition: none; }
+  .story-media:hover img { transform: none; }
+}
