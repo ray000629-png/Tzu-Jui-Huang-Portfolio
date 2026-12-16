@@ -251,3 +251,23 @@ A record of every coding-agent session used to build this site, as required by t
   - `assets/img/photography/alcatraz.jpg`, `-480/-768.webp`.
   - `assets/img/photography/tamsui-harbor.jpg`, `-480/-800/-920.webp`.
   - Removed: `city-sunset-360.webp`, `alcatraz-360.webp`, `tamsui-harbor-282.webp`.
+
+## 2026-12-16 — Bigger slots for the full-size strip photos
+
+- **Tool / model:** Claude Code (cloud session), model Claude Opus 5.5 (`claude-opus-5-5`).
+- **Asked:** make the three full-size photos bigger in the Photography opening strip.
+- **Changed:**
+  - Strip widths, as percent of the strip:
+    - Alcatraz: 12 → 17
+    - city sunset: 12 → 17
+    - Tamsui harbour: 9 → 12
+  - The other three shrank to make room:
+    - open beach: 19 → 16
+    - Matsuyama: 24 → 19
+    - Tachikawa: 24 → 19
+  - The horizon alignment is recomputed from the same per-photo horizon lines. The strip is now more even and a little shorter: its tallest point went from 39% to 32% of the strip width.
+  - No photo is shown larger than its file.
+- **Checks:**
+  - `scripts/check_site.py`: no problems.
+  - Playwright at 390, 768, 1440 and 1920 px: no horizontal page scroll, no broken images, no JavaScript errors. On phones the strip still scrolls sideways inside its own box.
+- **Files:** `photography.html`, `AGENT_LOG.md`.
