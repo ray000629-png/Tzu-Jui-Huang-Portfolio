@@ -148,7 +148,7 @@
           </div>
           <div class="section-content">
         <ul>
-          <li><strong>Integrated the team's four pipelines into one warehouse.</strong> I merged five member data files into a DuckDB star schema. I resolved eight conflicts between the files, covering key types, naming, grain, time zones and spatial coverage, and wrote down each decision.</li>
+          <li><strong>Integrated the team's four pipelines into one warehouse.</strong> I merged the team's data files into a DuckDB star schema. I resolved eight conflicts between the files, covering key types, naming, grain, time zones and spatial coverage, and wrote down each decision.</li>
           <li><strong>Built and owned the weather pipeline.</strong> I extracted six years of NOAA GSOD data for the SFO station from BigQuery and turned NOAA's missing-value codes (<code>9999.9</code>, <code>99.99</code>) into real NULLs. I also defined the <code>is_rainy</code> and <code>is_hot</code> day flags and recorded why each threshold was chosen.</li>
           <li><strong>Designed the validation.</strong> The build runs 20 integrity checks and 18 edge-case checks. It builds the warehouse twice from scratch and confirms that both builds produce identical data fingerprints.</li>
           <li><strong>Wrote the BigQuery export and load script</strong> (<code>load.sh</code>), so the warehouse can be reloaded the same way every time.</li>
