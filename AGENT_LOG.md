@@ -134,3 +134,42 @@ A record of every coding-agent session used to build this site, as required by t
   - On phones and tablets below 1024 px nothing changes: the takeaways are hidden there so text isn't repeated.
 - **Checks:** `scripts/check_site.py` passes on 12 pages. Playwright on all six project pages at 390, 1024 and 1440 px: no horizontal overflow, no JavaScript errors; takeaways hidden at 390 px; the rail stays in view while scrolling long sections.
 - **Files:** `css/site.css`, `work/*.html` (6 pages), `CLAUDE.md`, `AGENT_LOG.md`.
+
+## 2026-12-16 — Intros, Western Digital photo, languages, cleanup
+
+- **Tool / model:** Claude Code (cloud session), model Claude Opus 5.5 (`claude-opus-5-5`).
+- **Asked:** on a new branch with one commit per task and a pull request (not merged):
+  1. Add the owner's intro to Life in the US.
+  2. Add the owner's Western Digital photo to its Milestones, in date order.
+  3. Add the owner's intro to Home cooking.
+  4. Use the new language sentences on About and Home.
+  5. Fix the Beyond work sub-menu alignment.
+  6. Update the Home cooking card and the Selected work intro.
+  7. Clarify the SF "data files" wording.
+  8. Update the README structure.
+  9. Remove internal remarks from CLAUDE.md.
+  10. Check and log.
+- **Changed:**
+  - **Life in the US:** added the intro under the title, in the same text style as the Photography intro. Title and intro sit side by side from 860 px, stacked on phones.
+  - **Milestones:** added the Western Digital photo first. The order is now Western Digital (spring 2024), ICBSC (spring 2025), San José State graduation (May 2025), in one justified row with nothing cropped.
+  - **Photo processing:** metadata removed, including the 10 EXIF tags in the upload; colour profile kept. Saved as JPEG plus WebP at 480 and 769 px with `srcset`; no upscaling, since the original is 769 × 1024. Caption "Western Digital"; the alt text describes the scene and names no one.
+  - **Duplicate photo:** this is the same picture as the team photo on the Western Digital project page. The owner was asked and approved using it on both pages.
+  - **Home cooking:** added the intro under the title in light text on the dark background (contrast 8.8:1).
+  - **Languages:**
+    - About intro now uses the owner's languages sentence.
+    - The home intro adds "I'm proficient in English, Mandarin and Japanese." before "More about me".
+    - The detailed Languages list on About is unchanged.
+  - **Sub-menu:** added `.subnav li + li { margin-top: 0; }`. The links now line up on all four Beyond work pages at 320, 375, 768 and 1440 px, including when the menu wraps.
+  - **Home copy:** new Home cooking card summary and Selected work intro, exactly as supplied.
+  - **SF page:** "five member data files" became "the team's data files". No numbers changed.
+  - **README:** Structure section now lists the four Beyond work pages and describes what `js/site.js` and `assets/` contain.
+  - **CLAUDE.md:**
+    - Removed internal remarks: the headshot note, the report-appendix note, the resume phone-number note, the "(resume)" source tag, and two quoted design complaints.
+    - Updated the Life in the US and Home cooking notes (intros, 13 photos, milestone order) and the languages line.
+    - Working rules unchanged.
+- **Checks:**
+  - `scripts/check_site.py`: no problems on 12 pages.
+  - Playwright on Home, About, Life in the US, Home cooking, Photography, Music and SF at 375, 768 and 1440 px: no horizontal scroll, no broken images, no JavaScript errors.
+  - Intros are 19 px, with contrast 5.4:1 on light and 8.8:1 on dark.
+  - The new photo opens in the lightbox at full size with its caption and closes on Esc.
+- **Files:** `life-in-the-us.html`, `home-cooking.html`, `index.html`, `about.html`, `work/sf-patrol-allocation.html`, `css/site.css`, `assets/img/life-in-the-us/western-digital.jpg`, `-480.webp`, `-769.webp`, `README.md`, `CLAUDE.md`, `AGENT_LOG.md`.
