@@ -271,3 +271,21 @@ A record of every coding-agent session used to build this site, as required by t
   - `scripts/check_site.py`: no problems.
   - Playwright at 390, 768, 1440 and 1920 px: no horizontal page scroll, no broken images, no JavaScript errors. On phones the strip still scrolls sideways inside its own box.
 - **Files:** `photography.html`, `AGENT_LOG.md`.
+
+## 2026-12-16 — Crisper swing photo, click hint on Photography
+
+- **Tool / model:** Claude Code (cloud session), model Claude Opus 5.5 (`claude-opus-5-5`).
+- **Asked:**
+  - Keep the three full-size strip photos larger. This was already done in the previous entry and is unchanged.
+  - Add a sentence at the top of Photography so visitors know the photos can be clicked.
+  - Replace one more photo with a crisper version.
+- **Changed:**
+  - The new upload matched `seaside-swing`: same picture and framing. It replaces the 508 × 339 file with a 1086 × 724 one, plus WebP at 480, 800 and 1086 px. Metadata removed (the upload had 6 EXIF tags). Caption, alt text and position unchanged.
+  - Under the Photography intro: "Click or tap any photo to see it larger.", in small sage italics with a small "+" frame icon.
+- **Checks:**
+  - `scripts/check_site.py`: no problems.
+  - Playwright at 390 and 1440 px: no horizontal scroll, no broken images, no JavaScript errors. The swing photo opens in the lightbox at 1086 px.
+- **Files:**
+  - `photography.html`, `css/site.css`, `AGENT_LOG.md`.
+  - `assets/img/photography/seaside-swing.jpg`, `-480.webp`, `-800.webp`, `-1086.webp`.
+  - Removed `seaside-swing-508.webp`.
